@@ -207,17 +207,12 @@
   z-index: 1;
   margin: 0;
   max-width: none;
-  padding: 2.75rem 1.15rem 1rem;
+  padding: 0.9rem 1.15rem 1rem;
   font-size: 0.875rem;
   line-height: 1.45;
   font-style: italic;
   color: rgba(244, 247, 251, 0.92);
-  background: linear-gradient(
-    to top,
-    rgba(16, 18, 22, 0.88) 0%,
-    rgba(16, 18, 22, 0.45) 55%,
-    transparent 100%
-  );
+  background: rgba(16, 18, 22, 0.88);
   text-wrap: pretty;
 }
 
