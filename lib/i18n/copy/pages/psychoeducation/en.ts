@@ -713,7 +713,7 @@ const guides: Record<PsychoeducationSlug, PsychoeducationGuide> = {
       src: '/assets/images/editorial/anto-editorial-morning-pause.webp',
       alt: 'A quiet morning pause by a soft-lit window — space when worry will not let go',
       caption:
-        'Sometimes the day starts before the body is ready. Naming the activation is already a first clinical cue.',
+        'Sometimes the day starts before the body is ready. Naming the activation is already a first step.',
       width: 1536,
       height: 1024,
     },

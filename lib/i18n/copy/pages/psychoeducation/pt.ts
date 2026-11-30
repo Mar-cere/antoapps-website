@@ -713,7 +713,7 @@ const guides: Record<PsychoeducationSlug, PsychoeducationGuide> = {
       src: '/assets/images/editorial/anto-editorial-morning-pause.webp',
       alt: 'Manhã em pausa junto a uma janela com luz suave — espaço quieto quando a preocupação não solta',
       caption:
-        'Às vezes o dia começa antes de o corpo estar pronto. Nomear a ativação já é um primeiro dado clínico.',
+        'Às vezes o dia começa antes de o corpo estar pronto. Nomear a ativação já é um primeiro passo.',
       width: 1536,
       height: 1024,
     },
