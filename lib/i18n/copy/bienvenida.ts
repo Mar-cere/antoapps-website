@@ -5,6 +5,7 @@ import {
   getAppScreenshotAlt,
 } from '@/lib/assets/app-screenshots';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
+import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
 
 export type BienvenidaVariant = 'A' | 'B' | 'C';
 
@@ -210,7 +211,7 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
         stickyDesktopAria: 'Go to download options',
         finalCta: `Download on the App Store — ${trial.short}`,
         line: `${trial.short} · cancel anytime in the App Store`,
-        pricingLine: 'Then US$4.20/mo · cancel anytime',
+        pricingLine: `Then ${usdLabel(PRICING_USD.month)}/mo · cancel anytime`,
         noCreditCard: 'No credit card required to start',
         aria: 'Download Anto on the App Store. Includes a 1-day free trial.',
         stickyAria: 'Download Anto on the App Store. 1-day free trial.',
@@ -478,7 +479,7 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
         stickyDesktopAria: 'Ir às opções para baixar',
         finalCta: `Baixar na App Store — ${trial.short}`,
         line: `${trial.short} · cancele quando quiser na App Store`,
-        pricingLine: 'Depois US$4.20/mês · cancele quando quiser',
+        pricingLine: `Depois ${usdLabel(PRICING_USD.month)}/mês · cancele quando quiser`,
         noCreditCard: 'Sem cartão de crédito para começar',
         aria: 'Baixar a Anto na App Store. Inclui 1 dia de teste grátis.',
         stickyAria: 'Baixar a Anto na App Store. Teste grátis de 1 dia.',
@@ -754,7 +755,7 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
       stickyDesktopAria: 'Ir a las opciones de descarga',
       finalCta: `Descargar en App Store — ${trial.short}`,
       line: `${trial.short} · cancelas cuando quieras en App Store`,
-      pricingLine: 'Luego US$4.20/mes · cancela cuando quieras',
+      pricingLine: `Luego ${usdLabel(PRICING_USD.month)}/mes · cancela cuando quieras`,
       noCreditCard: 'Sin tarjeta de crédito para empezar',
       aria: 'Descargar Anto en App Store. Incluye 1 día de prueba gratis.',
       stickyAria: 'Descargar Anto en App Store. Prueba gratis de 1 día.',

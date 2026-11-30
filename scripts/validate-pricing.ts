@@ -9,13 +9,21 @@ import {
 } from '../lib/pricing/savings';
 import { PRICING_USD } from '../lib/pricing/plans';
 
-const LOCALES: readonly Locale[] = ['es', 'en'];
+const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
+
+const APP_STORE_US_USD = { month: 5.99, threeMonths: 14.99, year: 49.99 } as const;
 
 function assertPricingInvariants(): string[] {
   const errors: string[] = [];
 
   if (PRICING_USD.month <= 0) {
     errors.push('[pricing] monthly base price must be > 0');
+  }
+
+  if (JSON.stringify(PRICING_USD) !== JSON.stringify(APP_STORE_US_USD)) {
+    errors.push(
+      `[pricing] PRICING_USD (${JSON.stringify(PRICING_USD)}) must match App Store US (${JSON.stringify(APP_STORE_US_USD)}) (three plans only)`
+    );
   }
 
   for (const locale of LOCALES) {
@@ -32,6 +40,10 @@ function assertPricingInvariants(): string[] {
       errors.push(
         `${tag} 1-month price (${monthly.price}) must match PRICING_USD.month (${PRICING_USD.month})`
       );
+    }
+
+    if (copy.plans.length !== 3) {
+      errors.push(`${tag} calculator must have 3 plans (1 month, 3 months, 1 year)`);
     }
 
     for (const plan of copy.plans) {
@@ -76,7 +88,6 @@ function assertPricingInvariants(): string[] {
     const expected = [
       `$${PRICING_USD.month.toFixed(2)}`,
       `$${PRICING_USD.threeMonths.toFixed(2)}`,
-      `$${PRICING_USD.sixMonths.toFixed(2)}`,
       `$${PRICING_USD.year.toFixed(2)}`,
     ];
     for (let i = 0; i < expected.length; i++) {
@@ -101,4 +112,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('OK: invariantes de pricing (es + en).');
+console.log('OK: invariantes de pricing (es + en + pt).');

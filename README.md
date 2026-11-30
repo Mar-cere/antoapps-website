@@ -220,10 +220,13 @@ Desarrollador Principal
 
 Anto ofrece **1 día de prueba** para explorar las funcionalidades (según el flujo de suscripción en la app) y planes flexibles basados en duración:
 
-- **1 Mes**: $3.990 CLP
-- **3 Meses**: $11.990 CLP
-- **6 Meses**: $20.990 CLP
-- **1 Año**: $39.990 CLP
+Precios en USD de App Store EE. UU.:
+
+- **1 Mes**: US$5.99
+- **3 Meses**: US$14.99 (ahorro de 17 % frente al plan mensual)
+- **1 Año**: US$49.99 (ahorro de 30 % frente al plan mensual)
+
+Fuente única de verdad: `PRICING_USD` en `lib/pricing/plans.ts`. El resto del código, los textos y los archivos `llms*.txt` leen de ahí. Los porcentajes de ahorro se calculan en `lib/pricing/savings.ts`.
 
 > 💰 Ver comparación de planes: [/comparar](/comparar)
 

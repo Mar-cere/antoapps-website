@@ -1,11 +1,10 @@
 import type { Locale } from '@/lib/i18n/config';
 
-/** Precios de referencia en USD (equivalente a los planes en App Store). */
+/** Precios en USD de App Store EE. UU. Única fuente de verdad de los precios de la web. */
 export const PRICING_USD = {
-  month: 4.2,
-  threeMonths: 12.62,
-  sixMonths: 22.09,
-  year: 42.09,
+  month: 5.99,
+  threeMonths: 14.99,
+  year: 49.99,
 } as const;
 
 export function formatUsdPrice(amount: number, locale: Locale = 'es'): string {
@@ -15,4 +14,9 @@ export function formatUsdPrice(amount: number, locale: Locale = 'es'): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount);
+}
+
+/** Etiqueta corta en prosa: `US$5.99`. */
+export function usdLabel(amount: number): string {
+  return `US$${amount.toFixed(2)}`;
 }
