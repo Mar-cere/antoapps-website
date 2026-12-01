@@ -74,7 +74,7 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
       meta: {
         title: 'How we care for what you write | Encryption and limits - Anto',
         description:
-          'Anto keeps the thread so you do not start over. Conversations travel encrypted between your phone and our servers. Only you can access your account. Anto and the model read the text. Not a substitute for therapy.',
+          'Conversations are encrypted only in transit, between your phone and our servers. Does not diagnose or replace a therapist.',
         openGraphTitle: 'How we care for what you write - Anto',
         openGraphDescription:
           'Why the thread is read, how conversations travel encrypted to the servers, and who can access the account. Not a clinical service.',
@@ -148,7 +148,7 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
       meta: {
         title: 'Como cuidamos do que você escreve | Criptografia e limites - Anto',
         description:
-          'A Anto guarda o fio para você não começar do zero. As conversas viajam criptografadas entre seu celular e nossos servidores. Só você acessa sua conta. A Anto e o modelo leem o texto. Não substitui terapia.',
+          'As conversas viajam criptografadas só em trânsito, entre o celular e os nossos servidores. Não diagnostica nem substitui um terapeuta.',
         openGraphTitle: 'Como cuidamos do que você escreve - Anto',
         openGraphDescription:
           'Por que o fio é lido, como as conversas viajam criptografadas até os servidores e quem acessa a conta. Não é um serviço clínico.',
@@ -221,7 +221,7 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
     meta: {
       title: 'Cómo cuidamos lo que escribes | Cifrado y límites - Anto',
       description:
-        'Anto guarda el hilo para no empezar de cero. Las conversaciones viajan cifradas entre tu teléfono y nuestros servidores. Solo tú accedes a tu cuenta. Anto y el modelo leen el texto. No sustituye terapia.',
+        'Las conversaciones viajan cifradas solo en tránsito, entre tu teléfono y nuestros servidores. No diagnostica ni sustituye a un terapeuta.',
       openGraphTitle: 'Cómo cuidamos lo que escribes - Anto',
       openGraphDescription:
         'Por qué se lee el hilo, cómo viajan cifradas las conversaciones hasta los servidores y quién accede a la cuenta. No es un servicio clínico.',
