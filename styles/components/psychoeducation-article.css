@@ -207,17 +207,12 @@
   z-index: 1;
   margin: 0;
   max-width: none;
-  padding: 2.75rem 1.15rem 1rem;
+  padding: 0.9rem 1.15rem 1rem;
   font-size: 0.875rem;
   line-height: 1.45;
   font-style: italic;
   color: rgba(244, 247, 251, 0.92);
-  background: linear-gradient(
-    to top,
-    rgba(16, 18, 22, 0.88) 0%,
-    rgba(16, 18, 22, 0.45) 55%,
-    transparent 100%
-  );
+  background: rgba(16, 18, 22, 0.88);
   text-wrap: pretty;
 }
 
@@ -1324,8 +1319,9 @@
 
   .psycho-guide--brief .psycho-guide__figure-caption {
     max-width: min(42rem, 100%);
-    padding: 3.25rem 1.5rem 1.15rem;
+    padding: 0.9rem 1.5rem 1.15rem;
     font-size: 0.9375rem;
+    background: rgba(16, 18, 22, 0.88);
   }
 
   /* Cuerpo: columna de lectura. Solo el ritual ∥ producto usa el shell. */
@@ -1831,7 +1827,8 @@
 
   .psycho-guide--dossier .psycho-guide__figure-caption {
     max-width: min(40rem, 100%);
-    padding: 3rem 1.25rem 1rem;
+    padding: 0.9rem 1.25rem 1rem;
+    background: rgba(16, 18, 22, 0.88);
   }
 
   .psycho-guide--dossier .psycho-guide__dossier {
