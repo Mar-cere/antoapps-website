@@ -1,6 +1,7 @@
 import { localePath, type Locale } from '@/lib/i18n/config';
 import { getAppStoreReviewSnippets } from '@/lib/app-store-reviews';
 import { PRICING_USD } from '@/lib/pricing/plans';
+import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 import type { HomeLandingScreenshotKey } from '@/lib/assets/app-screenshots';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 
@@ -240,16 +241,10 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
           popular: true,
         },
         {
-          period: '6 meses',
-          price: `$${PRICING_USD.sixMonths.toFixed(2)}`,
-          unit: 'USD',
-          save: 'Ahorra 12%',
-        },
-        {
           period: '1 año',
           price: `$${PRICING_USD.year.toFixed(2)}`,
           unit: 'USD',
-          save: 'Ahorra 17%',
+          save: `Ahorra ${PRICING_SAVINGS_PERCENT.year}%`,
         },
       ],
       ctaMicro: 'Todos los planes incluyen acceso completo · 1 día gratis',
@@ -453,16 +448,10 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
             popular: true,
           },
           {
-            period: '6 meses',
-            price: `$${PRICING_USD.sixMonths.toFixed(2)}`,
-            unit: 'USD',
-            save: 'Economize 12%',
-          },
-          {
             period: '1 ano',
             price: `$${PRICING_USD.year.toFixed(2)}`,
             unit: 'USD',
-            save: 'Economize 17%',
+            save: `Economize ${PRICING_SAVINGS_PERCENT.year}%`,
           },
         ],
         ctaMicro: 'Todos os planos incluem acesso completo · 1 dia grátis',
@@ -665,16 +654,10 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
           popular: true,
         },
         {
-          period: '6 months',
-          price: `$${PRICING_USD.sixMonths.toFixed(2)}`,
-          unit: 'USD',
-          save: 'Save 12%',
-        },
-        {
           period: '1 year',
           price: `$${PRICING_USD.year.toFixed(2)}`,
           unit: 'USD',
-          save: 'Save 17%',
+          save: `Save ${PRICING_SAVINGS_PERCENT.year}%`,
         },
       ],
       ctaMicro: 'All plans include full access · 1-day free trial',

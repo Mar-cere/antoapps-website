@@ -196,8 +196,8 @@ export function assertHomeLandingCopyInvariants(): string[] {
       errors.push(`${tag} hero.kicker no debe mencionar solo iPhone`);
     }
 
-    if (copy.pricing.cards.length !== 4) {
-      errors.push(`${tag} pricing.cards debe tener 4 ítems`);
+    if (copy.pricing.cards.length !== 3) {
+      errors.push(`${tag} pricing.cards debe tener 3 ítems (1 mes, 3 meses, 1 año)`);
     }
 
     const popular = copy.pricing.cards.filter((c) => c.popular);

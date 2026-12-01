@@ -1,5 +1,6 @@
 import { localePath, type Locale } from '@/lib/i18n/config';
 import { PRICING_USD } from '@/lib/pricing/plans';
+import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 
 export type HomeV2ChatRole = 'user' | 'anto';
@@ -109,7 +110,7 @@ export type HomeV2PriceCard = {
   price: string;
   /** Unidad junto al número grande o al total de la fila (`USD`, `/ mes`, `/ mo`). */
   unit: string;
-  /** Equivalente mensual a 2 decimales (total ÷ meses). No redondear 4.21 a 4.20. */
+  /** Equivalente mensual a 2 decimales (total ÷ meses). No redondear al precio mensual. */
   perMonth?: string;
   save?: string;
   popular?: boolean;
@@ -429,18 +430,11 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
             popular: true,
           },
           {
-            period: '6 months',
-            price: usdAmount(PRICING_USD.sixMonths),
-            unit: 'USD',
-            perMonth: `${usdPerMonth(PRICING_USD.sixMonths, 6)} / mo`,
-            save: 'Save 12%',
-          },
-          {
             period: '1 year',
             price: usdAmount(PRICING_USD.year),
             unit: 'USD',
             perMonth: `${usdPerMonth(PRICING_USD.year, 12)} / mo`,
-            save: 'Save 17%',
+            save: `Save ${PRICING_SAVINGS_PERCENT.year}%`,
           },
         ],
         ctaMicro: trial.short,
@@ -729,18 +723,11 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
             popular: true,
           },
           {
-            period: '6 meses',
-            price: usdAmount(PRICING_USD.sixMonths),
-            unit: 'USD',
-            perMonth: `${usdPerMonth(PRICING_USD.sixMonths, 6)} / mês`,
-            save: 'Economize 12%',
-          },
-          {
             period: '1 ano',
             price: usdAmount(PRICING_USD.year),
             unit: 'USD',
             perMonth: `${usdPerMonth(PRICING_USD.year, 12)} / mês`,
-            save: 'Economize 17%',
+            save: `Economize ${PRICING_SAVINGS_PERCENT.year}%`,
           },
         ],
         ctaMicro: trial.short,
@@ -1028,18 +1015,11 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           popular: true,
         },
         {
-          period: '6 meses',
-          price: usdAmount(PRICING_USD.sixMonths),
-          unit: 'USD',
-          perMonth: `${usdPerMonth(PRICING_USD.sixMonths, 6)} / mes`,
-          save: 'Ahorra 12%',
-        },
-        {
           period: '1 año',
           price: usdAmount(PRICING_USD.year),
           unit: 'USD',
           perMonth: `${usdPerMonth(PRICING_USD.year, 12)} / mes`,
-          save: 'Ahorra 17%',
+          save: `Ahorra ${PRICING_SAVINGS_PERCENT.year}%`,
         },
       ],
       ctaMicro: trial.short,

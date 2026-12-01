@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { localePath, type LegalLocale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import type { LegalPageCopy } from '@/lib/i18n/copy/legal-shared';
+import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
+import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 
 export type TermsPageMetadata = {
   title: string;
@@ -89,7 +91,7 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
           { kind: 'h3', text: '3.2. Automatic Renewal' },
           {
             kind: 'p',
-            text: 'Subscriptions automatically renew at the end of each billing period (monthly, quarterly, semi-annual, or annual, depending on the selected plan) unless canceled before the end of the current period.',
+            text: 'Subscriptions automatically renew at the end of each billing period (monthly, quarterly, or annual, depending on the selected plan) unless canceled before the end of the current period.',
           },
           {
             kind: 'p',
@@ -103,10 +105,9 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
           {
             kind: 'ul',
             items: [
-              'Monthly Plan: US$4.20',
-              '3-Month Plan: US$12.62',
-              '6-Month Plan: US$22.09 (Save 12%)',
-              'Annual Plan: US$42.09 (Save 17%)',
+              `Monthly Plan: ${usdLabel(PRICING_USD.month)}`,
+              `3-Month Plan: ${usdLabel(PRICING_USD.threeMonths)} (Save ${PRICING_SAVINGS_PERCENT.threeMonths}%)`,
+                            `Annual Plan: ${usdLabel(PRICING_USD.year)} (Save ${PRICING_SAVINGS_PERCENT.year}%)`,
             ],
           },
           {
@@ -283,7 +284,7 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
           { kind: 'h3', text: '3.2. Renovação automática' },
           {
             kind: 'p',
-            text: 'As assinaturas são renovadas automaticamente ao final de cada período de cobrança (mensal, trimestral, semestral ou anual, conforme o plano escolhido), a menos que sejam canceladas antes do fim do período atual.',
+            text: 'As assinaturas são renovadas automaticamente ao final de cada período de cobrança (mensal, trimestral ou anual, conforme o plano escolhido), a menos que sejam canceladas antes do fim do período atual.',
           },
           {
             kind: 'p',
@@ -297,10 +298,9 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
           {
             kind: 'ul',
             items: [
-              'Plano mensal: US$4.20',
-              'Plano de 3 meses: US$12.62',
-              'Plano de 6 meses: US$22.09 (Economize 12%)',
-              'Plano anual: US$42.09 (Economize 17%)',
+              `Plano mensal: ${usdLabel(PRICING_USD.month)}`,
+              `Plano de 3 meses: ${usdLabel(PRICING_USD.threeMonths)} (Economize ${PRICING_SAVINGS_PERCENT.threeMonths}%)`,
+                            `Plano anual: ${usdLabel(PRICING_USD.year)} (Economize ${PRICING_SAVINGS_PERCENT.year}%)`,
             ],
           },
           {
@@ -476,7 +476,7 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
         { kind: 'h3', text: '3.2. Renovación Automática' },
         {
           kind: 'p',
-          text: 'Las suscripciones se renuevan automáticamente al final de cada período de facturación (mensual, trimestral, semestral o anual, según el plan seleccionado) a menos que se cancele antes del final del período actual.',
+          text: 'Las suscripciones se renuevan automáticamente al final de cada período de facturación (mensual, trimestral o anual, según el plan seleccionado) a menos que se cancele antes del final del período actual.',
         },
         {
           kind: 'p',
@@ -490,10 +490,9 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
         {
           kind: 'ul',
           items: [
-            'Plan Mensual: US$4.20',
-            'Plan de 3 Meses: US$12.62',
-            'Plan de 6 Meses: US$22.09 (Ahorra 12%)',
-            'Plan Anual: US$42.09 (Ahorra 17%)',
+            `Plan Mensual: ${usdLabel(PRICING_USD.month)}`,
+            `Plan de 3 Meses: ${usdLabel(PRICING_USD.threeMonths)} (Ahorra ${PRICING_SAVINGS_PERCENT.threeMonths}%)`,
+                        `Plan Anual: ${usdLabel(PRICING_USD.year)} (Ahorra ${PRICING_SAVINGS_PERCENT.year}%)`,
           ],
         },
         {

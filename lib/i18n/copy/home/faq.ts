@@ -1,5 +1,6 @@
 import type { Locale } from '@/lib/i18n/config';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
+import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
 
 export type FaqCategoryId = 'all' | 'privacidad' | 'funcionalidad' | 'precios' | 'tecnica' | 'empresarial';
 
@@ -158,7 +159,7 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
           id: 7,
           question: '¿Cuánto cuesta usar Anto?',
           answer:
-            'Ofrecemos planes flexibles basados en duración: 1 Mes (US$4.20), 3 Meses (US$12.62), 6 Meses (US$22.09) y 1 Año (US$42.09). Todos los planes incluyen las mismas funcionalidades premium: acceso completo al asistente AI, análisis emocional avanzado, herramientas de bienestar y soporte 24/7.',
+            `Ofrecemos planes flexibles basados en duración: 1 Mes (${usdLabel(PRICING_USD.month)}), 3 Meses (${usdLabel(PRICING_USD.threeMonths)}) y 1 Año (${usdLabel(PRICING_USD.year)}). Todos los planes incluyen las mismas funcionalidades premium: acceso completo al asistente AI, análisis emocional avanzado, herramientas de bienestar y soporte 24/7.`,
           category: 'precios',
         },
         {
@@ -426,7 +427,7 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
           id: 7,
           question: 'Quanto custa usar a Anto?',
           answer:
-            'Oferecemos planos flexíveis por duração: 1 mês (US$4.20), 3 meses (US$12.62), 6 meses (US$22.09) e 1 ano (US$42.09). Todos os planos incluem as mesmas funções premium: acesso completo ao assistente de IA, análise emocional avançada, ferramentas de cuidado e suporte 24/7.',
+            `Oferecemos planos flexíveis por duração: 1 mês (${usdLabel(PRICING_USD.month)}), 3 meses (${usdLabel(PRICING_USD.threeMonths)}) e 1 ano (${usdLabel(PRICING_USD.year)}). Todos os planos incluem as mesmas funções premium: acesso completo ao assistente de IA, análise emocional avançada, ferramentas de cuidado e suporte 24/7.`,
           category: 'precios',
         },
         {
@@ -693,7 +694,7 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
         id: 7,
         question: 'How much does Anto cost?',
         answer:
-          'We offer flexible duration-based plans: 1 Month (US$4.20), 3 Months (US$12.62), 6 Months (US$22.09), and 1 Year (US$42.09). All plans include the same premium features: full access to the AI assistant, advanced emotional analysis, wellbeing tools, and 24/7 support.',
+          `We offer flexible duration-based plans: 1 Month (${usdLabel(PRICING_USD.month)}), 3 Months (${usdLabel(PRICING_USD.threeMonths)}), and 1 Year (${usdLabel(PRICING_USD.year)}). All plans include the same premium features: full access to the AI assistant, advanced emotional analysis, wellbeing tools, and 24/7 support.`,
         category: 'precios',
       },
       {

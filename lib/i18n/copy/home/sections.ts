@@ -2,6 +2,7 @@ import type { FeatureIconId, SecurityIconId } from '@/lib/types/feature-icons';
 import type { Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
+import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 
 export type FeatureCard = {
   icon: FeatureIconId;
@@ -371,7 +372,7 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
       valueBanner: {
         label: 'Mejor valor',
         highlight:
-          'Los planes de mayor duración ofrecen hasta un 17% de ahorro. Todas las funcionalidades están incluidas.',
+          `Los planes de mayor duración ofrecen hasta un ${PRICING_SAVINGS_PERCENT.year}% de ahorro. Todas las funcionalidades están incluidas.`,
       },
     },
   }),
@@ -641,7 +642,7 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
       valueBanner: {
         label: 'Best value',
         highlight:
-          'Longer plans offer up to 17% savings. All features are included.',
+          `Longer plans offer up to ${PRICING_SAVINGS_PERCENT.year}% savings. All features are included.`,
       },
     },
   }),
@@ -902,7 +903,7 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
       valueBanner: {
         label: 'Melhor valor',
         highlight:
-          'Os planos mais longos oferecem até 17% de economia. Todas as funções estão incluídas.',
+          `Os planos mais longos oferecem até ${PRICING_SAVINGS_PERCENT.year}% de economia. Todas as funções estão incluídas.`,
       },
     },
   }),

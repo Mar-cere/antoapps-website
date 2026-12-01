@@ -2,6 +2,7 @@ import { APP_VERSION } from '@/lib/app-version';
 import { localePath, type LegalLocale, type Locale } from '@/lib/i18n/config';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
+import { PRICING_USD } from '@/lib/pricing/plans';
 import { appStoreHref, googlePlayHref } from '@/lib/download-links';
 
 import { getAppScreenshotUrl } from '@/lib/assets/app-screenshots';
@@ -122,7 +123,7 @@ export function getSoftwareApplicationJsonLd(locale: Locale): JsonLd {
     operatingSystem: copy.operatingSystem,
     offers: {
       '@type': 'Offer',
-      price: '4.20',
+      price: PRICING_USD.month.toFixed(2),
       priceCurrency: 'USD',
     },
     description: copy.description,

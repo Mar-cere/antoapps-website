@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n/config';
+import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
 
 export type TrialCopy = {
   short: string;
@@ -17,7 +18,7 @@ const trialCopy: Record<Locale, TrialCopy> = {
     faqPremiumAnswer:
       'Sí. Un día completo, sin tarjeta. Acceso completo. Cancela cuando quieras. iPhone y Android.',
     faqPricingAnswer:
-      'La descarga es gratis y tienes 1 día de prueba sin costo. Después, el plan mensual parte desde US$4.20. Puedes cancelar cuando quieras desde App Store (iPhone) o Google Play (Android).',
+      `La descarga es gratis y tienes 1 día de prueba sin costo. Después, el plan mensual parte desde ${usdLabel(PRICING_USD.month)}. Puedes cancelar cuando quieras desde App Store (iPhone) o Google Play (Android).`,
     differentiatorSuffix:
       'El modelo de precios es accesible y hay período de prueba de 1 día para explorar las funciones (según el flujo en la app).',
     pricingNote: 'Incluye 1 día gratis en App Store o Google Play al descargar.',
@@ -29,7 +30,7 @@ const trialCopy: Record<Locale, TrialCopy> = {
     faqPremiumAnswer:
       'Yes. A full day, no card. Full access. Cancel anytime. iPhone and Android.',
     faqPricingAnswer:
-      'Download is free and includes a 1-day trial at no cost. After that, the monthly plan starts at US$4.20. You can cancel anytime in the App Store (iPhone) or Google Play (Android).',
+      `Download is free and includes a 1-day trial at no cost. After that, the monthly plan starts at ${usdLabel(PRICING_USD.month)}. You can cancel anytime in the App Store (iPhone) or Google Play (Android).`,
     differentiatorSuffix:
       'Pricing is accessible, with a 1-day trial to explore features (depending on the in-app flow).',
     pricingNote: 'Includes a 1-day free trial on the App Store or Google Play when you download.',
@@ -41,7 +42,7 @@ const trialCopy: Record<Locale, TrialCopy> = {
     faqPremiumAnswer:
       'Sim. Um dia inteiro, sem cartão. Acesso completo. Cancele quando quiser. iPhone e Android.',
     faqPricingAnswer:
-      'Baixar é grátis e inclui 1 dia de teste sem custo. Depois, o plano mensal começa em US$4.20. Você pode cancelar quando quiser na App Store (iPhone) ou no Google Play (Android).',
+      `Baixar é grátis e inclui 1 dia de teste sem custo. Depois, o plano mensal começa em ${usdLabel(PRICING_USD.month)}. Você pode cancelar quando quiser na App Store (iPhone) ou no Google Play (Android).`,
     differentiatorSuffix:
       'O preço é acessível e há um teste de 1 dia para explorar as funções (conforme o fluxo no app).',
     pricingNote: 'Inclui 1 dia grátis na App Store ou no Google Play ao baixar.',

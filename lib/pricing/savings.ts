@@ -7,12 +7,20 @@ export function planMonths(planId: PricingPlanId): number {
       return 1;
     case '3-months':
       return 3;
-    case '6-months':
-      return 6;
     case '1-year':
       return 12;
   }
 }
+
+/** Porcentaje de ahorro de un plan frente a pagar el plan mensual durante `months` meses. */
+export function savingsPercent(total: number, months: number, monthly: number = PRICING_USD.month): number {
+  return Math.round((1 - total / months / monthly) * 100);
+}
+
+export const PRICING_SAVINGS_PERCENT = {
+  threeMonths: savingsPercent(PRICING_USD.threeMonths, 3),
+  year: savingsPercent(PRICING_USD.year, 12),
+} as const;
 
 export function monthlyEquivalentPrice(plan: PricingPlan): number {
   return plan.price / planMonths(plan.id);
