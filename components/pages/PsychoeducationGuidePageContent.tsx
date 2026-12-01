@@ -10,6 +10,7 @@ import {
   getPsychoeducationGuide,
   psychoeducationGuidePath,
 } from '@/lib/i18n/copy/pages/psychoeducation';
+import { getResourcesPageCopy } from '@/lib/i18n/copy/pages/resources';
 import { LocaleProvider } from '@/lib/i18n/context';
 import HomeMinimalNav from '@/components/layout/HomeMinimalNav';
 import HomeMinimalFooter from '@/components/layout/HomeMinimalFooter';
@@ -20,6 +21,7 @@ import ArticleJsonLd from '@/components/seo/ArticleJsonLd';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/pages/home-v2.css';
 import '@/styles/components/psychoeducation-article.css';
+import '@/styles/components/resources-crisis.css';
 import '@/styles/components/psychoeducation-lead.css';
 
 type PsychoeducationGuidePageContentProps = {
@@ -265,6 +267,7 @@ export default function PsychoeducationGuidePageContent({
   guide,
 }: PsychoeducationGuidePageContentProps) {
   const ui = uiCopy[locale];
+  const crisisLines = getResourcesPageCopy(locale).crisis;
   const articlePath = `/recursos/${slug}`;
   const resourcesHref = localePath(locale, ui.resourcesHref);
   const homeHref = localePath(locale, '/');
@@ -660,7 +663,18 @@ export default function PsychoeducationGuidePageContent({
                     <div className="psycho-guide__outro">
                       <aside className="psycho-guide__disclaimer reveal-on-scroll" role="note">
                         <strong>{ui.disclaimerLabel}</strong>
-                        <span>{guide.disclaimer}</span>
+                        <span>
+                          {guide.disclaimer}{' '}
+                          <a
+                            href={crisisLines.linkHref}
+                            className="resources-crisis__link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {crisisLines.linkLabel}
+                            <span className="visually-hidden"> ({crisisLines.externalHint})</span>
+                          </a>
+                        </span>
                       </aside>
 
                       <div className="psycho-guide__cta reveal-on-scroll">
