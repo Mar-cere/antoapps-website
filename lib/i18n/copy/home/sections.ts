@@ -139,7 +139,7 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
           icon: 'scales',
           title: 'Escalas PHQ-9 y GAD-7',
           description:
-            'Evaluación automática con escalas clínicas validadas para depresión y ansiedad, con historial, tendencias y reportes.',
+            'Cuestionarios opcionales de autoobservación para depresión y ansiedad; muestran tendencias e historial, sin diagnóstico ni reemplazo de un profesional.',
         },
         {
           icon: 'protocols',
@@ -409,7 +409,7 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
           icon: 'scales',
           title: 'PHQ-9 and GAD-7 scales',
           description:
-            'Automatic assessment with validated clinical scales for depression and anxiety, with history, trends, and reports.',
+            'Optional self-observation questionnaires for depression and anxiety; they show trends and history, with no diagnosis and no substitute for a professional.',
         },
         {
           icon: 'protocols',
@@ -679,7 +679,7 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
           icon: 'scales',
           title: 'Escalas PHQ-9 e GAD-7',
           description:
-            'Avaliação automática com escalas clínicas validadas para depressão e ansiedade, com histórico, tendências e relatórios.',
+            'Questionários opcionais de auto-observação para depressão e ansiedade; mostram tendências e histórico, sem diagnóstico nem substituição de um profissional.',
         },
         {
           icon: 'protocols',
