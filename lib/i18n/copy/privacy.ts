@@ -68,7 +68,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'This information may include: name, email address, conversations with the AI assistant, responses to clinical scales (PHQ-9, GAD-7), and any other information you choose to share.',
+            text: 'This information may include: name, email address, conversations with the AI assistant, responses to optional self-observation questionnaires (PHQ-9, GAD-7), and any other information you choose to share.',
           },
           { kind: 'h3', text: '1.2. Information Collected Automatically' },
           {
@@ -99,7 +99,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
             kind: 'ul',
             items: [
               'Provide and improve the service: We use your conversations and data to personalize AI assistant responses and improve service quality.',
-              'Emotional analysis: We process your conversations to perform emotional analysis and detect possible cognitive distortions, using validated clinical scales.',
+              'Emotional analysis: We process your conversations to perform emotional analysis and identify thought patterns you can review.',
               'Crisis detection: We analyze your content to identify risk signals and offer support resources when needed.',
               'Subscription management: We process subscription information to manage your account and provide access to premium features.',
               'Communication: We contact you about service updates, changes to terms or policies, or to respond to your inquiries.',
@@ -265,7 +265,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'Essas informações podem incluir: nome, endereço de e-mail, conversas com o assistente de IA, respostas a escalas clínicas (PHQ-9, GAD-7) e qualquer outra informação que você escolha compartilhar.',
+            text: 'Essas informações podem incluir: nome, endereço de e-mail, conversas com o assistente de IA, respostas a questionários opcionais de auto-observação (PHQ-9, GAD-7) e qualquer outra informação que você escolha compartilhar.',
           },
           { kind: 'h3', text: '1.2. Informações coletadas automaticamente' },
           {
@@ -296,7 +296,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
             kind: 'ul',
             items: [
               'Fornecer e melhorar o serviço: Usamos suas conversas e dados para personalizar as respostas do assistente de IA e melhorar a qualidade do serviço.',
-              'Análise emocional: Tratamos suas conversas para fazer análise emocional e detectar possíveis distorções cognitivas, usando escalas clínicas validadas.',
+              'Análise emocional: Tratamos suas conversas para fazer análise emocional e identificar padrões de pensamento que você pode revisar.',
               'Detecção de crise: Analisamos seu conteúdo para identificar sinais de risco e oferecer recursos de apoio quando for necessário.',
               'Gestão de assinaturas: Tratamos informações de assinatura para gerenciar sua conta e dar acesso a funcionalidades premium.',
               'Comunicação: Entramos em contato com você sobre atualizações do serviço, mudanças nos termos ou nas políticas, ou para responder às suas perguntas.',
@@ -461,7 +461,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
         },
         {
           kind: 'p',
-          text: 'Esta información puede incluir: nombre, dirección de correo electrónico, conversaciones con el asistente AI, respuestas a escalas clínicas (PHQ-9, GAD-7), y cualquier otra información que elijas compartir.',
+          text: 'Esta información puede incluir: nombre, dirección de correo electrónico, conversaciones con el asistente AI, respuestas a cuestionarios opcionales de autoobservación (PHQ-9, GAD-7), y cualquier otra información que elijas compartir.',
         },
         { kind: 'h3', text: '1.2. Información Recopilada Automáticamente' },
         {
@@ -492,7 +492,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           kind: 'ul',
           items: [
             'Proporcionar y mejorar el servicio: Utilizamos tus conversaciones y datos para personalizar las respuestas del asistente AI y mejorar la calidad del servicio.',
-            'Análisis emocional: Procesamos tus conversaciones para realizar análisis emocional y detectar posibles distorsiones cognitivas, utilizando escalas clínicas validadas.',
+            'Análisis emocional: Procesamos tus conversaciones para realizar análisis emocional e identificar patrones de pensamiento que tú puedes revisar.',
             'Detección de crisis: Analizamos tu contenido para identificar señales de riesgo y ofrecer recursos de apoyo cuando sea necesario.',
             'Gestión de suscripciones: Procesamos información de suscripción para gestionar tu cuenta y proporcionar acceso a funcionalidades premium.',
             'Comunicación: Te contactamos sobre actualizaciones del servicio, cambios en términos o políticas, o para responder a tus consultas.',
