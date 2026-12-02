@@ -178,9 +178,9 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
         },
         {
           id: 10,
-          question: '¿Qué escalas clínicas usa Anto?',
+          question: '¿Qué cuestionarios de autoobservación ofrece Anto?',
           answer:
-            'Anto integra las escalas validadas PHQ-9 (depresión) y GAD-7 (ansiedad). Se completan de forma automática a partir del análisis de tus conversaciones y se reflejan en tu historial con tendencias y reportes. No sustituyen una evaluación clínica presencial.',
+            'Anto ofrece cuestionarios de autoobservación (como PHQ-9 y GAD-7) que tú respondes si quieres. Sirven para ver tendencias en tu propio seguimiento; no son un diagnóstico ni reemplazan la evaluación de un profesional.',
           category: 'funcionalidad',
         },
       ],
@@ -446,9 +446,9 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
         },
         {
           id: 10,
-          question: 'Quais escalas clínicas a Anto usa?',
+          question: 'Que questionários de auto-observação a Anto oferece?',
           answer:
-            'A Anto integra as escalas validadas PHQ-9 (depressão) e GAD-7 (ansiedade). Elas são preenchidas de forma automática a partir da análise das suas conversas e aparecem no histórico, com tendências e relatórios. Não substituem uma avaliação clínica presencial.',
+            'A Anto oferece questionários de auto-observação (como PHQ-9 e GAD-7) que você responde se quiser. Servem para ver tendências no seu próprio acompanhamento; não são um diagnóstico nem substituem a avaliação de um profissional.',
           category: 'funcionalidad',
         },
       ],
@@ -713,9 +713,9 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
       },
       {
         id: 10,
-        question: 'Which clinical scales does Anto use?',
+        question: 'What self-observation questionnaires does Anto offer?',
         answer:
-          'Anto integrates the validated PHQ-9 (depression) and GAD-7 (anxiety) scales. They are completed automatically from the analysis of your conversations and reflected in your history with trends and reports. They do not replace an in-person clinical assessment.',
+          'Anto offers self-observation questionnaires (such as PHQ-9 and GAD-7) that you answer if you want. They help you see trends for your own tracking; they are not a diagnosis and do not replace assessment by a professional.',
         category: 'funcionalidad',
       },
     ],
