@@ -11,7 +11,7 @@ Sitio web moderno y profesional para **Anto**, aplicación móvil de bienestar e
 **Anto** es una aplicación móvil de salud mental que utiliza inteligencia artificial para ofrecer **apoyo emocional personalizado**. **No sustituye** la atención de un profesional de la salud mental ni proporciona diagnóstico clínico. La aplicación ofrece:
 
 - 🤖 **Asistente de IA (bienestar emocional)**: Chat con OpenAI **GPT-5.4 Mini**, tono profesional y práctico. Escalas PHQ-9/GAD-7, protocolos estructurados, hub de técnicas, grafo de insights y memoria de temas recurrentes. En **v1.5.0**: home/dashboard renovado, tareas/hábitos unificados, sesión persistente y WAI post-sesión
-- 📊 **Análisis Emocional Avanzado**: Detección de patrones emocionales, evaluación clínica automática y reportes profesionales con estadísticas detalladas
+- 📊 **Acompañamiento emocional**: Seguimiento de cómo te sientes a lo largo del tiempo, con tendencias e insights para tu propio cuidado — sin diagnóstico ni evaluación clínica
 - 🚨 **Detección de Crisis**: Sistema de alertas tempranas para situaciones de riesgo
 - 🛠️ **Herramientas de Bienestar**: Ejercicios, meditaciones y recursos de salud mental
 - 🔒 **Privacidad y Seguridad**: Las conversaciones viajan cifradas entre tu teléfono y nuestros servidores. Solo tú accedes a tu cuenta.
