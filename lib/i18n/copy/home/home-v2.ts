@@ -67,6 +67,7 @@ export type HomeV2DistortionPanel = {
 
 export type HomeV2EvidenceBar = {
   label: string;
+  /** Intensidad interna opcional para el pulso; no se pinta en el panel. */
   value: number;
 };
 
@@ -80,7 +81,7 @@ export type HomeV2EvidencePanel = {
   trendLabel: string;
   trend: string;
   bars: readonly HomeV2EvidenceBar[];
-  /** Máximo de la escala (p. ej. 21 en GAD-7) para altura relativa. */
+  /** Techo legado del tipo; el panel de home usa intensidad cualitativa por semana. */
   scaleMax: number;
   insightLabel: string;
   insight: string;
@@ -306,20 +307,20 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           media: {
             kind: 'evidence',
             evidence: {
-              ariaLabel: 'Sample of how anxiety felt across four weeks',
+              ariaLabel: 'Sample of how four weeks felt',
               chromeTitle: 'Check-in',
-              scaleName: 'Anxiety',
+              scaleName: 'These weeks',
               scaleRange: 'brief check-in',
               currentLabel: 'This week',
-              currentValue: '8',
+              currentValue: 'Quieter',
               trendLabel: 'Lately',
               trend: 'A little lighter than a month ago',
-              scaleMax: 21,
+              scaleMax: 4,
               bars: [
-                { label: 'W1', value: 14 },
-                { label: 'W2', value: 12 },
-                { label: 'W3', value: 10 },
-                { label: 'W4', value: 8 },
+                { label: 'Heavy', value: 4 },
+                { label: 'Heavy', value: 3 },
+                { label: 'A little lighter', value: 2 },
+                { label: 'Quieter', value: 1 },
               ],
               insightLabel: 'What stood out',
               insight: 'The nights you scrolled less, things felt a bit quieter the next day',
@@ -599,20 +600,20 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           media: {
             kind: 'evidence',
             evidence: {
-              ariaLabel: 'Exemplo de como a ansiedade se sentiu em quatro semanas',
+              ariaLabel: 'Exemplo de como quatro semanas se sentiram',
               chromeTitle: 'Check-in',
-              scaleName: 'Ansiedade',
+              scaleName: 'Estas semanas',
               scaleRange: 'check-in breve',
               currentLabel: 'Esta semana',
-              currentValue: '8',
+              currentValue: 'Mais quieta',
               trendLabel: 'Ultimamente',
               trend: 'Um pouco mais leve do que há um mês',
-              scaleMax: 21,
+              scaleMax: 4,
               bars: [
-                { label: 'S1', value: 14 },
-                { label: 'S2', value: 12 },
-                { label: 'S3', value: 10 },
-                { label: 'S4', value: 8 },
+                { label: 'Pesada', value: 4 },
+                { label: 'Pesada', value: 3 },
+                { label: 'Um pouco mais leve', value: 2 },
+                { label: 'Mais quieta', value: 1 },
               ],
               insightLabel: 'O que se notou',
               insight: 'Nas noites em que você olhou menos o celular, o dia seguinte pareceu um pouco mais quieto',
@@ -891,20 +892,20 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
         media: {
           kind: 'evidence',
           evidence: {
-            ariaLabel: 'Ejemplo de cómo se sintió la ansiedad en cuatro semanas',
+            ariaLabel: 'Ejemplo de cómo se sintieron cuatro semanas',
             chromeTitle: 'Chequeo',
-            scaleName: 'Ansiedad',
+            scaleName: 'Estas semanas',
             scaleRange: 'chequeo breve',
             currentLabel: 'Esta semana',
-            currentValue: '8',
+            currentValue: 'Más quieta',
             trendLabel: 'Últimamente',
             trend: 'Un poco más leve que hace un mes',
-            scaleMax: 21,
+            scaleMax: 4,
             bars: [
-              { label: 'S1', value: 14 },
-              { label: 'S2', value: 12 },
-              { label: 'S3', value: 10 },
-              { label: 'S4', value: 8 },
+              { label: 'Pesada', value: 4 },
+              { label: 'Pesada', value: 3 },
+              { label: 'Algo más liviana', value: 2 },
+              { label: 'Más quieta', value: 1 },
             ],
             insightLabel: 'Lo que se notó',
             insight: 'Las noches en que miraste menos el teléfono, al día siguiente se sintió un poco más quieto',
