@@ -13,6 +13,7 @@ import { LegalDocument } from '@/components/legal/LegalDocument';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/pages/home-v2.css';
 import '@/styles/components/privacy.css';
+import '@/styles/components/resources-crisis.css';
 
 type LegalPageContentProps = {
   locale: LegalLocale;
@@ -20,17 +21,22 @@ type LegalPageContentProps = {
 };
 
 export default function LegalPageContent({ locale, copy }: LegalPageContentProps) {
-  const disclaimer =
+  const fallbackDisclaimer =
     locale === 'en'
       ? 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.'
       : locale === 'pt'
         ? 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.'
         : 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.';
+  const disclaimer = copy.disclaimer ?? fallbackDisclaimer;
   const nav = getHomeV2Copy(locale).nav;
   const label = copy.breadcrumbs.currentLabel.toLowerCase();
   const isPrivacy =
     label.includes('privacidad') || label.includes('privacidade') || label.includes('privacy');
   const switchPath = isPrivacy ? '/privacidad' : '/terminos';
+  const showCrisisLink =
+    Boolean(copy.crisisLinkHref) &&
+    Boolean(copy.crisisLinkLabel) &&
+    Boolean(copy.crisisExternalHint);
 
   return (
     <LocaleProvider locale={locale}>
@@ -47,7 +53,23 @@ export default function LegalPageContent({ locale, copy }: LegalPageContentProps
 
         <section className="legal-disclaimer" data-fade-section>
           <div className="container">
-            <p className="disclaimer-text reveal-on-scroll">{disclaimer}</p>
+            <p className="disclaimer-text reveal-on-scroll">
+              {disclaimer}
+              {showCrisisLink ? (
+                <>
+                  {' '}
+                  <a
+                    href={copy.crisisLinkHref}
+                    className="resources-crisis__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.crisisLinkLabel}
+                    <span className="visually-hidden"> ({copy.crisisExternalHint})</span>
+                  </a>
+                </>
+              ) : null}
+            </p>
           </div>
         </section>
       </main>
