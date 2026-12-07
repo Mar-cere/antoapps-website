@@ -231,7 +231,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
   if (locale === 'en') {
     return {
       hero: {
-        brand: 'Anto',
+        brand: 'anto',
         titleLine1: 'When everything costs',
         titleAccent: 'a little more.',
         support:
@@ -524,7 +524,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
   if (locale === 'pt') {
     return {
       hero: {
-        brand: 'Anto',
+        brand: 'anto',
         titleLine1: 'Quando tudo custa',
         titleAccent: 'um pouco mais.',
         support:
@@ -816,7 +816,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
 
   return {
     hero: {
-      brand: 'Anto',
+      brand: 'anto',
       titleLine1: 'Cuando todo cuesta',
       titleAccent: 'un poco más.',
       support:
