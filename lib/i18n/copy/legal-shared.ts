@@ -14,4 +14,9 @@ export type LegalPageCopy = {
   title: string;
   lastUpdated: string;
   sections: LegalSection[];
+  /** Aviso final con enlace de crisis (p. ej. /privacidad). */
+  disclaimer?: string;
+  crisisLinkLabel?: string;
+  crisisLinkHref?: string;
+  crisisExternalHint?: string;
 };
