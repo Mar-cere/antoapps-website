@@ -6,12 +6,19 @@ type HomeV2EvidencePanelProps = {
   className?: string;
 };
 
+/** Intensidad cualitativa: semana 1 más pesada → última más quieta. Sin dígitos visibles. */
+function weekIntensity(index: number, total: number): number {
+  if (total <= 1) return 1;
+  const min = 0.28;
+  return Math.max(min, 1 - (index / (total - 1)) * (1 - min));
+}
+
 /** Chequeo semanal: intensidad suave, no dashboard de barras. */
 export default function HomeV2EvidencePanel({
   evidence,
   className = '',
 }: HomeV2EvidencePanelProps) {
-  const max = evidence.scaleMax > 0 ? evidence.scaleMax : 21;
+  const weekCount = evidence.bars.length;
 
   return (
     <HomeV2PanelShell
@@ -40,18 +47,17 @@ export default function HomeV2EvidencePanel({
 
       <ol
         className="home-v2-evidence__weeks"
-        aria-label={evidence.bars.map((bar) => `${bar.label}: ${bar.value}`).join(', ')}
+        aria-label={evidence.bars.map((bar) => bar.label).join(', ')}
       >
         {evidence.bars.map((bar, index) => {
-          const intensity = Math.max(0.28, Math.min(1, bar.value / max));
+          const intensity = weekIntensity(index, weekCount);
           return (
             <li
-              key={bar.label}
+              key={`${bar.label}-${index}`}
               className="home-v2-evidence__week"
               style={{ '--home-v2-i': index, '--home-v2-intensity': intensity } as React.CSSProperties}
             >
               <span className="home-v2-evidence__pulse" aria-hidden="true" />
-              <span className="home-v2-evidence__week-value">{bar.value}</span>
               <span className="home-v2-evidence__week-label">{bar.label}</span>
             </li>
           );
