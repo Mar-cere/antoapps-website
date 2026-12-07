@@ -8,7 +8,8 @@ export const homeOgImageContentType = 'image/png';
 
 export function homeOgImageAlt(locale: Locale): string {
   const hero = getHomeV2Copy(locale).hero;
-  return `${hero.brand} — ${hero.titleLine1} ${hero.titleAccent}`.replace(/\s+/g, ' ').trim();
+  // Metadata alt usa «Anto» capitalizado; el hero visible sigue en hero.brand («anto»).
+  return `Anto — ${hero.titleLine1} ${hero.titleAccent}`.replace(/\s+/g, ' ').trim();
 }
 
 /** OG home alineado a Anto Nexus esencial (carbón + firma anto). */
