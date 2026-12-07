@@ -38,6 +38,9 @@
     "tsx": "^4.23.15",
     "typescript": "^5.4.0"
   },
+  "overrides": {
+    "cross-spawn": "7.1.2"
+  },
   "keywords": [
     "web",
     "development",
