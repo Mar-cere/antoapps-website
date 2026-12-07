@@ -4,8 +4,8 @@
 import type { Locale } from '@/lib/i18n/config';
 export const FALLBACK_DOWNLOAD_HREF = '/bienvenida';
 
-/** Ficha App Store (Chile). Solo español. */
-export const DEFAULT_APP_STORE_URL_ES = 'https://apps.apple.com/cl/app/anto/id6756631911';
+/** Ficha App Store sin país. Español. */
+export const DEFAULT_APP_STORE_URL_ES = 'https://apps.apple.com/app/anto/id6756631911';
 /** Ficha App Store sin país. Inglés. */
 export const DEFAULT_APP_STORE_URL_EN = 'https://apps.apple.com/app/anto/id6756631911';
 /** Ficha App Store sin país. Portugués de Brasil. */
@@ -39,7 +39,7 @@ export const GOOGLE_PLAY_BADGE_SVG_PATH = GOOGLE_PLAY_BADGE_ES_PATH;
 
 /**
  * Ficha de App Store según idioma.
- * ES conserva /cl. EN y PT usan la ficha sin país.
+ * ES, EN y PT usan la ficha sin país.
  * NEXT_PUBLIC_APP_STORE_URL, si está definida, sustituye la ficha en todos los idiomas.
  */
 export function appStoreHref(locale: Locale = 'es'): string {
