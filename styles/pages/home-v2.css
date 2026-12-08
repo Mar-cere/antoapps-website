@@ -949,12 +949,6 @@ body:has(.home-v2-shell) {
   box-shadow: 0 0 0 0.35rem rgba(165, 164, 255, calc(var(--home-v2-intensity, 0.5) * 0.18));
 }
 
-.home-v2-evidence__week-value {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-}
-
 .home-v2-evidence__week-label {
   font-size: 0.75rem;
   letter-spacing: 0.04em;
