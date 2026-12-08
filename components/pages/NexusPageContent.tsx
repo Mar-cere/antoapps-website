@@ -1,10 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
 import { htmlLanguage, localePath } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import { getNexusPageCopy } from '@/lib/i18n/copy/pages/nexus';
+import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 import ClientInitializer from '@/components/ClientInitializer';
 import CookieConsent from '@/components/CookieConsent';
 import HomeMinimalFooter from '@/components/layout/HomeMinimalFooter';
@@ -40,20 +42,35 @@ export default function NexusPageContent({ locale }: NexusPageContentProps) {
         <main id="main-content" lang={htmlLanguage(locale)}>
           <NexusWorld locale={locale} copy={copy} />
           <section className="nexus-trust" aria-labelledby="nexus-trust-title">
-            <h2 id="nexus-trust-title" className="visually-hidden">
-              {copy.trust.aria}
-            </h2>
-            <ul className="nexus-trust__list">
-              {copy.trust.items.map((item) => (
-                <li key={item.id} className="nexus-trust__item">
-                  <h3 className="nexus-trust__heading">{item.title}</h3>
-                  <p className="nexus-trust__body">{item.body}</p>
-                  <Link href={item.href} className="nexus-trust__link">
-                    {item.linkLabel}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="nexus-trust__inner">
+              <figure className="nexus-trust__figure">
+                <Image
+                  src={getEditorialImagePath('deskRain')}
+                  alt={copy.trust.imageAlt}
+                  width={1536}
+                  height={1024}
+                  className="nexus-trust__img"
+                  sizes="(max-width: 959px) 100vw, 46vw"
+                  quality={85}
+                />
+              </figure>
+              <div className="nexus-trust__copy">
+                <h2 id="nexus-trust-title" className="nexus-trust__title">
+                  {copy.trust.aria}
+                </h2>
+                <ul className="nexus-trust__list">
+                  {copy.trust.items.map((item) => (
+                    <li key={item.id} className="nexus-trust__item">
+                      <h3 className="nexus-trust__heading">{item.title}</h3>
+                      <p className="nexus-trust__body">{item.body}</p>
+                      <Link href={item.href} className="nexus-trust__link">
+                        {item.linkLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </section>
         </main>
         <HomeMinimalFooter
