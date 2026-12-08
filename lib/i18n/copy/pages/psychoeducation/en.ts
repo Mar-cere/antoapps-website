@@ -703,7 +703,7 @@ const guides: Record<PsychoeducationSlug, PsychoeducationGuide> = {
         'anxiety, worry, GAD, generalised anxiety disorder, panic attack, safety behaviours, avoidance, GAD-7, graded exposure, grounding, psychoeducation, CBT, Anto',
     },
     hero: {
-      title: 'Anxiety and worry',
+      title: 'Overthinking and worry: a map of the thought loop',
       subtitle:
         'A map for reading anticipatory activation: symptoms, avoidance cycles, evidence-informed interventions, and when clinical assessment makes sense.',
     },
