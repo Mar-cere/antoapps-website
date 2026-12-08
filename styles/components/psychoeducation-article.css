@@ -89,10 +89,8 @@
 
 .psycho-guide__crumb-current {
   color: var(--home-v2-ink);
-  max-width: 36ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .psycho-guide__header {
@@ -944,11 +942,6 @@
   .psycho-guide__header {
     margin-bottom: 1.5rem;
     padding-bottom: 1.35rem;
-  }
-
-  .psycho-guide__crumb-current {
-    max-width: 100%;
-    white-space: normal;
   }
 
   .psycho-guide__title {
