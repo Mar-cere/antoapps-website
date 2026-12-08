@@ -318,7 +318,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
               scaleMax: 4,
               bars: [
                 { label: 'Heavy', value: 4 },
-                { label: 'Heavy', value: 3 },
+                { label: 'Still heavy', value: 3 },
                 { label: 'A little lighter', value: 2 },
                 { label: 'Quieter', value: 1 },
               ],
@@ -611,7 +611,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
               scaleMax: 4,
               bars: [
                 { label: 'Pesada', value: 4 },
-                { label: 'Pesada', value: 3 },
+                { label: 'Ainda pesada', value: 3 },
                 { label: 'Um pouco mais leve', value: 2 },
                 { label: 'Mais quieta', value: 1 },
               ],
@@ -903,7 +903,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
             scaleMax: 4,
             bars: [
               { label: 'Pesada', value: 4 },
-              { label: 'Pesada', value: 3 },
+              { label: 'Aún pesada', value: 3 },
               { label: 'Algo más liviana', value: 2 },
               { label: 'Más quieta', value: 1 },
             ],
