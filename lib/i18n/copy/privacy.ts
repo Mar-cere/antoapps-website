@@ -182,7 +182,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'To exercise these rights, contact us at soporte@antoapps.com. We respond to requests for access, rectification, deletion, objection, portability, and withdrawal of consent within a maximum of 30 calendar days.',
+            text: 'To exercise these rights, contact us at soporte@antoapps.com. We respond to requests for access, rectification, deletion, objection, portability, and withdraw consent within a maximum of 30 calendar days.',
           },
         ],
       },
@@ -575,7 +575,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'Para ejercer estos derechos, contáctanos en soporte@antoapps.com. Respondemos las solicitudes de acceso, rectificación, eliminación, oposición, portabilidad y retiro del consentimiento en un máximo de 30 días corridos.',
+            text: 'Para ejercer estos derechos, contáctanos en soporte@antoapps.com. Respondemos las solicitudes de acceso, rectificación, eliminación, oposición, portabilidad y retirar consentimiento en un máximo de 30 días corridos.',
           },
         ],
       },
