@@ -161,7 +161,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'You may request deletion of your account and data at any time by contacting us at soporte@antoapps.com. We will delete your information in accordance with our retention policies and legal requirements.',
+            text: 'You can delete your account and your data from the Anto app. You can also request it by email at soporte@antoapps.com. We will delete your information in accordance with our retention policies and legal requirements.',
           },
         ],
       },
@@ -182,7 +182,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'To exercise these rights, contact us at soporte@antoapps.com. We will respond to your request within a reasonable timeframe.',
+            text: 'To exercise these rights, contact us at soporte@antoapps.com. We respond to requests for access, rectification, deletion, objection, portability, and withdraw consent within a maximum of 30 calendar days.',
           },
         ],
       },
@@ -358,7 +358,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'Você pode solicitar a exclusão da sua conta e dos seus dados a qualquer momento, entrando em contato conosco em soporte@antoapps.com. Excluiremos suas informações de acordo com nossas políticas de retenção e exigências legais.',
+            text: 'Você pode excluir sua conta e seus dados pelo aplicativo Anto. Também pode solicitar isso por e-mail em soporte@antoapps.com. Excluiremos suas informações de acordo com nossas políticas de retenção e exigências legais.',
           },
         ],
       },
@@ -379,7 +379,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           },
           {
             kind: 'p',
-            text: 'Para exercer esses direitos, fale conosco em soporte@antoapps.com. Responderemos à sua solicitação em um prazo razoável.',
+            text: 'Para exercer esses direitos, fale conosco em soporte@antoapps.com. Respondemos às solicitações de acesso, retificação, exclusão, oposição, portabilidade e retirada do consentimento em no máximo 30 dias corridos.',
           },
         ],
       },
@@ -552,33 +552,33 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           kind: 'p',
           text: 'Conservamos tu información personal mientras tu cuenta esté activa o según sea necesario para proporcionar servicios, cumplir con obligaciones legales, resolver disputas y hacer cumplir nuestros acuerdos.',
         },
-        {
-          kind: 'p',
-          text: 'Puedes solicitar la eliminación de tu cuenta y datos en cualquier momento contactándonos en soporte@antoapps.com. Eliminaremos tu información de acuerdo con nuestras políticas de retención y requisitos legales.',
-        },
-      ],
-    },
-    {
-      title: '6. Tus Derechos',
-      blocks: [
-        { kind: 'p', text: 'Tienes derecho a:' },
-        {
-          kind: 'ul',
-          items: [
-            'Acceso: Solicitar una copia de la información personal que tenemos sobre ti.',
-            'Rectificación: Corregir información inexacta o incompleta.',
-            'Eliminación: Solicitar la eliminación de tu información personal cuando ya no sea necesaria.',
-            'Portabilidad: Recibir tu información personal en un formato estructurado y de uso común.',
-            'Oposición: Oponerte al procesamiento de tu información personal en ciertas circunstancias.',
-            'Retirar consentimiento: Retirar tu consentimiento para el procesamiento de datos cuando se base en consentimiento.',
-          ],
-        },
-        {
-          kind: 'p',
-          text: 'Para ejercer estos derechos, contáctanos en soporte@antoapps.com. Responderemos a tu solicitud dentro de un plazo razonable.',
-        },
-      ],
-    },
+          {
+            kind: 'p',
+            text: 'Puedes borrar tu cuenta y tus datos desde la app Anto. También puedes pedirlo por correo a soporte@antoapps.com. Eliminaremos tu información de acuerdo con nuestras políticas de retención y requisitos legales.',
+          },
+        ],
+      },
+      {
+        title: '6. Tus Derechos',
+        blocks: [
+          { kind: 'p', text: 'Tienes derecho a:' },
+          {
+            kind: 'ul',
+            items: [
+              'Acceso: Solicitar una copia de la información personal que tenemos sobre ti.',
+              'Rectificación: Corregir información inexacta o incompleta.',
+              'Eliminación: Solicitar la eliminación de tu información personal cuando ya no sea necesaria.',
+              'Portabilidad: Recibir tu información personal en un formato estructurado y de uso común.',
+              'Oposición: Oponerte al procesamiento de tu información personal en ciertas circunstancias.',
+              'Retirar consentimiento: Retirar tu consentimiento para el procesamiento de datos cuando se base en consentimiento.',
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Para ejercer estos derechos, contáctanos en soporte@antoapps.com. Respondemos las solicitudes de acceso, rectificación, eliminación, oposición, portabilidad y retirar consentimiento en un máximo de 30 días corridos.',
+          },
+        ],
+      },
     {
       title: '7. Privacidad de Menores',
       blocks: [
@@ -648,7 +648,7 @@ function buildPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
         currentLabel: 'Privacy',
       },
       title: 'Privacy Policy',
-      lastUpdated: 'Last updated: January 2025',
+      lastUpdated: 'Last updated: December 2026',
       sections: buildPrivacySections(locale),
       disclaimer:
         'Anto does not diagnose or replace a therapist. If you are in crisis, seek emergency help in your country.',
@@ -666,7 +666,7 @@ function buildPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
         currentLabel: 'Privacidade',
       },
       title: 'Política de Privacidade',
-      lastUpdated: 'Última atualização: janeiro de 2025',
+      lastUpdated: 'Última atualização: dezembro de 2026',
       sections: buildPrivacySections(locale),
       disclaimer:
         'A Anto não diagnostica nem substitui um terapeuta. Se você estiver em crise, procure ajuda de emergência no seu país.',
@@ -683,7 +683,7 @@ function buildPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
       currentLabel: 'Privacidad',
     },
     title: 'Política de Privacidad',
-    lastUpdated: 'Última actualización: Enero 2025',
+    lastUpdated: 'Última actualización: Diciembre 2026',
     sections: buildPrivacySections(locale),
     disclaimer:
       'Anto no diagnostica ni sustituye a un terapeuta. Si estás en crisis, busca ayuda de emergencia en tu país.',
