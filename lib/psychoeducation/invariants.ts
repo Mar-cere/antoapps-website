@@ -10,6 +10,12 @@ const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
 
 const MIN_SECTIONS = 3;
 const MIN_PARAGRAPH_CHARS = 40;
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 155;
+
+function charCount(value: string): number {
+  return [...value].length;
+}
 
 export function assertPsychoeducationInvariants(): string[] {
   const errors: string[] = [];
@@ -34,6 +40,18 @@ export function assertPsychoeducationInvariants(): string[] {
     for (const guide of guides) {
       if (!guide.meta.title.trim() || !guide.meta.description.trim()) {
         errors.push(`${tag} guía "${guide.slug}" sin metadata completa`);
+      }
+      const titleLen = charCount(guide.meta.title);
+      const descriptionLen = charCount(guide.meta.description);
+      if (titleLen > TITLE_MAX) {
+        errors.push(
+          `${tag} guía "${guide.slug}" meta.title supera ${TITLE_MAX} caracteres (${titleLen})`
+        );
+      }
+      if (descriptionLen > DESCRIPTION_MAX) {
+        errors.push(
+          `${tag} guía "${guide.slug}" meta.description supera ${DESCRIPTION_MAX} caracteres (${descriptionLen})`
+        );
       }
       const disclaimer = guide.disclaimer.toLowerCase();
       const hasClinicalDisclaimer =

@@ -693,17 +693,17 @@ const guides: Record<PsychoeducationSlug, PsychoeducationGuide> = {
     slug: SLUGS.anxiety,
     readingMinutes: 12,
     meta: {
-      title: 'Anxiety and worry: a map to understand it | Anto',
+      title: 'Overthinking and worry: a map of the thought loop | Anto',
       description:
-        'Anxiety and worry: what happens in the body, safety behaviours, grounding, worry postponement, and when to seek help. Psychoeducation; does not diagnose.',
-      openGraphTitle: 'Anxiety and worry — complete guide',
+        'Why worry and rumination loop, and gentle ways to step out, like postponing worry. Psychoeducation; it does not diagnose or replace therapy.',
+      openGraphTitle: 'Overthinking and worry: a map of the thought loop | Anto',
       openGraphDescription:
-        'From anticipatory arousal to a map: symptoms, avoidance, CBT-informed interventions, and when to seek evaluation.',
+        'Why worry and rumination loop, and gentle ways to step out, like postponing worry. Psychoeducation; it does not diagnose or replace therapy.',
       keywords:
         'anxiety, worry, GAD, generalised anxiety disorder, panic attack, safety behaviours, avoidance, GAD-7, graded exposure, grounding, psychoeducation, CBT, Anto',
     },
     hero: {
-      title: 'Anxiety and worry',
+      title: 'Overthinking and worry: a map of the thought loop',
       subtitle:
         'A map for reading anticipatory activation: symptoms, avoidance cycles, evidence-informed interventions, and when clinical assessment makes sense.',
     },
