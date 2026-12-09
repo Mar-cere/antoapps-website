@@ -569,6 +569,12 @@
         ],
         "createdAt": "2026-11-25T13:59:53.165Z",
         "reason": "Wrappers OG; tipografía vive en el helper."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sf pro text",
+        "createdAt": "2026-12-08T16:32:52.200Z",
+        "reason": "Usuario pidió restaurar el stack tipográfico de .nexus-page como en main; alinear DESIGN.md es otro PR de sitio completo"
       }
     ],
     "ignoreRules": [],

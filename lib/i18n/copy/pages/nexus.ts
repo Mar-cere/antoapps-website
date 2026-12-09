@@ -86,6 +86,7 @@ export type NexusPageCopy = {
   };
   trust: {
     aria: string;
+    imageAlt: string;
     items: readonly NexusTrustItem[];
   };
   organismAria: string;
@@ -166,6 +167,8 @@ const copyByLocale: Record<Locale, NexusPageCopy> = {
     },
     trust: {
       aria: 'Privacidad, ciencia y límites',
+      imageAlt:
+        'Escritorio de noche junto a una ventana con lluvia, una libreta abierta y una lámpara encendida.',
       items: [
         {
           id: 'privacy',
@@ -266,6 +269,8 @@ const copyByLocale: Record<Locale, NexusPageCopy> = {
     },
     trust: {
       aria: 'Privacy, science and limits',
+      imageAlt:
+        'A desk at night by a rainy window, an open notebook and a lamp still on.',
       items: [
         {
           id: 'privacy',
@@ -366,6 +371,8 @@ const copyByLocale: Record<Locale, NexusPageCopy> = {
     },
     trust: {
       aria: 'Privacidade, ciência e limites',
+      imageAlt:
+        'Escrivaninha à noite junto a uma janela com chuva, um caderno aberto e um abajur aceso.',
       items: [
         {
           id: 'privacy',
