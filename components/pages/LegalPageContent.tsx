@@ -23,10 +23,10 @@ type LegalPageContentProps = {
 export default function LegalPageContent({ locale, copy }: LegalPageContentProps) {
   const fallbackDisclaimer =
     locale === 'en'
-      ? 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.'
+      ? 'Anto does not diagnose or replace a therapist. If you are in crisis, seek emergency help in your country.'
       : locale === 'pt'
-        ? 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.'
-        : 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.';
+        ? 'A Anto não diagnostica nem substitui um terapeuta. Se você estiver em crise, procure ajuda de emergência no seu país.'
+        : 'Anto no diagnostica ni sustituye a un terapeuta. Si estás en crisis, busca ayuda de emergencia en tu país.';
   const disclaimer = copy.disclaimer ?? fallbackDisclaimer;
   const nav = getHomeV2Copy(locale).nav;
   const label = copy.breadcrumbs.currentLabel.toLowerCase();
