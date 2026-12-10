@@ -17,10 +17,31 @@ import '@/styles/pages/home-landing-final.css';
 import '@/styles/pages/home-v2.css';
 import '@/styles/components/development.css';
 import '@/styles/components/development-readability.css';
+import '@/styles/components/resources-crisis.css';
 
 type DesarrolloPageContentProps = {
   locale: Locale;
 };
+
+const CRISIS_LINES_HREF = 'https://findahelpline.com/';
+
+const CRISIS_DISCLAIMER = {
+  en: {
+    text: 'Anto does not diagnose or replace a therapist. If you are in crisis, seek emergency help in your country.',
+    linkLabel: 'Emergency lines by country',
+    externalHint: 'Opens in a new tab',
+  },
+  pt: {
+    text: 'A Anto não diagnostica nem substitui um terapeuta. Se você estiver em crise, procure ajuda de emergência no seu país.',
+    linkLabel: 'Linhas de emergência por país',
+    externalHint: 'Abre numa nova aba',
+  },
+  es: {
+    text: 'Anto no diagnostica ni sustituye a un terapeuta. Si estás en crisis, busca ayuda de emergencia en tu país.',
+    linkLabel: 'Líneas de emergencia por país',
+    externalHint: 'Abre en una pestaña nueva',
+  },
+} as const;
 
 const FIGURE_ALT = {
   es: 'Manos con el teléfono abierto a un chat sin respuesta y, al lado, un cuaderno con preguntas escritas a mano',
@@ -155,12 +176,7 @@ function LineIcon({ glyph }: { glyph: string }) {
 export default function DesarrolloPageContent({ locale }: DesarrolloPageContentProps) {
   const copy = getDesarrolloPageCopy(locale);
   const nav = getHomeV2Copy(locale).nav;
-  const disclaimer =
-    locale === 'en'
-      ? 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.'
-      : locale === 'pt'
-        ? 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.'
-        : 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.';
+  const crisis = CRISIS_DISCLAIMER[locale];
 
   return (
     <LocaleProvider locale={locale}>
@@ -366,7 +382,18 @@ export default function DesarrolloPageContent({ locale }: DesarrolloPageContentP
 
         <section className="development-disclaimer" data-fade-section>
           <div className="container">
-            <p className="disclaimer-text reveal-on-scroll">{disclaimer}</p>
+            <p className="disclaimer-text reveal-on-scroll">
+              {crisis.text}{' '}
+              <a
+                href={CRISIS_LINES_HREF}
+                className="resources-crisis__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {crisis.linkLabel}
+                <span className="visually-hidden"> ({crisis.externalHint})</span>
+              </a>
+            </p>
           </div>
         </section>
       </main>

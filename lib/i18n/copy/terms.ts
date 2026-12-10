@@ -5,6 +5,8 @@ import type { LegalPageCopy } from '@/lib/i18n/copy/legal-shared';
 import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 
+const CRISIS_LINES_HREF = 'https://findahelpline.com/';
+
 export type TermsPageMetadata = {
   title: string;
   description: string;
@@ -638,6 +640,11 @@ function buildTermsPageCopy(locale: LegalLocale): LegalPageCopy {
       title: 'Terms of Service',
       lastUpdated: 'Last updated: January 2025',
       sections: buildTermsSections(locale),
+      disclaimer:
+        'Anto does not diagnose or replace a therapist. If you are in crisis, seek emergency help in your country.',
+      crisisLinkLabel: 'Emergency lines by country',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'Opens in a new tab',
     };
   }
 
@@ -651,6 +658,11 @@ function buildTermsPageCopy(locale: LegalLocale): LegalPageCopy {
       title: 'Termos de Serviço',
       lastUpdated: 'Última atualização: janeiro de 2025',
       sections: buildTermsSections(locale),
+      disclaimer:
+        'A Anto não diagnostica nem substitui um terapeuta. Se você estiver em crise, procure ajuda de emergência no seu país.',
+      crisisLinkLabel: 'Linhas de emergência por país',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'Abre numa nova aba',
     };
   }
 
@@ -663,6 +675,11 @@ function buildTermsPageCopy(locale: LegalLocale): LegalPageCopy {
     title: 'Términos de Servicio',
     lastUpdated: 'Última actualización: Enero 2025',
     sections: buildTermsSections(locale),
+    disclaimer:
+      'Anto no diagnostica ni sustituye a un terapeuta. Si estás en crisis, busca ayuda de emergencia en tu país.',
+    crisisLinkLabel: 'Líneas de emergencia por país',
+    crisisLinkHref: CRISIS_LINES_HREF,
+    crisisExternalHint: 'Abre en una pestaña nueva',
   };
 }
 

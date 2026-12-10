@@ -14,6 +14,7 @@ import CookieConsent from '@/components/CookieConsent';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/pages/home-v2.css';
 import '@/styles/components/security-page.css';
+import '@/styles/components/resources-crisis.css';
 
 type SecurityPageContentProps = {
   locale: Locale;
@@ -109,7 +110,18 @@ export default function SecurityPageContent({ locale }: SecurityPageContentProps
                     aria-labelledby="security-limits-title"
                   >
                     <h2 id="security-limits-title">{copy.limits.title}</h2>
-                    <p>{copy.limits.body}</p>
+                    <p>
+                      {copy.limits.body}{' '}
+                      <a
+                        href={copy.limits.crisisLinkHref}
+                        className="resources-crisis__link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {copy.limits.crisisLinkLabel}
+                        <span className="visually-hidden"> ({copy.limits.crisisExternalHint})</span>
+                      </a>
+                    </p>
                   </section>
                   <section
                     className="security-page__contact"
