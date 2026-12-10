@@ -115,8 +115,8 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
             body: 'You, when you sign in. Anto and the model, to reply and remember. The model is an AI provider that processes the text.',
           },
           {
-            title: 'Asking to delete',
-            body: 'You can ask us to delete your account and your data. We do so according to our retention policies and legal requirements.',
+            title: 'Delete your account',
+            body: 'You can delete your account and your data from the Anto app. You can also request it by email at soporte@antoapps.com. We will delete your information in accordance with our retention policies and legal requirements.',
           },
         ],
       },
@@ -128,7 +128,8 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
         title: 'Contact',
         securityLead: 'If you find a security issue, write to',
         securityEmail: DEVELOPER_EMAIL,
-        dataLead: 'To access your data or ask for deletion, write to',
+        dataLead:
+          'You can delete your account and your data from the Anto app. You can also request it by email at',
         dataEmail: SUPPORT_EMAIL,
         privacyPrefix: 'The legal detail is in the',
         privacyLabel: 'privacy policy',
@@ -189,8 +190,8 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
             body: 'Você, ao entrar. A Anto e o modelo, para responder e lembrar. O modelo é um provedor de IA que processa o texto.',
           },
           {
-            title: 'Pedir para apagar',
-            body: 'Você pode pedir que a gente apague a sua conta e os seus dados. Fazemos isso segundo as políticas de retenção e as exigências legais.',
+            title: 'Excluir a conta',
+            body: 'Você pode excluir sua conta e seus dados pelo aplicativo Anto. Também pode solicitar isso por e-mail em soporte@antoapps.com. Excluiremos suas informações de acordo com nossas políticas de retenção e exigências legais.',
           },
         ],
       },
@@ -202,7 +203,8 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
         title: 'Contato',
         securityLead: 'Se você encontrar uma falha de segurança, escreva para',
         securityEmail: DEVELOPER_EMAIL,
-        dataLead: 'Para acessar os seus dados ou pedir a exclusão, escreva para',
+        dataLead:
+          'Você pode excluir sua conta e seus dados pelo aplicativo Anto. Também pode solicitar isso por e-mail em',
         dataEmail: SUPPORT_EMAIL,
         privacyPrefix: 'O detalhe legal está na',
         privacyLabel: 'política de privacidade',
@@ -262,8 +264,8 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
           body: 'Tú, al iniciar sesión. Anto y el modelo, para responderte y recordar. El modelo es un proveedor de IA que procesa el texto.',
         },
         {
-          title: 'Pedir que se borre',
-          body: 'Puedes pedir que borremos tu cuenta y tus datos. Lo hacemos según nuestras políticas de retención y requisitos legales.',
+          title: 'Borrar la cuenta',
+          body: 'Puedes borrar tu cuenta y tus datos desde la app Anto. También puedes pedirlo por correo a soporte@antoapps.com. Eliminaremos tu información de acuerdo con nuestras políticas de retención y requisitos legales.',
         },
       ],
     },
@@ -275,7 +277,8 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
       title: 'Contacto',
       securityLead: 'Si encuentras un fallo de seguridad, escribe a',
       securityEmail: DEVELOPER_EMAIL,
-      dataLead: 'Para acceder a tus datos o pedir que se borren, escribe a',
+      dataLead:
+        'Puedes borrar tu cuenta y tus datos desde la app Anto. También puedes pedirlo por correo a',
       dataEmail: SUPPORT_EMAIL,
       privacyPrefix: 'El detalle legal está en la',
       privacyLabel: 'política de privacidad',
