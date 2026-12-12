@@ -110,15 +110,58 @@ const orgCopy: Record<CopyLocale, { description: string }> = {
   },
 };
 
+const softwareCopyFr: {
+  operatingSystem: string;
+  description: string;
+  featureList: string[];
+} = {
+  operatingSystem: 'iOS (App Store), Android (Google Play)',
+  description:
+    'App d’accompagnement émotionnel continu sur iPhone et Android, pour l’anxiété et les heures calmes, au quotidien. Quand tu es nerveux près des autres, tu écris ce qui tourne en boucle et tu repars avec un pas concret. Hub de techniques (TCC, grounding) et check-ins. N’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
+  featureList: [
+    'Accompagnement émotionnel continu',
+    'Mémoire des thèmes et des patterns',
+    'Hub de techniques (TCC, exposition, mindfulness)',
+    'Canevas ABC interactif',
+    'Graphe d’insights, ce qui t’aide et WAI post-session',
+    'Session persistante et insight du jour',
+    'Check-ins calmes pour remarquer des patterns',
+    'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte',
+    'App bilingue espagnol et anglais',
+    'Disponible sur iPhone et Android',
+    'Essai gratuit d’1 jour',
+  ],
+};
+
+const orgCopyFr: { description: string } = {
+  description:
+    'Quand tu es nerveux près des autres, anto offre un accompagnement émotionnel continu pour l’anxiété et les heures calmes, au quotidien. Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
+};
+
+function softwareCopyFor(locale: Locale) {
+  if (locale === 'fr') return softwareCopyFr;
+  return softwareCopy[resolveCopyLocale(locale)];
+}
+
+function orgCopyFor(locale: Locale) {
+  if (locale === 'fr') return orgCopyFr;
+  return orgCopy[resolveCopyLocale(locale)];
+}
+
 export function getSoftwareApplicationJsonLd(locale: Locale): JsonLd {
-  const copy = softwareCopy[resolveCopyLocale(locale)];
+  const copy = softwareCopyFor(locale);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     '@id': APP_ID,
     name: 'Anto',
-    alternateName: resolveCopyLocale(locale) === 'en' ? ['Anto app', 'Anto AI'] : ['Anto app', 'Anto IA'],
+    alternateName:
+      locale === 'fr'
+        ? ['anto app', 'anto IA']
+        : resolveCopyLocale(locale) === 'en'
+          ? ['Anto app', 'Anto AI']
+          : ['Anto app', 'Anto IA'],
     softwareVersion: APP_VERSION,
     applicationCategory: 'HealthApplication',
     inLanguage: schemaInLanguage(locale),
@@ -140,14 +183,15 @@ export function getSoftwareApplicationJsonLd(locale: Locale): JsonLd {
 }
 
 export function getOrganizationJsonLd(locale: Locale): JsonLd {
-  const copy = orgCopy[resolveCopyLocale(locale)];
+  const copy = orgCopyFor(locale);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': ORG_ID,
     name: 'Anto',
-    alternateName: ['Anto app', 'Anto IA', 'Anto AI'],
+    alternateName:
+      locale === 'fr' ? ['anto app', 'anto IA', 'anto AI'] : ['Anto app', 'Anto IA', 'Anto AI'],
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/assets/images/antoIcon.png`,
     description: copy.description,

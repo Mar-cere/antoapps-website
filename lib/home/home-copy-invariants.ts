@@ -154,21 +154,21 @@ export function assertHomeCopyInvariants(): string[] {
         errors.push(`${tag} JSON-LD featureList falta marcador v1.5 (${pattern})`);
       }
     }
+    }
 
-      const productDescriptions = [
-        String(software.description ?? ''),
-        String(getOrganizationJsonLd(locale).description ?? ''),
-        String(getWebSiteJsonLd(locale).description ?? ''),
-      ].join('\n');
-      if (
-        /entre sesiones|between sessions|entre sessões|terapeuta humano|human therapist|atención clínica|clinical care|cuidado clínico/i.test(
-          productDescriptions
-        )
-      ) {
-        errors.push(
-          `${tag} JSON-LD de producto no debe volver a «entre sesiones», «terapeuta humano» ni «atención clínica»`
-        );
-      }
+    const productDescriptions = [
+      String(getSoftwareApplicationJsonLd(locale).description ?? ''),
+      String(getOrganizationJsonLd(locale).description ?? ''),
+      String(getWebSiteJsonLd(locale).description ?? ''),
+    ].join('\n');
+    if (
+      /entre sesiones|between sessions|entre sessões|entre les rendez-vous|terapeuta humano|human therapist|atención clínica|clinical care|cuidado clínico|suivi clinique/i.test(
+        productDescriptions
+      )
+    ) {
+      errors.push(
+        `${tag} JSON-LD de producto no debe volver a «entre sesiones», «terapeuta humano» ni «atención clínica»`
+      );
     }
 
     const faqJsonLd = getFaqPageJsonLd(locale);

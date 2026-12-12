@@ -699,7 +699,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
           {
             question: 'Est-ce qu’anto remplace un suivi professionnel ?',
             answer:
-              'Non. anto complète le soutien professionnel : il t’accompagne entre les rendez-vous avec des outils fondés sur des preuves.',
+              'Non. Il t’accompagne les jours durs et les heures calmes. Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
           },
           {
             question: 'Y a-t-il un essai gratuit ?',
