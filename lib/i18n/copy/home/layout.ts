@@ -242,6 +242,74 @@ const layoutCopy: Record<CopyLocale, SiteLayoutCopy> = {
   },
 };
 
+const layoutCopyFr: SiteLayoutCopy = {
+  header: {
+    navAria: 'Navigation principale',
+    logoAria: 'anto — Aller à l’accueil',
+    menuToggleAria: 'Ouvrir ou fermer le menu de navigation',
+    downloadAria: 'Choisir la boutique pour télécharger anto',
+    download: 'Télécharger',
+    appStore: 'App Store',
+    googlePlay: 'Google Play',
+    appStoreAria: 'Télécharger anto sur l’App Store',
+    googlePlayAria: 'Télécharger anto sur Google Play',
+    links: [
+      { href: '/fr', label: 'Accueil' },
+      { href: '/fr/app', label: 'L’app' },
+      { href: '/fr#home-feat-product', label: 'L’app' },
+      { href: '/fr/desarrollo', label: 'Développement' },
+      { href: '/fr/contacto', label: 'Contact' },
+    ],
+  },
+  stickyNav: {
+    aria: 'Navigation rapide',
+    items: [
+      { id: 'inicio', label: 'Accueil', href: '#inicio' },
+      { id: 'home-feat-product', label: 'L’app', href: '#home-feat-product' },
+      { id: 'precios', label: 'Tarifs', href: '#precios' },
+    ],
+  },
+  footer: {
+    tagline: 'Améliorer le bien-être émotionnel, une conversation à la fois.',
+    product: 'Produit',
+    company: 'Entreprise',
+    legal: 'Mentions légales',
+    rights: 'Tous droits réservés.',
+    productLinks: [
+      { href: '/fr/app', label: 'L’application' },
+      { href: '/fr#home-feat-product', label: 'L’app' },
+      { href: '/fr#precios', label: 'Tarifs' },
+      { href: '/fr/privacidad', label: 'Confidentialité' },
+    ],
+    companyLinks: [
+      { href: '/fr/sobre-nosotros', label: 'À propos' },
+      { href: '/fr/contacto', label: 'Contact' },
+      { href: '/fr/recursos', label: 'Ressources' },
+      { href: '/fr/desarrollo', label: 'Développement' },
+      { href: '/fr/changelog', label: 'Journal des versions' },
+    ],
+    legalLinks: [
+      { href: '/fr/privacidad', label: 'Politique de confidentialité' },
+      { href: '/fr/terminos', label: 'Conditions d’utilisation' },
+      { href: '/fr/seguridad', label: 'Sécurité' },
+    ],
+  },
+  cookies: {
+    title: '🍪 Cookies',
+    compact: 'Nous utilisons des cookies pour l’analyse.',
+    full:
+      'Nous utilisons des cookies pour améliorer ton expérience, analyser le trafic du site et personnaliser le contenu. En cliquant sur « Accepter », tu consens à l’usage des cookies selon notre',
+    privacy: 'Politique de confidentialité',
+    reject: 'Refuser',
+    accept: 'Accepter',
+  },
+  ui: {
+    scrollToTop: 'Retour en haut',
+    emailAria: 'E-mail de l’entreprise',
+  },
+};
+
 export function getSiteLayoutCopy(locale: Locale): SiteLayoutCopy {
+  if (locale === 'fr') return layoutCopyFr;
   return withFrenchUrlFallback(locale, layoutCopy[resolveCopyLocale(locale)]);
 }

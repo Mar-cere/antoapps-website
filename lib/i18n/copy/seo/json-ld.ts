@@ -182,6 +182,9 @@ export function getFaqPageJsonLd(locale: Locale): JsonLd {
 }
 
 function websiteDescription(locale: Locale): string {
+  if (locale === 'fr') {
+    return 'anto — quand tout coûte un peu plus. Quand tu es nerveux près des autres, il y a un accompagnement émotionnel continu sur iPhone et Android pour l’anxiété et les heures calmes, au quotidien. Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel.';
+  }
   locale = resolveCopyLocale(locale);
   if (locale === 'en') {
     return 'Anto — when everything costs a little more. When you feel nervous around people, there is ongoing emotional support on iPhone and Android for anxiety and quiet hours, day to day. It does not diagnose or replace a therapist.';

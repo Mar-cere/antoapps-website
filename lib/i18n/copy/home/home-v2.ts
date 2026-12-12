@@ -1,4 +1,4 @@
-import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
+import { localePath, type Locale } from '@/lib/i18n/config';
 import { PRICING_USD } from '@/lib/pricing/plans';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
@@ -814,6 +814,300 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
     };
   }
 
+
+  if (locale === 'fr') {
+    return {
+      hero: {
+        brand: 'anto',
+        titleLine1: 'Quand tout coûte',
+        titleAccent: 'un peu plus.',
+        support:
+          'Pour les heures calmes, quand la journée est finie et pas la tête. Tu écris ce qui tourne en boucle et tu repars avec un pas pour ce soir.',
+        ctaStoreLabel: 'Télécharger sur',
+        ctaStoreText: 'App Store',
+        ctaBadge: trial.short,
+        ctaMicro: `${trial.short} · Sans carte · Annule quand tu veux`,
+        storeAria: 'Télécharger anto sur l’App Store',
+        ctaPlayLabel: 'Disponible sur',
+        ctaPlayText: 'Google Play',
+        ctaPlayBadge: trial.short,
+        androidStoreAria: 'Télécharger anto sur Google Play',
+        imageAlt: 'Lumière du soir dans une pièce calme, fenêtre au crépuscule',
+        chat: {
+          ariaLabel: 'Exemple de conversation anto sur l’anxiété au travail',
+          messages: [
+            {
+              role: 'user',
+              text: 'Je n’arrive pas à dormir. Présentation vendredi et la tête ne s’arrête pas.',
+            },
+            {
+              role: 'anto',
+              text: 'Qu’est-ce qui revient le plus ?',
+            },
+            {
+              role: 'user',
+              text: 'Avoir un blanc. Que tout le monde le voie.',
+            },
+            {
+              role: 'anto',
+              text: 'Ce soir, ouvre juste la première diapo. Deux minutes. Puis ferme. Ça n’a pas à bien se passer.',
+            },
+          ],
+        },
+      },
+      nav: {
+        cta: 'Télécharger',
+        ctaAria: 'Télécharger anto pour ton appareil',
+      },
+      recognize: {
+        lead: 'Il y a des jours où tu n’es pas vraiment mal.',
+        body: 'Pas besoin d’être en crise pour avoir besoin de compagnie. anto est là pour ce moment entre la journée et le lit, sans rendez-vous.',
+        imageAlt: 'Bureau de nuit sous la pluie, carnet ouvert et lampe chaude',
+      },
+      moments: [
+        {
+          id: 'distortion',
+          imageAlt: 'Mains près d’une fenêtre, un téléphone, une tasse et un carnet ouvert',
+          title: 'Il attrape la spirale. Puis aide à la desserrer.',
+          body: 'Quand l’esprit saute au pire scénario, anto le nomme et propose un petit chemin.',
+          media: {
+            kind: 'distortion',
+            distortion: {
+              ariaLabel: 'Exemple : nommer une pensée catastrophique et suggérer un court exercice',
+              chromeTitle: 'Dans le chat',
+              thoughtLabel: 'Ce qui est apparu',
+              thought: '« Si j’ai un blanc, ma carrière est finie. »',
+              labelHint: 'Ça ressemble à',
+              labelName: 'Imaginer le pire scénario',
+              reframeLabel: 'Une autre façon de le tenir',
+              reframe: 'Avoir un blanc sur une diapo, c’est gênant, pas la fin d’une carrière.',
+              techniqueLabel: 'Un prochain pas',
+              technique: 'Un exercice court (~3 min) : séparer ce qui s’est passé de ce que tu as imaginé.',
+            },
+          },
+        },
+        {
+          id: 'evidence',
+          title: 'Des check-ins calmes. Pour remarquer ce qui a allégé.',
+          body: 'Pas un diagnostic. Juste un miroir de comment les semaines se sont senties.',
+          reverse: true,
+          media: {
+            kind: 'evidence',
+            evidence: {
+              ariaLabel: 'Exemple de comment quatre semaines se sont senties',
+              chromeTitle: 'Check-in',
+              scaleName: 'Ces semaines',
+              scaleRange: 'check-in bref',
+              currentLabel: 'Cette semaine',
+              currentValue: 'Plus calme',
+              trendLabel: 'Dernièrement',
+              trend: 'Un peu plus légère qu’il y a un mois',
+              scaleMax: 4,
+              bars: [
+                { label: 'lourde', value: 4 },
+                { label: 'encore lourde', value: 3 },
+                { label: 'un peu plus légère', value: 2 },
+                { label: 'plus calme', value: 1 },
+              ],
+              insightLabel: 'Ce qui s’est remarqué',
+              insight: 'Les soirs où tu as moins scrollé, le lendemain a semblé un peu plus calme',
+              disclaimer:
+                'Juste un exemple. Ces check-ins aident à remarquer des patterns. Ils n’établissent pas de diagnostic et ne remplacent pas un suivi professionnel.',
+            },
+          },
+        },
+        {
+          id: 'privacy',
+          title: 'Ton espace reste le tien.',
+          body: 'anto et le modèle lisent le texte seulement pour rendre le service.',
+          media: {
+            kind: 'privacy',
+            privacy: {
+              ariaLabel: 'Engagements de confidentialité dans anto',
+              chromeTitle: 'Confidentialité',
+              lead: 'Du soin sans public.',
+              points: [
+                'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte',
+                'Nous ne vendons pas tes données',
+                'Pas de pubs construites sur ton histoire',
+              ],
+            },
+          },
+        },
+      ],
+      product: {
+        chatCaption: 'Voilà comment anto répond ce soir-là.',
+        youLabel: 'Toi',
+        antoLabel: 'anto',
+        chat: [
+          {
+            role: 'anto',
+            text: 'Ta tête est restée en mode alerte, et ça fatigue beaucoup. Si ça t’aide, on peut baisser un peu la pression de ce soir et ranger ce qui revient le plus.',
+          },
+          {
+            role: 'anto',
+            text: 'Ça pèse parce que ce n’est pas seulement la présentation. C’est l’idée de te montrer et de sentir que tout le monde le verrait. Si tu veux, on peut rester sur cette peur et la rendre un peu plus maniable.',
+          },
+        ],
+        guideKicker: 'Micro-guide',
+        guideTitle: 'Nerveux près des autres',
+        guideDek: 'Préparer les interactions qui montent la tension.',
+        guideSteps: [
+          {
+            title: 'Prédiction',
+            body: 'Que penses-tu qu’il va se passer ? Écris-le comme une hypothèse.',
+          },
+          {
+            title: 'Autre explication',
+            body: 'Quelle autre lecture est possible ?',
+          },
+          {
+            title: 'Micro-pas',
+            body: 'Définis le plus petit geste social (saluer, une question).',
+          },
+        ],
+        guideRead: {
+          href: localePath(locale, '/recursos/ansiedad-y-preocupacion'),
+          label: 'Anxiété et inquiétude',
+        },
+      },
+      foundation: {
+        title: 'Pas un chat qui oublie.',
+        support: 'Ce que tu dis aujourd’hui est encore là la prochaine fois.',
+        guide: {
+          href: localePath(locale, '/recursos/grounding-ansiedad-crisis'),
+          label: 'Quand l’anxiété monte',
+          note: 'Un court guide de grounding, si le moment se resserre.',
+        },
+        pillars: [
+          {
+            title: 'Une mémoire qui t’accompagne',
+            body: 'Des thèmes qui reviennent et des patterns que tu peux remarquer, pas une conversation vide à chaque fois.',
+          },
+          {
+            title: 'Des techniques quand tu en as besoin',
+            body: 'De courts guides dans le hub, quelques minutes chacun.',
+            example: 'guide',
+          },
+          {
+            title: 'À toute heure',
+            body: 'Même à 3 h du matin, sans rien réserver.',
+          },
+        ],
+      },
+      still: {
+        line: 'Certaines nuits ont juste besoin d’un endroit où atterrir.',
+        imageAlt: 'Lumière du matin sur une chaise vide près de la fenêtre',
+      },
+      reviews: {
+        title: 'Des personnes réelles. Des nuits difficiles.',
+        sourceLabel: 'Avis publics sur l’App Store',
+        starsAria: '5 étoiles sur l’App Store',
+      },
+      pricing: {
+        title: 'Commence quand tu en as besoin.',
+        subtitle: 'Un jour gratuit. Accès complet sur tous les forfaits. Annule quand tu veux.',
+        popularBadge: 'Le plus choisi',
+        cards: [
+          { period: '1 mois', price: usdAmount(PRICING_USD.month), unit: '/ mois' },
+          {
+            period: '3 mois',
+            price: usdAmount(PRICING_USD.threeMonths),
+            unit: 'USD',
+            perMonth: `${usdPerMonth(PRICING_USD.threeMonths, 3)} / mois · USD`,
+            popular: true,
+          },
+          {
+            period: '1 an',
+            price: usdAmount(PRICING_USD.year),
+            unit: 'USD',
+            perMonth: `${usdPerMonth(PRICING_USD.year, 12)} / mois`,
+            save: `Économise ${PRICING_SAVINGS_PERCENT.year}%`,
+          },
+        ],
+        ctaMicro: trial.short,
+      },
+      faq: {
+        title: 'Ce qu’on demande souvent.',
+        items: [
+          {
+            question: 'Qu’est-ce qu’anto ?',
+            answer:
+              'anto est une app d’accompagnement émotionnel au quotidien. Elle utilise une assistance d’IA en arrière-plan. Elle n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Disponible sur iPhone et Android.',
+          },
+          {
+            question: 'Qu’y a-t-il à part le chat ?',
+            answer:
+              'Une mémoire des thèmes, un hub de techniques (avec un canevas ABC interactif), des check-ins pour remarquer des patterns, et un écran d’accueil pour la journée. La conversation est une partie, pas tout le produit.',
+          },
+          {
+            question: 'Mes conversations sont-elles privées ?',
+            answer:
+              'Oui. Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte. Nous ne vendons pas le fil et ne l’utilisons pas pour de la pub.',
+          },
+          {
+            question: 'Est-ce qu’anto remplace un suivi professionnel ?',
+            answer:
+              'Non. Il t’accompagne les jours durs et les heures calmes. Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
+          },
+          {
+            question: 'Y a-t-il un essai gratuit ?',
+            answer:
+              'Oui. Une journée complète. Accès complet. Annule quand tu veux. iPhone et Android.',
+          },
+        ],
+        moreHref: localePath(locale, '/recursos'),
+        moreLabel: 'Plus de ressources',
+      },
+      explore: {
+        title: 'Continuer à explorer',
+        links: [
+          {
+            href: '/recursos',
+            label: 'Ressources',
+            description: 'Anxiété, grounding, TCC et d’autres guides',
+          },
+          {
+            href: '/recursos/grounding-ansiedad-crisis',
+            label: 'Quand l’anxiété monte',
+            description: 'Grounding 5-4-3-2-1 pour les moments intenses',
+          },
+          {
+            href: '/recursos/ansiedad-y-preocupacion',
+            label: 'Anxiété et inquiétude',
+            description: 'La carte, y compris quand tu es nerveux près des autres',
+          },
+          {
+            href: '/recursos/escalas-phq9-gad7',
+            label: 'Questionnaires d’auto-évaluation',
+            description: 'Ce que ces questionnaires demandent, et leurs limites',
+          },
+          {
+            href: '/app',
+            label: 'L’app',
+            description: 'Ce qu’anto inclut sur iPhone et Android',
+          },
+          {
+            href: '/seguridad',
+            label: 'Sécurité',
+            description: 'Pourquoi le fil est lu, et comment il est gardé',
+          },
+        ],
+        coda: {
+          trust: ['Privé par conception'],
+          disclaimer:
+            'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. En crise, cherche de l’aide via findahelpline.com.',
+        },
+      },
+      finalCta: {
+        title: 'Quand tu as besoin que l’intensité baisse.',
+        subtitle: 'Commence aujourd’hui. Un jour gratuit.',
+        micro: `${trial.short} · Annule quand tu veux`,
+        imageAlt: 'Nuit blanche : pièce sombre, douce lumière de lampe près d’un lit vide',
+      },
+    };
+  }
+
   return {
     hero: {
       brand: 'anto',
@@ -1107,7 +1401,5 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
 }
 
 export function getHomeV2Copy(locale: Locale): HomeV2Copy {
-  const requestedLocale = locale;
-  locale = resolveCopyLocale(locale);
-  return withFrenchUrlFallback(requestedLocale, buildHomeV2Copy(locale));
+  return buildHomeV2Copy(locale);
 }

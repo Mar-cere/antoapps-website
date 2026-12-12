@@ -1,4 +1,4 @@
-import { withFrenchUrlFallback, type Locale, type CopyLocale, resolveCopyLocale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import type { BienvenidaV2TrustIcon } from '@/lib/i18n/copy/bienvenida';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
@@ -23,7 +23,7 @@ export type HomeHeroCopy = {
   appHref: string;
 };
 
-const homeHeroCopy: Record<CopyLocale, (trialShort: string) => HomeHeroCopy> = {
+const homeHeroCopy: Record<Locale, (trialShort: string) => HomeHeroCopy> = {
   es: (trialShort) => ({
     eyebrow: 'Apoyo emocional con IA',
     titlePrefix: 'Cuando tu mente\nno para,',
@@ -105,9 +105,36 @@ const homeHeroCopy: Record<CopyLocale, (trialShort: string) => HomeHeroCopy> = {
     ],
     appHref: localePath('pt', '/app'),
   }),
+  fr: (trialShort) => ({
+    eyebrow: 'Soutien émotionnel avec l’IA',
+    titlePrefix: 'Quand ton esprit\nne s’arrête pas,',
+    titleHighlight: 'anto t’aide\nà atterrir.',
+    subtitle: 'Écris ce que tu ressens. Reçois de la clarté et un pas concret en quelques secondes.',
+    heroReview: {
+      quote: 'Je l’utilise quand l’anxiété me réveille. En quelques minutes, l’intensité baisse un peu.',
+      author: 'Camila S.',
+      source: 'App Store',
+    },
+    ctaStoreLabel: 'Télécharger sur',
+    ctaStoreText: 'App Store',
+    ctaBadge: trialShort,
+    ctaMicro: `${trialShort} · Sans carte · Annule quand tu veux`,
+    ctaSecondary: 'Voir comment ça marche',
+    storeAria: 'Télécharger anto sur l’App Store',
+    androidCta: 'Télécharger sur Google Play',
+    androidLink: 'Aussi sur Google Play',
+    androidStoreAria: 'Télécharger anto sur Google Play',
+    starsAria: '5 étoiles sur l’App Store',
+    trustItems: [
+      { icon: 'lock', label: 'Privé' },
+      { icon: 'no-card', label: 'Sans carte' },
+      { icon: 'chile', label: 'Fait au Chili' },
+    ],
+    appHref: localePath('fr', '/app'),
+  }),
 };
 
 export function getHomeHeroCopy(locale: Locale): HomeHeroCopy {
   const trial = getTrialCopy(locale);
-  return withFrenchUrlFallback(locale, homeHeroCopy[resolveCopyLocale(locale)](trial.short));
+  return homeHeroCopy[locale](trial.short);
 }

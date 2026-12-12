@@ -16,7 +16,8 @@ import {
   getWebSiteJsonLd,
 } from '@/lib/i18n/copy/seo/json-ld';
 
-const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly Locale[] = ['es', 'en', 'pt', 'fr'];
+const COPY_LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
 
 const EXPECTED_FEATURE_CARD_COUNT = 9;
 const EXPECTED_WHATS_NEW_ITEMS = 6;
@@ -49,11 +50,13 @@ export function assertHomeCopyInvariants(): string[] {
 
   for (const locale of LOCALES) {
     const tag = `[${locale}]`;
-    const sections = getHomeSectionsCopy(locale);
-    const whatsNew = getWhatsNewCopy(locale);
-    const faq = getHomeFaqCopy(locale);
-    const cards = sections.features.cards;
+    const skipLegacyHome = locale === 'fr';
+    const sections = skipLegacyHome ? null : getHomeSectionsCopy(locale);
+    const whatsNew = skipLegacyHome ? null : getWhatsNewCopy(locale);
+    const faq = skipLegacyHome ? null : getHomeFaqCopy(locale);
+    const cards = sections?.features.cards ?? [];
 
+    if (!skipLegacyHome && sections && whatsNew && faq) {
     if (cards.length !== EXPECTED_FEATURE_CARD_COUNT) {
       errors.push(`${tag} features.cards debe tener ${EXPECTED_FEATURE_CARD_COUNT} ítems (tiene ${cards.length})`);
     }
@@ -109,7 +112,7 @@ export function assertHomeCopyInvariants(): string[] {
       pt: [/hub de técnicas/i, /WAI pós-sessão/i, /entrar de novo toda vez/i],
     };
     const faqQuestions = allFaq.map((item) => item.question).join('\n');
-    for (const pattern of requiredV15FaqQuestions[locale]) {
+    for (const pattern of requiredV15FaqQuestions[locale as CopyLocale]) {
       if (!pattern.test(faqQuestions)) {
         errors.push(`${tag} FAQ falta pregunta v1.5 esperada: ${pattern}`);
       }
@@ -123,7 +126,7 @@ export function assertHomeCopyInvariants(): string[] {
     }
 
     const landingText = landingFeatureText(locale);
-    for (const pattern of V15_LANDING_MARKERS[locale]) {
+    for (const pattern of V15_LANDING_MARKERS[locale as CopyLocale]) {
       if (!pattern.test(landingText)) {
         errors.push(`${tag} landing-final featureRows debe reflejar v1.5 (${pattern})`);
       }
@@ -146,9 +149,25 @@ export function assertHomeCopyInvariants(): string[] {
     const featureList = Array.isArray(software.featureList)
       ? (software.featureList as string[]).join(' ')
       : '';
-    for (const pattern of V15_JSON_LD_MARKERS[locale]) {
+    for (const pattern of V15_JSON_LD_MARKERS[locale as CopyLocale]) {
       if (!pattern.test(featureList)) {
         errors.push(`${tag} JSON-LD featureList falta marcador v1.5 (${pattern})`);
+      }
+    }
+
+      const productDescriptions = [
+        String(software.description ?? ''),
+        String(getOrganizationJsonLd(locale).description ?? ''),
+        String(getWebSiteJsonLd(locale).description ?? ''),
+      ].join('\n');
+      if (
+        /entre sesiones|between sessions|entre sessões|terapeuta humano|human therapist|atención clínica|clinical care|cuidado clínico/i.test(
+          productDescriptions
+        )
+      ) {
+        errors.push(
+          `${tag} JSON-LD de producto no debe volver a «entre sesiones», «terapeuta humano» ni «atención clínica»`
+        );
       }
     }
 
@@ -178,21 +197,6 @@ export function assertHomeCopyInvariants(): string[] {
     if (homeV2.explore.links.length !== 6) {
       errors.push(
         `${tag} home-v2 explore debe tener 6 links (hub + grounding + mapa de ansiedad + cuestionarios + app + seguridad)`
-      );
-    }
-
-    const productDescriptions = [
-      String(software.description ?? ''),
-      String(getOrganizationJsonLd(locale).description ?? ''),
-      String(getWebSiteJsonLd(locale).description ?? ''),
-    ].join('\n');
-    if (
-      /entre sesiones|between sessions|entre sessões|terapeuta humano|human therapist|atención clínica|clinical care|cuidado clínico/i.test(
-        productDescriptions
-      )
-    ) {
-      errors.push(
-        `${tag} JSON-LD de producto no debe volver a «entre sesiones», «terapeuta humano» ni «atención clínica»`
       );
     }
 
@@ -227,8 +231,10 @@ export function assertHomeCopyInvariants(): string[] {
       errors.push(`${tag} home-v2 pricing debe tener 3 planes (1 mes, 3 meses, 1 año)`);
     }
     const [monthCard, threeCard, yearCard] = homeV2.pricing.cards;
-    const monthUnit = locale === 'en' ? '/ mo' : locale === 'pt' ? '/ mês' : '/ mes';
-    const perMonthUnit = locale === 'en' ? '/ mo' : locale === 'pt' ? '/ mês' : '/ mes';
+    const monthUnit =
+      locale === 'en' ? '/ mo' : locale === 'pt' ? '/ mês' : locale === 'fr' ? '/ mois' : '/ mes';
+    const perMonthUnit =
+      locale === 'en' ? '/ mo' : locale === 'pt' ? '/ mês' : locale === 'fr' ? '/ mois' : '/ mes';
     const threePerMonth = (PRICING_USD.threeMonths / 3).toFixed(2);
     const yearPerMonth = (PRICING_USD.year / 12).toFixed(2);
 
@@ -263,7 +269,13 @@ export function assertHomeCopyInvariants(): string[] {
     }
     const yearSave = PRICING_SAVINGS_PERCENT.year;
     const expectedYearSave =
-      locale === 'es' ? `Ahorra ${yearSave}%` : locale === 'en' ? `Save ${yearSave}%` : `Economize ${yearSave}%`;
+      locale === 'es'
+        ? `Ahorra ${yearSave}%`
+        : locale === 'en'
+          ? `Save ${yearSave}%`
+          : locale === 'fr'
+            ? `Économise ${yearSave}%`
+            : `Economize ${yearSave}%`;
     if (yearCard.save !== expectedYearSave) {
       errors.push(`${tag} home-v2 1 año debe mostrar "${expectedYearSave}" (calculado desde PRICING_USD)`);
     }
@@ -285,11 +297,57 @@ export function assertHomeCopyInvariants(): string[] {
       if (!/primeiro slide/i.test(heroMessages[3].text)) {
         errors.push(`${tag} home-v2 hero chat (Anto) deve ser o segundo turno`);
       }
+    } else if (locale === 'fr') {
+      if (!/avoir un blanc/i.test(heroMessages[2].text)) {
+        errors.push(`${tag} home-v2 hero chat (user) doit être le second échange`);
+      }
+      if (!/première diapo/i.test(heroMessages[3].text)) {
+        errors.push(`${tag} home-v2 hero chat (anto) doit être le second échange`);
+      }
     } else if (
       !/blanking out/i.test(heroMessages[2].text) ||
       !/tonight just open slide one/i.test(heroMessages[3].text)
     ) {
       errors.push(`${tag} home-v2 hero EN debe conservar el último par user+Anto del mock`);
+    }
+
+    if (locale === 'fr') {
+      const surface = homeV2Surface;
+      for (const word of ['thérapie', 'traitement', 'diagnostic'] as const) {
+        const re = new RegExp(word, 'gi');
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(surface)) !== null) {
+          const start = Math.max(0, match.index - 48);
+          const window = surface.slice(start, match.index + word.length + 8).toLowerCase();
+          const negated =
+            /pas (un |de )?/.test(window) ||
+            /n['’]est pas/.test(window) ||
+            /n['’]établit pas/.test(window) ||
+            /ne remplace pas/.test(window);
+          if (!negated) {
+            errors.push(`${tag} home-v2 no debe prometer «${word}» sin negación`);
+            break;
+          }
+        }
+      }
+      if (homeV2.hero.brand !== 'anto' || homeV2.product.antoLabel !== 'anto') {
+        errors.push(`${tag} home-v2 marca visible debe ser «anto» en minúscula`);
+      }
+      if (/\bAnto\b/.test(homeV2.hero.storeAria) || /\bAnto\b/.test(homeV2.nav.ctaAria)) {
+        errors.push(`${tag} home-v2 aria/nav no debe usar «Anto» capitalizado`);
+      }
+      if (!/findahelpline\.com/i.test(homeV2.explore.coda.disclaimer)) {
+        errors.push(`${tag} home-v2 crisis disclaimer debe enlazar findahelpline.com`);
+      }
+      // Etiquetas de semana en minúscula
+      const evidence = homeV2.moments.find((m) => m.id === 'evidence');
+      const bars =
+        evidence && evidence.media.kind === 'evidence' ? evidence.media.evidence.bars : [];
+      for (const bar of bars) {
+        if (bar.label !== bar.label.toLowerCase()) {
+          errors.push(`${tag} etiqueta de semana debe ir en minúscula: "${bar.label}"`);
+        }
+      }
     }
   }
 
