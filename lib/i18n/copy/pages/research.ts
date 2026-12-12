@@ -710,7 +710,8 @@ export function getResearchPageCopy(locale: Locale): ResearchPageCopy {
 }
 
 export function researchPageMetadata(locale: Locale): Metadata {
-  const copy = buildResearchPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const copy = buildResearchPageCopy(resolveCopyLocale(locale));
   const { meta, figure } = copy;
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,

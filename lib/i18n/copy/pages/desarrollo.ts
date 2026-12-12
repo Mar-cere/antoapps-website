@@ -875,11 +875,13 @@ export function getDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
 }
 
 export function desarrolloPageMetadata(locale: Locale): Metadata {
-  const { meta } = buildDesarrolloPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const contentLocale = resolveCopyLocale(locale);
+  const { meta } = buildDesarrolloPageCopy(contentLocale);
   const alt =
-    locale === 'en'
+    contentLocale === 'en'
       ? 'Hands holding a phone open to an unanswered chat, beside a notebook with handwritten questions'
-      : locale === 'pt'
+      : contentLocale === 'pt'
         ? 'Mãos segurando um celular aberto num chat sem resposta e, ao lado, um caderno com perguntas escritas à mão'
         : 'Manos con el teléfono abierto a un chat sin respuesta y, al lado, un cuaderno con preguntas escritas a mano';
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {

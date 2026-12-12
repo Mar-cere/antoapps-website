@@ -411,7 +411,8 @@ export function getResourcesPageCopy(locale: Locale): ResourcesPageCopy {
 }
 
 export function resourcesPageMetadata(locale: Locale): Metadata {
-  const { meta } = buildResourcesPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const { meta } = buildResourcesPageCopy(resolveCopyLocale(locale));
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,
     description: meta.description,

@@ -967,7 +967,8 @@ export function getChangelogPageCopy(locale: Locale): ChangelogPageCopy {
 }
 
 export function changelogPageMetadata(locale: Locale): Metadata {
-  const { meta } = buildChangelogPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const { meta } = buildChangelogPageCopy(resolveCopyLocale(locale));
 
   return {
     ...buildLocalizedPageMetadata(locale, meta.canonicalPath, {
