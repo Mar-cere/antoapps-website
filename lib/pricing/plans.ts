@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 
 /** Precios en USD de App Store EE. UU. Única fuente de verdad de los precios de la web. */
 export const PRICING_USD = {
@@ -8,7 +8,7 @@ export const PRICING_USD = {
 } as const;
 
 export function formatUsdPrice(amount: number, locale: Locale = 'es'): string {
-  return new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale === 'pt' ? 'pt-BR' : 'es-US', {
+  return new Intl.NumberFormat(resolveCopyLocale(locale) === 'en' ? 'en-US' : resolveCopyLocale(locale) === 'pt' ? 'pt-BR' : 'es-US', {
     style: 'currency',
     currency: 'USD',
     minimumFractionDigits: 2,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isSuppressionWatch, suppressionMark, weeklyReviewMessage, windowReading } from './weekReading.ts';
+import { isSuppressionWatch, suppressionMark, weeklyReviewMessage, windowReading } from './weekReading';
 
 test('no marca sin supresión ni la intersección ni la crisis', () => {
   assert.equal(isSuppressionWatch({

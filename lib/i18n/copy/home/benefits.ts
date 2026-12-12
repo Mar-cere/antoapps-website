@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 
 export type BenefitItem = {
   title: string;
@@ -17,7 +17,7 @@ export type HomeBenefitsCopy = {
   items: Record<BenefitTabId, BenefitItem[]>;
 };
 
-const benefitsCopy: Record<Locale, HomeBenefitsCopy> = {
+const benefitsCopy: Record<CopyLocale, HomeBenefitsCopy> = {
   es: {
     title: 'Beneficios para Todos',
     subtitle: 'Elige tu perfil y revisa en qué te ayuda Anto.',
@@ -252,5 +252,5 @@ const benefitsCopy: Record<Locale, HomeBenefitsCopy> = {
 };
 
 export function getHomeBenefitsCopy(locale: Locale): HomeBenefitsCopy {
-  return benefitsCopy[locale];
+  return withFrenchUrlFallback(locale, benefitsCopy[resolveCopyLocale(locale)]);
 }

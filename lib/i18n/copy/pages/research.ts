@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 import type {
@@ -704,7 +704,9 @@ function buildResearchPageCopy(locale: Locale): ResearchPageCopy {
 }
 
 export function getResearchPageCopy(locale: Locale): ResearchPageCopy {
-  return buildResearchPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildResearchPageCopy(locale));
 }
 
 export function researchPageMetadata(locale: Locale): Metadata {

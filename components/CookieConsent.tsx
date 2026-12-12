@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCookieConsent } from '@/lib/hooks/useCookieConsent';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, localePath, type Locale } from '@/lib/i18n/config';
 import { pathLocaleFromPathname } from '@/lib/i18n/path-from-pathname';
 import { getSiteLayoutCopy } from '@/lib/i18n/copy/home';
 import '@/styles/components/cookie-consent.css';
@@ -28,7 +28,8 @@ const cookieCopyPt = {
 
 function resolveLocale(pathname: string): Locale {
   const locale = pathLocaleFromPathname(pathname);
-  return locale === 'pt' ? 'es' : locale;
+  const copyLocale = resolveCopyLocale(locale);
+  return copyLocale === 'pt' ? 'es' : copyLocale;
 }
 
 export default function CookieConsent({

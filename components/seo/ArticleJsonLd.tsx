@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import { siteUrl } from '@/lib/i18n/metadata';
 import { SITE_ORIGIN } from '@/lib/seo/site';
 import type { PsychoeducationGuide } from '@/lib/i18n/copy/pages/psychoeducation';
@@ -17,8 +17,8 @@ type ArticleJsonLdProps = {
 export function getArticleJsonLd(locale: Locale, path: string, guide: PsychoeducationGuide) {
   const url = siteUrl(locale, path);
   const hubUrl = siteUrl(locale, '/recursos');
-  const isEn = locale === 'en';
-  const isPt = locale === 'pt';
+  const isEn = resolveCopyLocale(locale) === 'en';
+  const isPt = resolveCopyLocale(locale) === 'pt';
   const inLanguage = isEn ? 'en' : isPt ? 'pt-BR' : 'es';
   const bodyText = guide.sections
     .flatMap((section) => [

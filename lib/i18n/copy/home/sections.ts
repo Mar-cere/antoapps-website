@@ -1,5 +1,5 @@
 import type { FeatureIconId, SecurityIconId } from '@/lib/types/feature-icons';
-import type { Locale } from '@/lib/i18n/config';
+import { withFrenchUrlFallback, type Locale, type CopyLocale, resolveCopyLocale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
@@ -105,7 +105,7 @@ export type HomeSectionsCopy = {
   };
 };
 
-const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
+const sectionsCopy: Record<CopyLocale, (trialNote: string) => HomeSectionsCopy> = {
   es: (trialNote) => ({
     features: {
       title: 'Características Principales',
@@ -911,5 +911,5 @@ const sectionsCopy: Record<Locale, (trialNote: string) => HomeSectionsCopy> = {
 
 export function getHomeSectionsCopy(locale: Locale): HomeSectionsCopy {
   const trial = getTrialCopy(locale);
-  return sectionsCopy[locale](trial.pricingNote);
+  return withFrenchUrlFallback(locale, sectionsCopy[resolveCopyLocale(locale)](trial.pricingNote));
 }

@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, type Locale } from '@/lib/i18n/config';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
 
@@ -838,5 +838,7 @@ function buildFaqCopy(locale: Locale): HomeFaqCopy {
 }
 
 export function getHomeFaqCopy(locale: Locale): HomeFaqCopy {
-  return buildFaqCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildFaqCopy(locale));
 }

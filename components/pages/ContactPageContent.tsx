@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import type { Locale } from '@/lib/i18n/config';
-import { htmlLanguage, localePath } from '@/lib/i18n/config';
+import { resolveCopyLocale, htmlLanguage, localePath } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import { getContactPageCopy } from '@/lib/i18n/copy/contact';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
@@ -85,7 +85,7 @@ export default function ContactPageContent({ locale }: ContactPageContentProps) 
               <div className="contact-page__figure-frame">
                 <Image
                   src={getEditorialImagePath('deskRain')}
-                  alt={FIGURE[locale].alt}
+                  alt={FIGURE[resolveCopyLocale(locale)].alt}
                   width={1536}
                   height={1024}
                   className="contact-page__figure-img"

@@ -1,8 +1,8 @@
-import type { Locale } from '@/lib/i18n/config';
+import type { CopyLocale, Locale } from '@/lib/i18n/config';
 import { getBienvenidaCopy } from '@/lib/i18n/copy/bienvenida';
 import { BIENVENIDA_VARIANTS } from '@/lib/bienvenida/parse-variant';
 
-const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
 const VARIANTS = BIENVENIDA_VARIANTS;
 
 const PLACEHOLDER_AUTHORS = /usuario de app store|app store user/i;

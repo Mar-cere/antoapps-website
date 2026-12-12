@@ -10,6 +10,8 @@ export const DEFAULT_APP_STORE_URL_ES = 'https://apps.apple.com/app/anto/id67566
 export const DEFAULT_APP_STORE_URL_EN = 'https://apps.apple.com/app/anto/id6756631911';
 /** Ficha App Store sin país. Portugués de Brasil. */
 export const DEFAULT_APP_STORE_URL_PT = 'https://apps.apple.com/app/anto/id6756631911';
+/** Ficha App Store sin país. Francés (mismo id; badge FR pendiente). */
+export const DEFAULT_APP_STORE_URL_FR = 'https://apps.apple.com/app/anto/id6756631911';
 /** @deprecated Prefer appStoreHref(locale). Alias de la ficha en español. */
 export const DEFAULT_APP_STORE_URL = DEFAULT_APP_STORE_URL_ES;
 
@@ -22,6 +24,9 @@ export const DEFAULT_GOOGLE_PLAY_URL_EN =
 /** Ficha oficial en Google Play (pt-BR). */
 export const DEFAULT_GOOGLE_PLAY_URL_PT =
   'https://play.google.com/store/apps/details?id=com.anto.app&hl=pt_br';
+/** Ficha oficial en Google Play (FR). */
+export const DEFAULT_GOOGLE_PLAY_URL_FR =
+  'https://play.google.com/store/apps/details?id=com.anto.app&hl=fr';
 /** @deprecated Prefer DEFAULT_GOOGLE_PLAY_URL_ES / _EN según locale. */
 export const DEFAULT_GOOGLE_PLAY_URL = DEFAULT_GOOGLE_PLAY_URL_ES;
 
@@ -39,7 +44,7 @@ export const GOOGLE_PLAY_BADGE_SVG_PATH = GOOGLE_PLAY_BADGE_ES_PATH;
 
 /**
  * Ficha de App Store según idioma.
- * ES, EN y PT usan la ficha sin país.
+ * ES, EN, PT y FR usan la ficha sin país (mismo id).
  * NEXT_PUBLIC_APP_STORE_URL, si está definida, sustituye la ficha en todos los idiomas.
  */
 export function appStoreHref(locale: Locale = 'es'): string {
@@ -47,6 +52,7 @@ export function appStoreHref(locale: Locale = 'es'): string {
   if (u && u.length > 0) return u;
   if (locale === 'en') return DEFAULT_APP_STORE_URL_EN;
   if (locale === 'pt') return DEFAULT_APP_STORE_URL_PT;
+  if (locale === 'fr') return DEFAULT_APP_STORE_URL_FR;
   return DEFAULT_APP_STORE_URL_ES;
 }
 
@@ -55,6 +61,7 @@ export function googlePlayHref(locale: Locale = 'es'): string {
   if (u && u.length > 0) return u;
   if (locale === 'en') return DEFAULT_GOOGLE_PLAY_URL_EN;
   if (locale === 'pt') return DEFAULT_GOOGLE_PLAY_URL_PT;
+  if (locale === 'fr') return DEFAULT_GOOGLE_PLAY_URL_FR;
   return DEFAULT_GOOGLE_PLAY_URL_ES;
 }
 
@@ -98,14 +105,21 @@ export function appStoreNativeHref(href: string): string {
   }
 }
 
-/** Badge App Store según idioma (ES: SVG, EN: PNG oficial Apple). */
+/**
+ * Badge App Store según idioma (ES: SVG, EN: PNG oficial Apple).
+ * FR: sin badge oficial en public/assets/badges — usa EN (pendiente).
+ */
 export function appStoreBadgePath(locale: Locale = 'es'): string {
-  return locale === 'en' ? APP_STORE_BADGE_EN_PATH : APP_STORE_BADGE_ES_PATH;
+  if (locale === 'en' || locale === 'fr') return APP_STORE_BADGE_EN_PATH;
+  return APP_STORE_BADGE_ES_PATH;
 }
 
-/** Badge Google Play según idioma. */
+/**
+ * Badge Google Play según idioma.
+ * FR: sin badge oficial en public/assets/badges — usa EN (pendiente).
+ */
 export function googlePlayBadgePath(locale: Locale = 'es'): string {
-  if (locale === 'en') return GOOGLE_PLAY_BADGE_EN_PATH;
+  if (locale === 'en' || locale === 'fr') return GOOGLE_PLAY_BADGE_EN_PATH;
   if (locale === 'pt') return GOOGLE_PLAY_BADGE_PT_PATH;
   return GOOGLE_PLAY_BADGE_ES_PATH;
 }

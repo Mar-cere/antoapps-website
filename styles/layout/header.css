@@ -435,6 +435,8 @@ button.home-landing-nav__cta {
     }
 
     .nav-lang-switch.lad-lang-switch a {
+        min-width: 44px;
+        min-height: 44px;
         padding: 0.15rem 0.3rem;
     }
 

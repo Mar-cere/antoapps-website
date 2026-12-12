@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, localePath, type Locale } from '@/lib/i18n/config';
 import { OBSERVATORY_HOME, safeObservatoryNext } from '@/lib/observatory/routes';
 
 const formCopy = {
@@ -41,7 +41,7 @@ type ObservatoryLoginFormProps = {
 };
 
 export default function ObservatoryLoginForm({ locale = 'es' }: ObservatoryLoginFormProps) {
-  const copy = formCopy[locale];
+  const copy = formCopy[resolveCopyLocale(locale)];
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeObservatoryNext(searchParams.get('next'));

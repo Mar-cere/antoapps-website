@@ -17,9 +17,10 @@ import InstagramBrowserHint from '@/components/bienvenida/InstagramBrowserHint';
 import LanguageSwitcher from '@/components/i18n/LanguageSwitcher';
 import BienvenidaLandingV2 from '@/components/bienvenida/BienvenidaLandingV2';
 import type { LandingDevice } from '@/lib/device/landing-device';
-import type { Locale } from '@/lib/i18n/config';
+import { FR_PUBLISHED, resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import { htmlLanguage, localePath } from '@/lib/i18n/config';
 import { getBienvenidaCopy, type BienvenidaVariant } from '@/lib/i18n/copy/bienvenida';
+import { hreflangLanguages } from '@/lib/i18n/metadata';
 import { appStoreHref } from '@/lib/download-links';
 import '@/styles/components/buttons.css';
 import '@/styles/pages/landing-ad.css';
@@ -38,21 +39,15 @@ export function bienvenidaMetadata(locale: Locale): Metadata {
   const copy = getBienvenidaCopy(locale);
   const path = localePath(locale, '/bienvenida');
   const canonical = `${baseUrl}${path}`;
-  const alternateEs = `${baseUrl}/bienvenida`;
-  const alternateEn = `${baseUrl}/en/bienvenida`;
-  const alternatePt = `${baseUrl}/pt/bienvenida`;
+  const unpublishedFr = locale === 'fr' && !FR_PUBLISHED;
+  const copyLocale = resolveCopyLocale(locale);
 
   return {
     title: copy.meta.title,
     description: copy.meta.description,
     alternates: {
       canonical,
-      languages: {
-        es: alternateEs,
-        en: alternateEn,
-        'pt-BR': alternatePt,
-        'x-default': alternateEs,
-      },
+      languages: hreflangLanguages('/bienvenida'),
     },
     other: {
       'apple-itunes-app': `app-id=${APP_STORE_ID}, app-argument=${canonical}`,
@@ -63,17 +58,23 @@ export function bienvenidaMetadata(locale: Locale): Metadata {
       title: copy.meta.title,
       description: copy.meta.socialDescription,
       siteName: 'Anto',
-      locale: locale === 'en' ? 'en_US' : locale === 'pt' ? 'pt_BR' : 'es_CL',
+      locale:
+        locale === 'fr'
+          ? 'fr_FR'
+          : copyLocale === 'en'
+            ? 'en_US'
+            : copyLocale === 'pt'
+              ? 'pt_BR'
+              : 'es_CL',
     },
     twitter: {
       card: 'summary_large_image',
       title: copy.meta.title,
       description: copy.meta.socialDescription,
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: unpublishedFr
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
   };
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { localePath, type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 
@@ -55,7 +55,7 @@ export type ContactPageCopy = {
 
 const CRISIS_LINES_HREF = 'https://findahelpline.com/';
 
-const metadataByLocale: Record<Locale, ContactPageMetadata> = {
+const metadataByLocale: Record<CopyLocale, ContactPageMetadata> = {
   es: {
     title: 'Contacto | Una persona te responde',
     description:
@@ -234,7 +234,7 @@ function buildContactPageCopy(locale: Locale): ContactPageCopy {
 }
 export function contactPageMetadata(locale: Locale): Metadata {
 
-  const meta = metadataByLocale[locale];
+  const meta = metadataByLocale[resolveCopyLocale(locale)];
   const alt =
     locale === 'en'
       ? 'Rainy night desk with an open notebook and a warm lamp'
@@ -258,5 +258,7 @@ export function contactPageMetadata(locale: Locale): Metadata {
 }
 
 export function getContactPageCopy(locale: Locale): ContactPageCopy {
-  return buildContactPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildContactPageCopy(locale));
 }

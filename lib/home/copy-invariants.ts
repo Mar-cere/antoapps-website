@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import {
   HOME_LANDING_SCREENSHOT_PATHS,
@@ -7,11 +7,11 @@ import {
 import { getHomeLandingFinalCopy } from '@/lib/i18n/copy/home/landing-final';
 import { PRICING_USD } from '@/lib/pricing/plans';
 
-const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
 
 const PLACEHOLDER_AUTHORS = /usuario de app store|app store user/i;
 
-const FOOTER_LINK_PATHS: Record<Locale, readonly string[]> = {
+const FOOTER_LINK_PATHS: Record<CopyLocale, readonly string[]> = {
   es: [
     localePath('es', '/recursos'),
     localePath('es', '/app'),

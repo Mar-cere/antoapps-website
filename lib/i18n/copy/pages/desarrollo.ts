@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 const CANONICAL_PATH = '/desarrollo';
@@ -869,7 +869,9 @@ function buildDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
 }
 
 export function getDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
-  return buildDesarrolloPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildDesarrolloPageCopy(locale));
 }
 
 export function desarrolloPageMetadata(locale: Locale): Metadata {

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
-import { htmlLanguage, localePath } from '@/lib/i18n/config';
+import { resolveCopyLocale, htmlLanguage, localePath } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import { getDesarrolloPageCopy } from '@/lib/i18n/copy/pages/desarrollo';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
@@ -176,7 +176,7 @@ function LineIcon({ glyph }: { glyph: string }) {
 export default function DesarrolloPageContent({ locale }: DesarrolloPageContentProps) {
   const copy = getDesarrolloPageCopy(locale);
   const nav = getHomeV2Copy(locale).nav;
-  const crisis = CRISIS_DISCLAIMER[locale];
+  const crisis = CRISIS_DISCLAIMER[resolveCopyLocale(locale)];
 
   return (
     <LocaleProvider locale={locale}>
@@ -199,7 +199,7 @@ export default function DesarrolloPageContent({ locale }: DesarrolloPageContentP
                 <div className="development-masthead__frame">
                   <Image
                     src={getEditorialImagePath('thoughtLoop')}
-                    alt={FIGURE_ALT[locale]}
+                    alt={FIGURE_ALT[resolveCopyLocale(locale)]}
                     width={1536}
                     height={1024}
                     className="development-masthead__img"

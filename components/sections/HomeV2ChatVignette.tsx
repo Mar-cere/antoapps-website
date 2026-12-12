@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import HomeV2PanelShell from '@/components/sections/HomeV2PanelShell';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import type { HomeV2ChatThread } from '@/lib/i18n/copy/home/home-v2';
 
 type HomeV2ChatVignetteProps = {
@@ -19,7 +19,7 @@ export default function HomeV2ChatVignette({
   className = '',
 }: HomeV2ChatVignetteProps) {
   const antoLabel = 'Anto';
-  const youLabel = locale === 'en' ? 'You' : locale === 'pt' ? 'Você' : 'Tú';
+  const youLabel = resolveCopyLocale(locale) === 'en' ? 'You' : resolveCopyLocale(locale) === 'pt' ? 'Você' : 'Tú';
   const chatClass =
     size === 'hero' ? 'home-v2-chat--live' : size === 'ads' ? 'home-v2-chat--ads' : '';
 

@@ -1,4 +1,4 @@
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { FR_PUBLISHED, localePath, type Locale } from '@/lib/i18n/config';
 import Link from 'next/link';
 
 type LanguageSwitcherProps = {
@@ -8,41 +8,35 @@ type LanguageSwitcherProps = {
   className?: string;
 };
 
+const SWITCH_LOCALES: { locale: Locale; label: string; lang: string; aria: string }[] = [
+  { locale: 'es', label: 'ES', lang: 'es', aria: 'Español' },
+  { locale: 'en', label: 'EN', lang: 'en', aria: 'English' },
+  { locale: 'pt', label: 'PT', lang: 'pt-BR', aria: 'Português' },
+  { locale: 'fr', label: 'FR', lang: 'fr', aria: 'Français' },
+];
+
 export default function LanguageSwitcher({ locale, path, className = '' }: LanguageSwitcherProps) {
-  const esHref = localePath('es', path);
-  const enHref = localePath('en', path);
+  const items = SWITCH_LOCALES.filter((item) => item.locale !== 'fr' || FR_PUBLISHED);
+  const ariaLabel =
+    locale === 'en' || locale === 'fr' ? 'Language' : locale === 'pt' ? 'Idioma' : 'Idioma';
 
   return (
-    <nav
-      className={`lad-lang-switch ${className}`.trim()}
-      aria-label={locale === 'en' ? 'Language' : 'Idioma'}
-    >
-      <Link
-        href={esHref}
-        lang="es"
-        aria-current={locale === 'es' ? 'page' : undefined}
-        className={locale === 'es' ? 'is-active' : undefined}
-      >
-        ES
-      </Link>
-      <span aria-hidden="true">·</span>
-      <Link
-        href={enHref}
-        lang="en"
-        aria-current={locale === 'en' ? 'page' : undefined}
-        className={locale === 'en' ? 'is-active' : undefined}
-      >
-        EN
-      </Link>
-      <span aria-hidden="true">·</span>
-      <Link
-        href={localePath('pt', path)}
-        lang="pt-BR"
-        aria-current={locale === 'pt' ? 'page' : undefined}
-        className={locale === 'pt' ? 'is-active' : undefined}
-      >
-        PT
-      </Link>
+    <nav className={`lad-lang-switch ${className}`.trim()} aria-label={ariaLabel}>
+      {items.map((item, index) => (
+        <span key={item.locale} className="lad-lang-switch__item">
+          {index > 0 ? <span aria-hidden="true">·</span> : null}
+          <Link
+            href={localePath(item.locale, path)}
+            lang={item.lang}
+            hrefLang={item.lang}
+            aria-label={item.aria}
+            aria-current={locale === item.locale ? 'page' : undefined}
+            className={locale === item.locale ? 'is-active' : undefined}
+          >
+            {item.label}
+          </Link>
+        </span>
+      ))}
     </nav>
   );
 }

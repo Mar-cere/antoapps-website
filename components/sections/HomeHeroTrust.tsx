@@ -1,7 +1,7 @@
 'use client';
 
 import { BienvenidaV2TrustIcon } from '@/components/bienvenida/v2/BienvenidaV2Icons';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import { getHomeLandingFinalCopy } from '@/lib/i18n/copy/home/landing-final';
 
 const TRUST_ICONS = ['lock', 'no-card', 'chile'] as const;
@@ -17,7 +17,7 @@ export default function HomeHeroTrust({ locale = 'es' }: HomeHeroTrustProps) {
     <ul
       className="home-landing-hero-trust"
       aria-label={
-        locale === 'en' ? 'Trust signals' : locale === 'pt' ? 'Sinais de confiança' : 'Señales de confianza'
+        resolveCopyLocale(locale) === 'en' ? 'Trust signals' : resolveCopyLocale(locale) === 'pt' ? 'Sinais de confiança' : 'Señales de confianza'
       }
     >
       {items.map((item, index) => (

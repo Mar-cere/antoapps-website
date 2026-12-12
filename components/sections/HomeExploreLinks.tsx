@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 
 type HomeExploreLinksProps = {
   locale?: Locale;
 };
 
-const copy: Record<Locale, { title: string; links: { href: string; label: string; description: string }[] }> = {
+const copy: Record<CopyLocale, { title: string; links: { href: string; label: string; description: string }[] }> = {
   es: {
     title: 'Explorar Anto',
     links: [
@@ -117,7 +117,7 @@ const copy: Record<Locale, { title: string; links: { href: string; label: string
 };
 
 export default function HomeExploreLinks({ locale = 'es' }: HomeExploreLinksProps) {
-  const t = copy[locale];
+  const t = copy[resolveCopyLocale(locale)];
 
   return (
     <section className="home-explore" aria-label={t.title} data-fade-section>

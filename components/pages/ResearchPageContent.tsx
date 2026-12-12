@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { htmlLanguage, localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, htmlLanguage, localePath, type Locale } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import {
   getResearchPageCopy,
@@ -89,7 +89,7 @@ export default function ResearchPageContent({ locale }: ResearchPageContentProps
                 <div className="research-page__masthead">
                   <header className="research-page__header reveal-on-scroll">
                     <p className="research-page__eyebrow">
-                      {locale === 'en' ? 'Evidence' : locale === 'pt' ? 'Evidência' : 'Evidencia'}
+                      {resolveCopyLocale(locale) === 'en' ? 'Evidence' : resolveCopyLocale(locale) === 'pt' ? 'Evidência' : 'Evidencia'}
                     </p>
                     <h1 className="research-page__title">{copy.hero.title}</h1>
                     <p className="research-page__subtitle">{copy.hero.subtitle}</p>
@@ -215,7 +215,7 @@ export default function ResearchPageContent({ locale }: ResearchPageContentProps
 
                 <div className="research-page__outro">
                   <aside className="research-page__disclaimer reveal-on-scroll" role="note">
-                    <strong>{locale === 'en' ? 'Note' : 'Aviso'}</strong>
+                    <strong>{resolveCopyLocale(locale) === 'en' ? 'Note' : 'Aviso'}</strong>
                     <span>{copy.disclaimer}</span>
                   </aside>
 

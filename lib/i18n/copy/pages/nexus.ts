@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { localePath, type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 
 const CANONICAL_PATH = '/nexus';
@@ -92,7 +92,7 @@ export type NexusPageCopy = {
   organismAria: string;
 };
 
-const copyByLocale: Record<Locale, NexusPageCopy> = {
+const copyByLocale: Record<CopyLocale, NexusPageCopy> = {
   es: {
     skip: 'Saltar al contenido',
     meta: {
@@ -402,11 +402,11 @@ const copyByLocale: Record<Locale, NexusPageCopy> = {
 };
 
 export function getNexusPageCopy(locale: Locale): NexusPageCopy {
-  return copyByLocale[locale];
+  return withFrenchUrlFallback(locale, copyByLocale[resolveCopyLocale(locale)]);
 }
 
 export function nexusPageMetadata(locale: Locale): Metadata {
-  const { meta } = copyByLocale[locale];
+  const { meta } = copyByLocale[resolveCopyLocale(locale)];
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,
     description: meta.description,

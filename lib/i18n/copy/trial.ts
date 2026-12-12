@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
 
 export type TrialCopy = {
@@ -11,7 +11,7 @@ export type TrialCopy = {
   heroNote: string;
 };
 
-const trialCopy: Record<Locale, TrialCopy> = {
+const trialCopy: Record<CopyLocale, TrialCopy> = {
   es: {
     short: '1 día gratis',
     label: 'Prueba gratuita de 1 día',
@@ -51,5 +51,5 @@ const trialCopy: Record<Locale, TrialCopy> = {
 };
 
 export function getTrialCopy(locale: Locale): TrialCopy {
-  return trialCopy[locale];
+  return withFrenchUrlFallback(locale, trialCopy[resolveCopyLocale(locale)]);
 }

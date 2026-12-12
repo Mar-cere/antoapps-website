@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { htmlLanguage, localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, htmlLanguage, localePath, type Locale } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import { getResourcesPageCopy } from '@/lib/i18n/copy/pages/resources';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
@@ -67,9 +67,9 @@ export default function ResourcesPageContent({ locale }: ResourcesPageContentPro
                     <Image
                       src={getEditorialImagePath('morningPause')}
                       alt={
-                        locale === 'en'
+                        resolveCopyLocale(locale) === 'en'
                           ? 'Morning light on an empty chair by the window'
-                          : locale === 'pt'
+                          : resolveCopyLocale(locale) === 'pt'
                             ? 'Luz da manhã sobre uma cadeira vazia junto à janela'
                             : 'Luz de mañana sobre una silla vacía junto a la ventana'
                       }

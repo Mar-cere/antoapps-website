@@ -155,10 +155,12 @@ export const ROBOTS_DISALLOW_PATH_PREFIXES = [
   '/home-v2',
   '/en/home-v2',
   '/pt/home-v2',
+  '/fr/home-v2',
   '/open',
   '/nexus/ingreso',
   '/en/nexus/ingreso',
   '/pt/nexus/ingreso',
+  '/fr/nexus/ingreso',
   '/observatorio',
 ] as const;
 

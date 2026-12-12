@@ -89,15 +89,27 @@
     margin-left: auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.2rem;
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
     letter-spacing: 0.04em;
 }
 
+.lad-lang-switch__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
 .lad-lang-switch a {
     color: var(--lad-text-muted);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.2rem 0.35rem;
     border-radius: var(--radius-sm);
     transition: color 0.2s ease, background 0.2s ease;

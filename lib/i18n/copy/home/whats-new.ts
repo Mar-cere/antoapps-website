@@ -1,5 +1,5 @@
 import { APP_VERSION, APP_VERSION_LABEL } from '@/lib/app-version';
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 
 export type WhatsNewItem = {
@@ -22,7 +22,7 @@ export type WhatsNewCopy = {
   };
 };
 
-const whatsNewCopy: Record<Locale, WhatsNewCopy> = {
+const whatsNewCopy: Record<CopyLocale, WhatsNewCopy> = {
   es: {
     title: 'Novedades en Anto',
     subtitle: `Lo más reciente en la versión ${APP_VERSION}: una presencia más clara y un acompañamiento que sigue el hilo.`,
@@ -179,5 +179,5 @@ const whatsNewCopy: Record<Locale, WhatsNewCopy> = {
 };
 
 export function getWhatsNewCopy(locale: Locale): WhatsNewCopy {
-  return whatsNewCopy[locale];
+  return withFrenchUrlFallback(locale, whatsNewCopy[resolveCopyLocale(locale)]);
 }

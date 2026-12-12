@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 
 export type SiteLayoutCopy = {
   header: {
@@ -41,7 +41,7 @@ export type SiteLayoutCopy = {
   };
 };
 
-const layoutCopy: Record<Locale, SiteLayoutCopy> = {
+const layoutCopy: Record<CopyLocale, SiteLayoutCopy> = {
   es: {
     header: {
       navAria: 'Navegación principal',
@@ -243,5 +243,5 @@ const layoutCopy: Record<Locale, SiteLayoutCopy> = {
 };
 
 export function getSiteLayoutCopy(locale: Locale): SiteLayoutCopy {
-  return layoutCopy[locale];
+  return withFrenchUrlFallback(locale, layoutCopy[resolveCopyLocale(locale)]);
 }

@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, type Locale } from '@/lib/i18n/config';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 
 const EDITORIAL_WIDTH = 1536;
@@ -123,5 +123,7 @@ function buildAboutPageCopy(locale: Locale): AboutPageCopy {
 }
 
 export function getAboutPageCopy(locale: Locale): AboutPageCopy {
-  return buildAboutPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildAboutPageCopy(locale));
 }

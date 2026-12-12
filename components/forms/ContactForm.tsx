@@ -5,7 +5,7 @@ import { useFormValidation, type FormMessages } from '@/lib/hooks/useForms';
 import { trackFormSubmit } from '@/lib/hooks/useAnalytics';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import type { ContactFormCopy } from '@/lib/i18n/copy/contact';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 
 type ContactFormProps = {
   copy: ContactFormCopy;
@@ -29,15 +29,15 @@ export default function ContactForm({ copy, locale = 'es' }: ContactFormProps) {
       emailInvalid: copy.validation.emailInvalid,
       minLength: copy.validation.minLength,
       maxLength: (max) =>
-        locale === 'en'
+        resolveCopyLocale(locale) === 'en'
           ? `This field cannot exceed ${max} characters`
-          : locale === 'pt'
+          : resolveCopyLocale(locale) === 'pt'
             ? `Este campo não pode ter mais de ${max} caracteres`
             : `Este campo no puede tener más de ${max} caracteres`,
       invalidFormat:
-        locale === 'en'
+        resolveCopyLocale(locale) === 'en'
           ? 'The entered format is not valid'
-          : locale === 'pt'
+          : resolveCopyLocale(locale) === 'pt'
             ? 'O formato informado não é válido'
             : 'El formato ingresado no es válido',
       submitError: copy.toast.error,

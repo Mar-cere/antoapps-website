@@ -1,5 +1,5 @@
 import { APP_VERSION } from '@/lib/app-version';
-import { localePath, type LegalLocale, type Locale } from '@/lib/i18n/config';
+import { FR_PUBLISHED, localePath, type LegalLocale, type Locale, type CopyLocale, resolveCopyLocale } from '@/lib/i18n/config';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
 import { PRICING_USD } from '@/lib/pricing/plans';
@@ -17,20 +17,22 @@ const INSTAGRAM_EN = 'https://www.instagram.com/antoapp.en/';
 const APP_STORE_CANONICAL = 'https://apps.apple.com/app/anto/id6756631911';
 const GOOGLE_PLAY_CANONICAL = 'https://play.google.com/store/apps/details?id=com.anto.app';
 
-function schemaInLanguage(locale: Locale): 'es' | 'en' | 'pt-BR' {
+function schemaInLanguage(locale: Locale): 'es' | 'en' | 'pt-BR' | 'fr' {
   if (locale === 'en') return 'en';
   if (locale === 'pt') return 'pt-BR';
+  if (locale === 'fr') return 'fr';
   return 'es';
 }
 
 function localeHomeUrl(locale: Locale): string {
   if (locale === 'en') return `${SITE_ORIGIN}/en`;
   if (locale === 'pt') return `${SITE_ORIGIN}/pt`;
+  if (locale === 'fr') return `${SITE_ORIGIN}/fr`;
   return SITE_ORIGIN;
 }
 
 const softwareCopy: Record<
-  Locale,
+  CopyLocale,
   {
     operatingSystem: string;
     description: string;
@@ -93,7 +95,7 @@ const softwareCopy: Record<
   },
 };
 
-const orgCopy: Record<Locale, { description: string }> = {
+const orgCopy: Record<CopyLocale, { description: string }> = {
   es: {
     description:
       'Cuando te dan nervios con otras personas, Anto ofrece acompañamiento emocional continuo para la ansiedad y las horas quietas, en el día a día. No diagnostica ni reemplaza a un terapeuta.',
@@ -109,14 +111,14 @@ const orgCopy: Record<Locale, { description: string }> = {
 };
 
 export function getSoftwareApplicationJsonLd(locale: Locale): JsonLd {
-  const copy = softwareCopy[locale];
+  const copy = softwareCopy[resolveCopyLocale(locale)];
 
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     '@id': APP_ID,
     name: 'Anto',
-    alternateName: locale === 'en' ? ['Anto app', 'Anto AI'] : ['Anto app', 'Anto IA'],
+    alternateName: resolveCopyLocale(locale) === 'en' ? ['Anto app', 'Anto AI'] : ['Anto app', 'Anto IA'],
     softwareVersion: APP_VERSION,
     applicationCategory: 'HealthApplication',
     inLanguage: schemaInLanguage(locale),
@@ -138,7 +140,7 @@ export function getSoftwareApplicationJsonLd(locale: Locale): JsonLd {
 }
 
 export function getOrganizationJsonLd(locale: Locale): JsonLd {
-  const copy = orgCopy[locale];
+  const copy = orgCopy[resolveCopyLocale(locale)];
 
   return {
     '@context': 'https://schema.org',
@@ -154,7 +156,9 @@ export function getOrganizationJsonLd(locale: Locale): JsonLd {
       '@type': 'ContactPoint',
       email: 'marcelo.ull@antoapps.com',
       contactType: 'customer service',
-      availableLanguage: ['Spanish', 'English', 'Portuguese'],
+      availableLanguage: FR_PUBLISHED
+        ? ['Spanish', 'English', 'Portuguese', 'French']
+        : ['Spanish', 'English', 'Portuguese'],
     },
   };
 }
@@ -178,6 +182,7 @@ export function getFaqPageJsonLd(locale: Locale): JsonLd {
 }
 
 function websiteDescription(locale: Locale): string {
+  locale = resolveCopyLocale(locale);
   if (locale === 'en') {
     return 'Anto — when everything costs a little more. When you feel nervous around people, there is ongoing emotional support on iPhone and Android for anxiety and quiet hours, day to day. It does not diagnose or replace a therapist.';
   }

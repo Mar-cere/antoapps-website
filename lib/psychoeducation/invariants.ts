@@ -1,12 +1,12 @@
 import type { Locale } from '@/lib/i18n/config';
-import { localePath } from '@/lib/i18n/config';
+import { type CopyLocale, localePath } from '@/lib/i18n/config';
 import {
   getAllPsychoeducationGuides,
   getPsychoeducationGuide,
   PSYCHOEDUCATION_SLUGS,
 } from '@/lib/i18n/copy/pages/psychoeducation';
 
-const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
 
 const MIN_SECTIONS = 3;
 const MIN_PARAGRAPH_CHARS = 40;

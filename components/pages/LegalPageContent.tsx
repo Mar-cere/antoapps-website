@@ -1,6 +1,6 @@
 'use client';
 
-import type { LegalLocale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type LegalLocale } from '@/lib/i18n/config';
 import { htmlLanguage, localePath } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import type { LegalPageCopy } from '@/lib/i18n/copy/legal-shared';
@@ -22,9 +22,9 @@ type LegalPageContentProps = {
 
 export default function LegalPageContent({ locale, copy }: LegalPageContentProps) {
   const fallbackDisclaimer =
-    locale === 'en'
+    resolveCopyLocale(locale) === 'en'
       ? 'Anto does not diagnose or replace a therapist. If you are in crisis, seek emergency help in your country.'
-      : locale === 'pt'
+      : resolveCopyLocale(locale) === 'pt'
         ? 'A Anto não diagnostica nem substitui um terapeuta. Se você estiver em crise, procure ajuda de emergência no seu país.'
         : 'Anto no diagnostica ni sustituye a un terapeuta. Si estás en crisis, busca ayuda de emergencia en tu país.';
   const disclaimer = copy.disclaimer ?? fallbackDisclaimer;

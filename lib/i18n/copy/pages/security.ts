@@ -1,4 +1,4 @@
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 
 const CANONICAL_PATH = '/seguridad';
@@ -301,5 +301,7 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
 }
 
 export function getSecurityPageCopy(locale: Locale): SecurityPageCopy {
-  return buildSecurityPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildSecurityPageCopy(locale));
 }

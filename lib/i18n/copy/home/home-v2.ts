@@ -1,4 +1,4 @@
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { PRICING_USD } from '@/lib/pricing/plans';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
@@ -380,7 +380,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           },
         ],
         guideRead: {
-          href: localePath('en', '/recursos/ansiedad-y-preocupacion'),
+          href: localePath(locale, '/recursos/ansiedad-y-preocupacion'),
           label: 'Anxiety and worry',
         },
       },
@@ -388,7 +388,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
         title: 'Not a chat that forgets.',
         support: 'What you say today is still there the next time.',
         guide: {
-          href: localePath('en', '/recursos/grounding-ansiedad-crisis'),
+          href: localePath(locale, '/recursos/grounding-ansiedad-crisis'),
           label: 'When anxiety rises',
           note: 'A short grounding guide, if the moment tightens.',
         },
@@ -469,7 +469,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
               'Yes. A full day. Full access. Cancel anytime. iPhone and Android.',
           },
         ],
-        moreHref: localePath('en', '/recursos'),
+        moreHref: localePath(locale, '/recursos'),
         moreLabel: 'More resources',
       },
       explore: {
@@ -673,7 +673,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           },
         ],
         guideRead: {
-          href: localePath('pt', '/recursos/ansiedad-y-preocupacion'),
+          href: localePath(locale, '/recursos/ansiedad-y-preocupacion'),
           label: 'Ansiedade e preocupação',
         },
       },
@@ -681,7 +681,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
         title: 'Não é um chat que esquece.',
         support: 'O que você conta hoje continua na próxima conversa.',
         guide: {
-          href: localePath('pt', '/recursos/grounding-ansiedad-crisis'),
+          href: localePath(locale, '/recursos/grounding-ansiedad-crisis'),
           label: 'Quando a ansiedade sobe',
           note: 'Um guia curto de grounding, se o momento apertar.',
         },
@@ -762,7 +762,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
               'Sim. Um dia inteiro. Acesso completo. Cancele quando quiser. iPhone e Android.',
           },
         ],
-        moreHref: localePath('pt', '/recursos'),
+        moreHref: localePath(locale, '/recursos'),
         moreLabel: 'Mais recursos',
       },
       explore: {
@@ -965,7 +965,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
         },
       ],
       guideRead: {
-        href: localePath('es', '/recursos/ansiedad-y-preocupacion'),
+        href: localePath(locale, '/recursos/ansiedad-y-preocupacion'),
         label: 'Ansiedad y preocupación',
       },
     },
@@ -973,7 +973,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
       title: 'No es un chat que olvida.',
       support: 'Lo que cuentas hoy queda para la próxima conversación.',
       guide: {
-        href: localePath('es', '/recursos/grounding-ansiedad-crisis'),
+        href: localePath(locale, '/recursos/grounding-ansiedad-crisis'),
         label: 'Cuando la ansiedad sube',
         note: 'Una guía corta de grounding, si el momento aprieta.',
       },
@@ -1054,7 +1054,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
             'Sí. Un día completo. Acceso completo. Cancela cuando quieras. iPhone y Android.',
         },
       ],
-      moreHref: localePath('es', '/recursos'),
+      moreHref: localePath(locale, '/recursos'),
       moreLabel: 'Más recursos',
     },
     explore: {
@@ -1107,5 +1107,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
 }
 
 export function getHomeV2Copy(locale: Locale): HomeV2Copy {
-  return buildHomeV2Copy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildHomeV2Copy(locale));
 }
