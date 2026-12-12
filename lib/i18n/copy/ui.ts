@@ -1,4 +1,4 @@
-import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 
 export type SharedUiCopy = {
   loading: string;
@@ -20,7 +20,7 @@ export type SharedUiCopy = {
   pullToRefreshRefreshing: string;
 };
 
-const uiCopy: Record<CopyLocale, SharedUiCopy> = {
+const uiCopy: Record<Locale, SharedUiCopy> = {
   es: {
     loading: 'Cargando',
     loadingSrOnly: 'Cargando...',
@@ -78,8 +78,27 @@ const uiCopy: Record<CopyLocale, SharedUiCopy> = {
     pullToRefreshHint: 'Deslize para atualizar',
     pullToRefreshRefreshing: 'Atualizando...',
   },
+  fr: {
+    loading: 'Chargement',
+    loadingSrOnly: 'Chargement...',
+    closeNotification: 'Fermer la notification',
+    notifications: 'Notifications',
+    closeModal: 'Fermer la fenêtre',
+    breadcrumb: 'Fil d’Ariane',
+    tabsNav: 'Navigation par onglets',
+    faqSearchPlaceholder: 'Rechercher dans les questions fréquentes...',
+    faqSearchAria: 'Rechercher dans la FAQ',
+    clearSearch: 'Effacer la recherche',
+    clearSearchButton: 'Effacer la recherche',
+    faqAllCategories: 'Toutes',
+    faqNoResults: (query) => `Aucun résultat pour « ${query} »`,
+    faqResultSingular: 'résultat trouvé',
+    faqResultPlural: 'résultats trouvés',
+    pullToRefreshHint: 'Tire pour actualiser',
+    pullToRefreshRefreshing: 'Actualisation...',
+  },
 };
 
 export function getUiCopy(locale: Locale): SharedUiCopy {
-  return withFrenchUrlFallback(locale, uiCopy[resolveCopyLocale(locale)]);
+  return uiCopy[locale];
 }

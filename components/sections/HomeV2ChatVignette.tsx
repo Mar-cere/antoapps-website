@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import HomeV2PanelShell from '@/components/sections/HomeV2PanelShell';
-import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
+import type { Locale } from '@/lib/i18n/config';
 import type { HomeV2ChatThread } from '@/lib/i18n/copy/home/home-v2';
 
 type HomeV2ChatVignetteProps = {
@@ -11,6 +11,13 @@ type HomeV2ChatVignetteProps = {
   className?: string;
 };
 
+function youLabelFor(locale: Locale): string {
+  if (locale === 'en') return 'You';
+  if (locale === 'pt') return 'Você';
+  if (locale === 'fr') return 'Toi';
+  return 'Tú';
+}
+
 /** Viñeta de conversación — muestra el tono real del chat. */
 export default function HomeV2ChatVignette({
   thread,
@@ -18,14 +25,14 @@ export default function HomeV2ChatVignette({
   size = 'moment',
   className = '',
 }: HomeV2ChatVignetteProps) {
-  const antoLabel = 'Anto';
-  const youLabel = resolveCopyLocale(locale) === 'en' ? 'You' : resolveCopyLocale(locale) === 'pt' ? 'Você' : 'Tú';
+  const antoLabel = locale === 'fr' ? 'anto' : 'Anto';
+  const youLabel = youLabelFor(locale);
   const chatClass =
     size === 'hero' ? 'home-v2-chat--live' : size === 'ads' ? 'home-v2-chat--ads' : '';
 
   return (
     <HomeV2PanelShell
-      title="Anto"
+      title={antoLabel}
       size={size}
       className={`home-v2-chat ${chatClass} ${className}`.trim()}
       ariaLabel={thread.ariaLabel}

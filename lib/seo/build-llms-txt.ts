@@ -1,6 +1,6 @@
 import { APP_VERSION } from '@/lib/app-version';
 import { DEFAULT_APP_STORE_URL, DEFAULT_GOOGLE_PLAY_URL_ES, DEFAULT_GOOGLE_PLAY_URL_EN } from '@/lib/download-links';
-import { resolveCopyLocale, localePath, type Locale, type CopyLocale } from '@/lib/i18n/config';
+import { FR_PUBLISHED, resolveCopyLocale, localePath, type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { getHomeFaqCopy } from '@/lib/i18n/copy/home/faq';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
 import {
@@ -70,6 +70,22 @@ const PAGE_LABELS: Record<CopyLocale, Record<string, string>> = {
   },
 };
 
+const PAGE_LABELS_FR: Record<string, string> = {
+  '': 'Accueil — produit et téléchargement',
+  '/bienvenida': 'Landing de conversion (Meta Ads, /l)',
+  '/app': 'Page produit / téléchargement',
+  '/seguridad': 'Comment le fil est gardé : pourquoi il est lu, chiffrement, limites',
+  '/investigacion': 'Preuves qui informent anto : essai éditorial, pont produit, APA et limites honnêtes',
+  '/recursos': 'Hub de ressources — guides de psychoéducation + anto',
+  '/changelog': 'Historique des versions de l’app',
+  '/sobre-nosotros': 'Ce qu’anto est et n’est pas',
+  '/contacto': 'Contact et support',
+  '/desarrollo': 'Feuille de route du produit',
+  '/nexus': 'Inside Anto Nexus — visualisation de l’intelligence adaptative',
+  '/privacidad': 'Politique de confidentialité',
+  '/terminos': 'Conditions d’utilisation',
+};
+
 const PAGE_SUMMARIES: Record<CopyLocale, Record<string, string>> = {
   es: {
     '': 'Home editorial. H1: «Cuando todo cuesta un poco más.» Acompañamiento para ansiedad y horas quietas, entre sesiones o en el día a día. Demos de producto, foundation (memoria/técnicas), reviews, precios, FAQ y descarga en App Store y Google Play. Complementa; no reemplaza terapia.',
@@ -130,10 +146,41 @@ const PAGE_SUMMARIES: Record<CopyLocale, Record<string, string>> = {
   },
 };
 
-function t(locale: Locale, es: string, en: string, pt: string): string {
+const PAGE_SUMMARIES_FR: Record<string, string> = {
+  '': 'Home éditoriale. H1 : « Quand tout coûte un peu plus. » Accompagnement pour l’anxiété et les heures calmes. Démos produit, fondation (mémoire/techniques), avis, tarifs, FAQ et téléchargement App Store et Google Play. Complète ; ne remplace pas un suivi professionnel.',
+  '/bienvenida': 'Landing pub (Meta) : soutien émotionnel pour l’anxiété sur iPhone et Android ; essai d’1 jour. Boutons des stores dans le fold et CTA fixe.',
+  '/app': 'App pour iPhone et Android : ce que c’est, le fil et un court guide en texte, et liens de téléchargement. Complète ; ne remplace pas un suivi professionnel.',
+  '/seguridad':
+    'Pourquoi anto et le modèle lisent le fil. Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte. Comment demander la suppression, et l’avis que ce n’est pas un suivi professionnel.',
+  '/investigacion': 'Comment anto lit la TCC, le GAD-7 et les agents conversationnels ; comment ça apparaît dans le produit ; citations APA ; sans essais propres d’anto.',
+  '/recursos':
+    `Hub éditorial : raccourcis humains (anxiété, pensées en boucle, sommeil, TCC) + ${PSYCHOEDUCATION_SLUGS.length} guides de psychoéducation et pages À propos d’anto (app, sécurité, recherche). Matériel éducatif ; pas un diagnostic.`,
+  '/changelog': 'Historique des versions de l’app (Expo ' + APP_VERSION + '), en ordre chronologique.',
+  '/sobre-nosotros': 'Ce qu’anto est et n’est pas : accompagnement émotionnel avec l’IA pour les heures calmes. N’établit pas de diagnostic et ne remplace pas un suivi professionnel. Fait au Chili. Téléchargement sur iPhone et Android.',
+  '/contacto':
+    'Formulaire pour écrire à une personne au sujet de l’app, du compte ou d’un problème, et l’e-mail marcelo.ull@antoapps.com.',
+  '/desarrollo': 'Ingénierie d’anto : stack en production, architecture et déploiement. Le détail technique est sous le titre.',
+  '/nexus':
+    'Inside Anto Nexus : chaque conversation forme l’intelligence qui te comprend. Constellation vivante ; au scroll, historique, récurrence et un pas concret. CTA pour essayer anto ; confidentialité, science et limites à la fin. Sans métriques promotionnelles. Ne remplace pas un suivi professionnel.',
+  '/privacidad': 'Politique de confidentialité : traitement des données, chiffrement et droits. Le texte légal reste en mesure de lecture.',
+  '/terminos': 'Conditions d’utilisation de l’application.',
+};
+
+function t(locale: Locale, es: string, en: string, pt: string, fr?: string): string {
   if (locale === 'en') return en;
   if (locale === 'pt') return pt;
+  if (locale === 'fr') return fr ?? en;
   return es;
+}
+
+function pageLabelsFor(locale: Locale): Record<string, string> {
+  if (locale === 'fr') return PAGE_LABELS_FR;
+  return PAGE_LABELS[resolveCopyLocale(locale)];
+}
+
+function pageSummariesFor(locale: Locale): Record<string, string> {
+  if (locale === 'fr') return PAGE_SUMMARIES_FR;
+  return PAGE_SUMMARIES[resolveCopyLocale(locale)];
 }
 
 function absoluteUrl(locale: Locale, logicalPath: string): string {
@@ -147,11 +194,11 @@ function cleanGuideTitle(title: string): string {
 function formatPricingBlock(locale: Locale): string[] {
   const trial = getTrialCopy(locale);
   return [
-    t(locale, '### Planes (USD, App Store)', '### Plans (USD, App Store)', '### Planos (USD, App Store)'),
-    `- 1 ${t(locale, 'mes', 'month', 'mês')}: ${formatUsdPrice(PRICING_USD.month, locale)}`,
-    `- 3 ${t(locale, 'meses', 'months', 'meses')}: ${formatUsdPrice(PRICING_USD.threeMonths, locale)} (${t(locale, 'más popular', 'most popular', 'mais popular')}; ${t(locale, 'ahorra', 'save', 'economiza')} ${PRICING_SAVINGS_PERCENT.threeMonths}%)`,
-    `- 1 ${t(locale, 'año', 'year', 'ano')}: ${formatUsdPrice(PRICING_USD.year, locale)} (${t(locale, 'ahorra', 'save', 'economiza')} ${PRICING_SAVINGS_PERCENT.year}%)`,
-    `- ${trial.label}. ${t(locale, 'Sin tarjeta para empezar', 'No card required to start', 'Sem cartão para começar')}.`,
+    t(locale, '### Planes (USD, App Store)', '### Plans (USD, App Store)', '### Planos (USD, App Store)', '### Forfaits (USD, App Store)'),
+    `- 1 ${t(locale, 'mes', 'month', 'mês', 'mois')}: ${formatUsdPrice(PRICING_USD.month, locale)}`,
+    `- 3 ${t(locale, 'meses', 'months', 'meses', 'mois')}: ${formatUsdPrice(PRICING_USD.threeMonths, locale)} (${t(locale, 'más popular', 'most popular', 'mais popular', 'le plus populaire')}; ${t(locale, 'ahorra', 'save', 'economiza', 'économise')} ${PRICING_SAVINGS_PERCENT.threeMonths}%)`,
+    `- 1 ${t(locale, 'año', 'year', 'ano', 'an')}: ${formatUsdPrice(PRICING_USD.year, locale)} (${t(locale, 'ahorra', 'save', 'economiza', 'économise')} ${PRICING_SAVINGS_PERCENT.year}%)`,
+    `- ${trial.label}. ${t(locale, 'Sin tarjeta para empezar', 'No card required to start', 'Sem cartão para começar', 'Sans carte pour commencer')}.`,
   ];
 }
 
@@ -183,8 +230,8 @@ function formatExtendedFaqBlock(locale: Locale): string[] {
 
 function formatPageBlock(locale: Locale): string[] {
   return INDEXABLE_ROUTES.flatMap((route) => {
-    const label = PAGE_LABELS[resolveCopyLocale(locale)][route.path] ?? (route.path || '/');
-    const summary = PAGE_SUMMARIES[resolveCopyLocale(locale)][route.path] ?? '';
+    const label = pageLabelsFor(locale)[route.path] ?? (route.path || '/');
+    const summary = pageSummariesFor(locale)[route.path] ?? '';
     return [`- [${label}](${absoluteUrl(locale, route.path)})`, `  ${summary}`];
   });
 }
@@ -443,7 +490,13 @@ function localeNarrative(locale: Locale): string[] {
   const copy = getHomeV2Copy(locale);
 
   return [
-    t(locale, '## Qué es Anto (español)', '## What is Anto (English)', '## O que é a Anto (português)'),
+    t(
+      locale,
+      '## Qué es Anto (español)',
+      '## What is Anto (English)',
+      '## O que é a Anto (português)',
+      '## Qu’est-ce qu’anto (français)'
+    ),
     '',
     `**${copy.hero.brand} — ${copy.hero.titleLine1} ${copy.hero.titleAccent}**`,
     copy.hero.support,
@@ -455,7 +508,8 @@ function localeNarrative(locale: Locale): string[] {
       locale,
       '### Por qué no es un chat genérico',
       '### Why it is not a generic chat',
-      '### Por que não é uma conversa genérica'
+      '### Por que não é uma conversa genérica',
+      '### Pourquoi ce n’est pas un chat générique'
     ),
     ...formatFoundation(locale),
     '',
@@ -467,14 +521,15 @@ function localeNarrative(locale: Locale): string[] {
       locale,
       '### Preguntas frecuentes (home)',
       '### Frequently asked questions (home)',
-      '### Perguntas frequentes (home)'
+      '### Perguntas frequentes (home)',
+      '### Questions fréquentes (home)'
     ),
     '',
     ...formatHomeFaqBlock(locale),
-    t(locale, '### Seguir explorando', '### Keep exploring', '### Continuar explorando'),
+    t(locale, '### Seguir explorando', '### Keep exploring', '### Continuar explorando', '### Continuer à explorer'),
     ...formatExplore(locale),
     '',
-    t(locale, '### Páginas del sitio', '### Site pages', '### Páginas do site'),
+    t(locale, '### Páginas del sitio', '### Site pages', '### Páginas do site', '### Pages du site'),
     ...formatPageBlock(locale),
     '',
     ...formatResearchEvidenceBlock(locale),
@@ -483,7 +538,8 @@ function localeNarrative(locale: Locale): string[] {
       locale,
       '### Guías de psicoeducación (detalle)',
       '### Psychoeducation guides (detail)',
-      '### Guias de psicoeducação (detalhe)'
+      '### Guias de psicoeducação (detalhe)',
+      '### Guides de psychoéducation (détail)'
     ),
     '',
     ...formatGuideBlock(locale),
@@ -611,6 +667,7 @@ export function buildLlmsTxt(): string {
   const homeEs = getHomeV2Copy('es');
   const homeEn = getHomeV2Copy('en');
   const homePt = getHomeV2Copy('pt');
+  const homeFr = getHomeV2Copy('fr');
 
   const lines = [
     '# Anto',
@@ -619,6 +676,8 @@ export function buildLlmsTxt(): string {
     `> ${homeEn.hero.support} On iPhone and Android. Does not replace clinical care.`,
     '',
     `> ${homePt.hero.support} No iPhone e no Android. Não substitui o atendimento clínico.`,
+    '',
+    `> ${homeFr.hero.support} Sur iPhone et Android. Ne remplace pas un suivi professionnel.`,
     '',
     '---',
     '',
@@ -648,6 +707,9 @@ export function buildLlmsTxt(): string {
     'A Anto NÃO substitui atendimento clínico, diagnóstico médico, psicoterapia presencial nem serviços de emergência.',
     'As guias de psicoeducação são material educativo — não constituem diagnóstico nem tratamento.',
     'Diante de risco de suicídio, autolesão ou violência: contate a emergência local imediatamente.',
+    'anto ne remplace pas un suivi professionnel, un diagnostic médical, une psychothérapie en présentiel ni les services d’urgence.',
+    'Les guides de psychoéducation sont du matériel éducatif — ils ne constituent ni diagnostic ni traitement.',
+    'En cas de risque suicidaire, d’automutilation ou de violence : contacter immédiatement les urgences locales ou findahelpline.com.',
     '',
     '## URLs canónicas / Canonical URLs',
     '',
@@ -656,6 +718,7 @@ export function buildLlmsTxt(): string {
     `- Português (Brasil): ${absoluteUrl('pt', '')}`,
     `- Português (Brasil), termos: ${SITE_ORIGIN}/pt/terminos`,
     `- Português (Brasil), privacidade: ${SITE_ORIGIN}/pt/privacidad`,
+    ...(FR_PUBLISHED ? [`- Français : ${absoluteUrl('fr', '')}`] : []),
     `- Sitemap (${sitemapCount} URLs): ${SITE_ORIGIN}/sitemap.xml`,
     `- Robots: ${SITE_ORIGIN}/robots.txt`,
     `- LLMs index (this file): ${SITE_ORIGIN}/llms.txt`,
@@ -686,6 +749,10 @@ export function buildLlmsTxt(): string {
     '---',
     '',
     localeNarrative('pt').join('\n'),
+    '',
+    '---',
+    '',
+    localeNarrative('fr').join('\n'),
     '',
     '## Rutas excluidas / Excluded routes (do not cite as public content)',
     '',
@@ -741,6 +808,9 @@ export function buildLlmsFullTxt(): string {
     '## Momentos da home (português)',
     '',
     ...getHomeV2Copy('pt').moments.flatMap((m) => [`### ${m.title}`, m.body, '']),
+    '## Moments de la home (français)',
+    '',
+    ...getHomeV2Copy('fr').moments.flatMap((m) => [`### ${m.title}`, m.body, '']),
     `Generated dynamically — companion to ${SITE_ORIGIN}/llms.txt`,
     '',
   ];
@@ -792,7 +862,13 @@ export function llmsTxtRequiredSnippets(): string[] {
     'play.google.com',
     '/pt/terminos',
     '/pt/privacidad',
+    'un peu plus',
+    'Qu’est-ce qu’anto (français)',
   ];
+
+  if (FR_PUBLISHED) {
+    snippets.push(`Français : ${SITE_ORIGIN}/fr`);
+  }
 
   for (const slug of PSYCHOEDUCATION_SLUGS) {
     snippets.push(`/recursos/${slug}`);

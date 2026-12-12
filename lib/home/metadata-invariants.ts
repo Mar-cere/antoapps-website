@@ -1,9 +1,9 @@
-import type { CopyLocale, Locale } from '@/lib/i18n/config';
+import type { Locale } from '@/lib/i18n/config';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
 import { homePageMetadata } from '@/lib/i18n/copy/pages/home-metadata';
 import { homeOgImageAlt } from '@/lib/home/opengraph-image';
 
-const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly Locale[] = ['es', 'en', 'pt', 'fr'];
 
 const LEGACY_HEADLINE = /apoyo emocional 24\/7|24\/7 emotional support|home v2|sandbox/i;
 const CLINICAL_OR_LEGACY_INTENT =
@@ -52,6 +52,10 @@ export function assertHomeMetadataInvariants(): string[] {
     } else if (locale === 'pt') {
       if (!/^O que é a Anto: app de acompanhamento emocional$/.test(title)) {
         errors.push(`${tag} metadata.title deve responder «o que é a Anto», sem substituir o H1`);
+      }
+    } else if (locale === 'fr') {
+      if (!/^anto : app d['’]accompagnement émotionnel$/.test(title)) {
+        errors.push(`${tag} metadata.title doit commencer par la marque minuscule: anto`);
       }
     } else if (!/^Anto app: AI emotional support for iPhone and Android$/.test(title)) {
       errors.push(`${tag} metadata.title must start with the brand: Anto app`);
@@ -112,6 +116,36 @@ export function assertHomeMetadataInvariants(): string[] {
       }
       if (!/não substitui/i.test(description)) {
         errors.push(`${tag} metadata.description deve deixar claro que não substitui terapia`);
+      }
+    } else if (locale === 'fr') {
+      if (!/pas concret/i.test(description) || !/boucle|écrire/i.test(description)) {
+        errors.push(`${tag} metadata.description doit refléter la voix éditoriale`);
+      }
+      if (!/iPhone/i.test(description) || !/Android/i.test(description)) {
+        errors.push(`${tag} metadata.description doit mentionner iPhone et Android`);
+      }
+      if (!/essai|1 jour/i.test(description)) {
+        errors.push(`${tag} metadata.description doit mentionner l’essai d’1 jour`);
+      }
+      if (!/ne remplace pas/i.test(description)) {
+        errors.push(`${tag} metadata.description doit clarifier qu’anto ne remplace pas un suivi professionnel`);
+      }
+      for (const word of ['thérapie', 'traitement', 'diagnostic'] as const) {
+        if (new RegExp(word, 'i').test(description + ' ' + title)) {
+          const blob = `${title} ${description}`.toLowerCase();
+          const idx = blob.indexOf(word);
+          const window = blob.slice(Math.max(0, idx - 40), idx + word.length + 8);
+          const negated =
+            /pas (un |de )?/.test(window) ||
+            /n['’]est pas/.test(window) ||
+            /ne remplace pas/.test(window);
+          if (!negated) {
+            errors.push(`${tag} metadata fr no debe prometer «${word}» sin negación`);
+          }
+        }
+      }
+      if (/\bAnto\b/.test(title) || /\bAnto\b/.test(ogTitle)) {
+        errors.push(`${tag} metadata fr: marca visible en minúscula («anto»), no «Anto»`);
       }
     } else {
       if (!/concrete step/i.test(description) || !/looping|write/i.test(description)) {

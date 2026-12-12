@@ -1,4 +1,4 @@
-import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, localePath, type Locale } from '@/lib/i18n/config';
 import { getAppStoreReviewSnippets } from '@/lib/app-store-reviews';
 import { PRICING_USD } from '@/lib/pricing/plans';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
@@ -525,6 +525,214 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
     };
   }
 
+
+  if (locale === 'fr') {
+    return {
+      hero: {
+        kicker: 'Soutien émotionnel avec l’IA · iPhone et Android',
+        titleLine1: 'Ton esprit a',
+        titleLine2: 'un endroit où',
+        titleAccent: 'atterrir.',
+        subtitle:
+          'anto t’accompagne avec la conversation et un hub d’exercices quand parler ne suffit pas. Sans rendez-vous. Sans horaires. Sans jugement.',
+        ctaStoreLabel: 'Télécharger sur',
+        ctaStoreText: 'App Store',
+        ctaBadge: 'Gratuit',
+        ctaMicro: '1 jour d’essai · Sans carte · Annule quand tu veux',
+        ctaPlayLabel: 'Disponible sur',
+        ctaPlayText: 'Google Play',
+        ctaPlayBadge: 'Gratuit',
+        storeAria: 'Télécharger anto sur l’App Store',
+        androidStoreAria: 'Télécharger anto sur Google Play',
+        heroReview: {
+          quote: 'Je l’utilise quand l’anxiété me réveille. En quelques minutes, l’intensité baisse un peu.',
+          author: 'Camila S.',
+          source: 'App Store',
+        },
+        starsAria: '5 étoiles sur l’App Store',
+        heroScreenshot: 'chatAnxiety',
+      },
+      featureRows: [
+        {
+          id: 'product',
+          eyebrow: 'Le produit',
+          titlePrefix: 'Ce n’est pas un chatbot.',
+          titleHighlight: 'C’est un système.',
+          subtitle:
+            'Chat avec mémoire des thèmes, suggestions qui restent à la réouverture et un accueil renouvelé avec insight du jour. anto comprend le contexte, remarque des patterns et propose le prochain pas concret.',
+          tags: [
+            'Répond en moins de 3 s',
+            'Hub de techniques',
+            'Hub d’exercices',
+            'PHQ-9 · GAD-7',
+          ],
+          screenshot: 'chatAnxiety',
+        },
+        {
+          id: 'analysis',
+          eyebrow: 'Graphe et insights',
+          titlePrefix: 'Des patterns sur',
+          titleHighlight: 'lesquels agir.',
+          subtitle:
+            'Visualise les liens entre conversations et techniques concrètes. « Ce qui t’aide » navigable, rapports actionnables et WAI post-session pour réfléchir à l’alliance.',
+          tags: [
+            'Graphe d’insights',
+            'WAI post-session (4 axes)',
+            'Ce qui t’aide',
+          ],
+          screenshot: 'sessionSummary',
+          reverse: true,
+        },
+        {
+          id: 'protocols',
+          eyebrow: 'Hub de techniques',
+          titlePrefix: 'Catalogue complet,',
+          titleHighlight: 'accès immédiat.',
+          subtitle:
+            'Techniques dans la navigation principale, canevas ABC interactif et exercices (TCC, ABC, mindfulness) pour quand parler ne suffit pas.',
+          tags: ['ABC interactif', '1 hub d’exercices', 'TCC pas à pas', 'Fondés sur des preuves'],
+          screenshot: 'tccProtocol',
+        },
+        {
+          id: 'progress',
+          eyebrow: 'Ton quotidien',
+          titlePrefix: 'Accueil, tâches',
+          titleHighlight: 'et série.',
+          subtitle:
+            'Tâches et habitudes unifiées sur un écran, Pomodoro en ciblant une tâche, série centrée sur le chat et session persistante pour revenir sans ressaisir le mot de passe.',
+          tags: [
+            'Insight du jour',
+            '1 écran unifié',
+            'Session persistante',
+            'Pomodoro intégré',
+          ],
+          screenshot: 'weeklySummary',
+          screenshotCrop: true,
+          reverse: true,
+        },
+      ],
+      credentials: {
+        eyebrow: 'Accompagnement',
+        title: 'Un endroit où\natterrir.',
+        subtitle: 'Ce n’est pas un traitement et ça ne remplace pas un professionnel. C’est du soutien au quotidien.',
+        stats: [
+          {
+            value: 'Hub',
+            label: 'Exercices',
+            detail: 'TCC, ABC et mindfulness — pour quand parler ne suffit pas',
+          },
+          {
+            value: 'Chat',
+            label: 'Accompagnement',
+            detail: 'Tu écris comment tu te sens. Tu reçois un pas concret. Sans étiquette de trouble',
+          },
+          {
+            value: '5.0',
+            label: 'Sur l’App Store',
+            detail: 'Note publique d’utilisateurs réels',
+          },
+          {
+            value: '24/7',
+            label: 'Toujours disponible',
+            detail: 'Sans rendez-vous, sans horaires, sans liste d’attente',
+          },
+        ],
+        accompaniment: {
+          title: 'Ce qu’il y a dans le hub',
+          body: 'Des exercices (TCC, ABC, mindfulness) pour quand parler ne suffit pas. Ce n’est pas un traitement ni de la détection. Ça ne remplace pas un professionnel.',
+        },
+      },
+      pricing: {
+        eyebrow: 'Forfaits',
+        title: 'Sans engagement.',
+        subtitle: 'Commence gratuitement. Choisis ce dont tu as besoin.',
+        popularBadge: 'Le plus populaire',
+        cards: [
+          { period: '1 mois', price: `$${PRICING_USD.month.toFixed(2)}`, unit: 'USD / mois' },
+          {
+            period: '3 mois',
+            price: `$${PRICING_USD.threeMonths.toFixed(2)}`,
+            unit: 'USD',
+            popular: true,
+          },
+          {
+            period: '1 an',
+            price: `$${PRICING_USD.year.toFixed(2)}`,
+            unit: 'USD',
+            save: `Économise ${PRICING_SAVINGS_PERCENT.year}%`,
+          },
+        ],
+        ctaMicro: 'Tous les forfaits incluent l’accès complet · 1 jour gratuit',
+        unitMonth: 'USD / mois',
+        unitTotal: 'USD',
+        saveLabel: (pct) => `Économise ${pct}%`,
+      },
+      footerTrust: {
+        items: [
+          { label: 'Privé par conception' },
+          { label: 'Sans carte' },
+          { label: 'Fait au Chili' },
+        ],
+        disclaimer:
+          'anto ne remplace pas un suivi professionnel. En crise, cherche de l’aide via findahelpline.com.',
+      },
+      minimalNav: {
+        cta: 'Télécharger gratuitement',
+        aria: 'Navigation principale',
+        logoAria: 'anto — Aller à l’accueil',
+      },
+      reviews: {
+        eyebrow: 'App Store',
+        title: 'Des personnes réelles, des nuits difficiles.',
+        sourceLabel: 'Avis publics sur l’App Store',
+        starsAria: '5 étoiles sur l’App Store',
+      },
+      faqLite: {
+        eyebrow: 'Questions fréquentes',
+        title: 'L’essentiel, sans détour.',
+        items: [
+          {
+            question: 'Mes conversations sont-elles privées ?',
+            answer:
+              'Oui. Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte. anto et le modèle lisent le texte pour rendre le service. Nous ne vendons pas le fil et ne l’utilisons pas pour de la pub.',
+          },
+          {
+            question: 'Est-ce qu’anto remplace un suivi professionnel ?',
+            answer:
+              'Non. Il t’accompagne les jours durs et les heures calmes. Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
+          },
+          {
+            question: 'Y a-t-il un essai gratuit ?',
+            answer: trial.faqPremiumAnswer,
+          },
+          {
+            question: 'Que contient le hub de techniques ?',
+            answer:
+              'Un catalogue complet dans la navigation, un canevas ABC interactif et un lien avec le graphe d’insights pour voir quelles techniques collent à tes patterns. Tu peux aussi lancer Pomodoro en ciblant une tâche.',
+          },
+        ],
+        moreHref: localePath(locale, '/recursos'),
+        moreLabel: 'Explorer la bibliothèque de ressources →',
+      },
+      finalCta: {
+        title: 'Ton esprit mérite un endroit où atterrir.',
+        subtitle: 'Commence aujourd’hui. Un jour gratuit, sans carte.',
+      },
+      minimalFooter: {
+        links: [
+          { href: localePath(locale, '/recursos'), label: 'Ressources' },
+          { href: localePath(locale, '/app'), label: 'App' },
+          { href: localePath(locale, '/seguridad'), label: 'Sécurité' },
+          { href: localePath(locale, '/privacidad'), label: 'Confidentialité' },
+          { href: localePath(locale, '/terminos'), label: 'Conditions' },
+          { href: localePath(locale, '/contacto'), label: 'Contact' },
+        ],
+        copyright: '© 2026 anto · Fait avec soin au Chili',
+        linksAria: 'Liens du site',
+      },
+    };
+  }
+
   return {
     hero: {
       kicker: 'AI emotional support · iPhone and Android',
@@ -732,9 +940,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
 }
 
 export function getHomeLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
-  const requestedLocale = locale;
-  locale = resolveCopyLocale(locale);
-  return withFrenchUrlFallback(requestedLocale, buildLandingFinalCopy(locale));
+  return buildLandingFinalCopy(locale);
 }
 
 /** Reseñas App Store para la sección de prueba social (derivadas del catálogo central). */

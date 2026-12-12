@@ -1,4 +1,4 @@
-import { type Locale, type CopyLocale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import {
   HOME_LANDING_SCREENSHOT_PATHS,
@@ -7,11 +7,11 @@ import {
 import { getHomeLandingFinalCopy } from '@/lib/i18n/copy/home/landing-final';
 import { PRICING_USD } from '@/lib/pricing/plans';
 
-const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly Locale[] = ['es', 'en', 'pt', 'fr'];
 
 const PLACEHOLDER_AUTHORS = /usuario de app store|app store user/i;
 
-const FOOTER_LINK_PATHS: Record<CopyLocale, readonly string[]> = {
+const FOOTER_LINK_PATHS: Record<Locale, readonly string[]> = {
   es: [
     localePath('es', '/recursos'),
     localePath('es', '/app'),
@@ -35,6 +35,14 @@ const FOOTER_LINK_PATHS: Record<CopyLocale, readonly string[]> = {
     localePath('pt', '/privacidad'),
     localePath('pt', '/terminos'),
     localePath('pt', '/contacto'),
+  ],
+  fr: [
+    localePath('fr', '/recursos'),
+    localePath('fr', '/app'),
+    localePath('fr', '/seguridad'),
+    localePath('fr', '/privacidad'),
+    localePath('fr', '/terminos'),
+    localePath('fr', '/contacto'),
   ],
 };
 
@@ -66,6 +74,9 @@ export function assertHomeLandingCopyInvariants(): string[] {
     }
     if (!hero.ctaMicro.toLowerCase().includes('cartão') && locale === 'pt') {
       errors.push(`${tag} hero.ctaMicro deve mencionar cartão`);
+    }
+    if (!hero.ctaMicro.toLowerCase().includes('carte') && locale === 'fr') {
+      errors.push(`${tag} hero.ctaMicro doit mentionner carte`);
     }
     if (!copy.minimalNav.cta.trim()) {
       errors.push(`${tag} minimalNav.cta vacío`);
@@ -99,6 +110,9 @@ export function assertHomeLandingCopyInvariants(): string[] {
       if (locale === 'pt' && !link.href.startsWith('/pt')) {
         errors.push(`${tag} minimalFooter link deve usar o prefixo /pt: ${link.href}`);
       }
+      if (locale === 'fr' && !link.href.startsWith('/fr')) {
+        errors.push(`${tag} minimalFooter link doit utiliser le préfixe /fr: ${link.href}`);
+      }
     }
     const footerHrefs = copy.minimalFooter.links.map((l) => l.href);
     for (const expected of expectedFooterPaths) {
@@ -111,6 +125,9 @@ export function assertHomeLandingCopyInvariants(): string[] {
     }
     if (locale === 'es' && !copy.minimalFooter.copyright.toLowerCase().includes('chile')) {
       errors.push(`${tag} minimalFooter.copyright debe mencionar Chile`);
+    }
+    if (locale === 'fr' && !copy.minimalFooter.copyright.toLowerCase().includes('chili')) {
+      errors.push(`${tag} minimalFooter.copyright doit mentionner Chili`);
     }
     if (!getHomeLandingScreenshotPath(hero.heroScreenshot)) {
       errors.push(`${tag} heroScreenshot inválido`);
@@ -162,7 +179,7 @@ export function assertHomeLandingCopyInvariants(): string[] {
     if (!/tcc|cbt/i.test(accompaniment) || !/mindfulness/i.test(accompaniment)) {
       errors.push(`${tag} credentials.accompaniment debe mencionar el hub (TCC/CBT y mindfulness)`);
     }
-    if (!/no es tratamiento|not treatment|não é tratamento/i.test(accompaniment)) {
+    if (!/no es tratamiento|not treatment|não é tratamento|pas un traitement|n['’]est pas un traitement/i.test(accompaniment)) {
       errors.push(`${tag} credentials.accompaniment debe decir que no es tratamiento`);
     }
 
@@ -217,6 +234,36 @@ export function assertHomeLandingCopyInvariants(): string[] {
     }
     if (!/crisis|crise/.test(copy.footerTrust.disclaimer.toLowerCase())) {
       errors.push(`${tag} footerTrust.disclaimer debe mencionar crisis`);
+    }
+
+    if (locale === 'fr') {
+      const surface = JSON.stringify(copy);
+      for (const word of ['thérapie', 'traitement', 'diagnostic'] as const) {
+        const re = new RegExp(word, 'gi');
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(surface)) !== null) {
+          const start = Math.max(0, match.index - 48);
+          const window = surface.slice(start, match.index + word.length + 8).toLowerCase();
+          const negated =
+            /pas (un |de )?/.test(window) ||
+            /n['’]est pas/.test(window) ||
+            /n['’]établit pas/.test(window) ||
+            /ne remplace pas/.test(window);
+          if (!negated) {
+            errors.push(`${tag} landing-final no debe prometer «${word}» sin negación`);
+            break;
+          }
+        }
+      }
+      const brandSlots = [
+        copy.minimalNav.logoAria,
+        copy.minimalFooter.copyright,
+        copy.hero.storeAria,
+        copy.hero.androidStoreAria,
+      ].join('\n');
+      if (/\bAnto\b/.test(brandSlots)) {
+        errors.push(`${tag} marca visible en fr debe ser «anto» en minúscula (nav/footer/aria)`);
+      }
     }
   }
 
