@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type LegalLocale } from '@/lib/i18n/config';
+import { localePath, type LegalLocale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import type { LegalPageCopy } from '@/lib/i18n/copy/legal-shared';
 import { PRICING_USD, usdLabel } from '@/lib/pricing/plans';
@@ -17,7 +17,7 @@ export type TermsPageMetadata = {
   };
 };
 
-const metadataByLocale: Record<LegalLocale, TermsPageMetadata> = {
+const metadataByLocale: Record<CopyLocale, TermsPageMetadata> = {
   es: {
     title: 'Términos de Servicio - Anto | Condiciones de Uso',
     description:
@@ -684,10 +684,12 @@ function buildTermsPageCopy(locale: LegalLocale): LegalPageCopy {
 }
 
 export function termsPageMetadata(locale: LegalLocale): Metadata {
-  const meta = metadataByLocale[locale];
+  const meta = metadataByLocale[resolveCopyLocale(locale)];
   return buildLocalizedPageMetadata(locale, '/terminos', meta);
 }
 
 export function getTermsPageCopy(locale: LegalLocale): LegalPageCopy {
-  return buildTermsPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildTermsPageCopy(locale));
 }

@@ -1,5 +1,5 @@
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, localePath, type Locale } from '@/lib/i18n/config';
 import { siteUrl } from '@/lib/i18n/metadata';
 import {
   getAllPsychoeducationGuides,
@@ -10,15 +10,17 @@ import { getResourcesPageCopy } from '@/lib/i18n/copy/pages/resources';
 const RESOURCES_PATH = '/recursos';
 const SITE_ORG = 'https://antoapps.com';
 
-function schemaInLanguage(locale: Locale): 'en' | 'es' | 'pt-BR' {
+function schemaInLanguage(locale: Locale): 'en' | 'es' | 'pt-BR' | 'fr' {
   if (locale === 'en') return 'en';
   if (locale === 'pt') return 'pt-BR';
+  if (locale === 'fr') return 'fr';
   return 'es';
 }
 
 function locText(locale: Locale, en: string, pt: string, es: string): string {
-  if (locale === 'en') return en;
-  if (locale === 'pt') return pt;
+  const contentLocale = resolveCopyLocale(locale);
+  if (contentLocale === 'en') return en;
+  if (contentLocale === 'pt') return pt;
   return es;
 }
 

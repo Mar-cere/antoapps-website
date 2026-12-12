@@ -1,6 +1,6 @@
 import { APP_VERSION } from '@/lib/app-version';
 import { DEFAULT_APP_STORE_URL, DEFAULT_GOOGLE_PLAY_URL_ES, DEFAULT_GOOGLE_PLAY_URL_EN } from '@/lib/download-links';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, localePath, type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { getHomeFaqCopy } from '@/lib/i18n/copy/home/faq';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
 import {
@@ -22,7 +22,7 @@ import { expectedSitemapUrlCount } from '@/lib/seo/build-sitemap';
 import { INDEXABLE_ROUTES } from '@/lib/seo/indexable-routes';
 import { SITE_ORIGIN } from '@/lib/seo/site';
 
-const PAGE_LABELS: Record<Locale, Record<string, string>> = {
+const PAGE_LABELS: Record<CopyLocale, Record<string, string>> = {
   es: {
     '': 'Inicio — producto y descarga',
     '/bienvenida': 'Landing de conversión (Meta Ads, /l)',
@@ -70,7 +70,7 @@ const PAGE_LABELS: Record<Locale, Record<string, string>> = {
   },
 };
 
-const PAGE_SUMMARIES: Record<Locale, Record<string, string>> = {
+const PAGE_SUMMARIES: Record<CopyLocale, Record<string, string>> = {
   es: {
     '': 'Home editorial. H1: «Cuando todo cuesta un poco más.» Acompañamiento para ansiedad y horas quietas, entre sesiones o en el día a día. Demos de producto, foundation (memoria/técnicas), reviews, precios, FAQ y descarga en App Store y Google Play. Complementa; no reemplaza terapia.',
     '/bienvenida': 'Landing de anuncios (Meta): apoyo emocional para ansiedad en iPhone y Android; prueba 1 día gratis. Botones de tienda en el pliegue y CTA fijo.',
@@ -183,8 +183,8 @@ function formatExtendedFaqBlock(locale: Locale): string[] {
 
 function formatPageBlock(locale: Locale): string[] {
   return INDEXABLE_ROUTES.flatMap((route) => {
-    const label = PAGE_LABELS[locale][route.path] ?? (route.path || '/');
-    const summary = PAGE_SUMMARIES[locale][route.path] ?? '';
+    const label = PAGE_LABELS[resolveCopyLocale(locale)][route.path] ?? (route.path || '/');
+    const summary = PAGE_SUMMARIES[resolveCopyLocale(locale)][route.path] ?? '';
     return [`- [${label}](${absoluteUrl(locale, route.path)})`, `  ${summary}`];
   });
 }
@@ -195,7 +195,7 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
   const { hero } = getResourcesPageCopy(locale);
 
   const entryLines = FEATURED_GUIDE_SLUGS.map((slug) => {
-    const label = FEATURED_HUMAN_LABELS[locale][slug];
+    const label = FEATURED_HUMAN_LABELS[resolveCopyLocale(locale)][slug];
     const url = absoluteUrl(locale, `/recursos/${slug}`);
     return `- [${label}](${url})`;
   });

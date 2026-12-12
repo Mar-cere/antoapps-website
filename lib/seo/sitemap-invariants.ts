@@ -1,6 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { localePath, LOCALES, type Locale } from '@/lib/i18n/config';
+import {
+  FR_PUBLISHED,
+  localePath,
+  LOCALES,
+  sitemapLocales,
+  type Locale,
+} from '@/lib/i18n/config';
 import { siteUrl } from '@/lib/i18n/metadata';
 import { buildSitemapEntries, expectedSitemapUrlCount } from '@/lib/seo/build-sitemap';
 import {
@@ -74,7 +80,8 @@ function collectSitePageLogicalPaths(dir: string, segments: string[] = []): stri
     const pageIndex = nextSegments.lastIndexOf('page.tsx');
     const routeSegments = nextSegments.slice(0, pageIndex);
     const head = routeSegments[0];
-    const withoutLocale = head === 'en' || head === 'pt' ? routeSegments.slice(1) : routeSegments;
+    const withoutLocale =
+      head === 'en' || head === 'pt' || head === 'fr' ? routeSegments.slice(1) : routeSegments;
     const logical = withoutLocale.length === 0 ? '' : `/${withoutLocale.join('/')}`;
     paths.push(logical);
   }
@@ -324,22 +331,25 @@ function assertRouteConfig(referenceDate: Date, errors: string[]): void {
 function assertSitemapStructure(errors: string[]): void {
   const entries = buildSitemapEntries();
   const expectedCount = expectedSitemapUrlCount();
+  const indexedLocales = sitemapLocales();
 
   if (entries.length !== expectedCount) {
     errors.push(
-      `Sitemap: se esperaban ${expectedCount} URLs (${ALL_INDEXABLE_ROUTES.length} rutas × 3 idiomas), hay ${entries.length}.`
+      `Sitemap: se esperaban ${expectedCount} URLs (${ALL_INDEXABLE_ROUTES.length} rutas × ${indexedLocales.length} idiomas), hay ${entries.length}.`
     );
   }
 
   const urlSet = new Set(entries.map((e) => e.url));
   const isEnglishPath = (pathname: string) => pathname === '/en' || pathname.startsWith('/en/');
   const isPortuguesePath = (pathname: string) => pathname === '/pt' || pathname.startsWith('/pt/');
+  const isFrenchPath = (pathname: string) => pathname === '/fr' || pathname.startsWith('/fr/');
   const esUrls = entries.filter((e) => {
     const pathname = pathnameFromAbsolute(e.url);
-    return !isEnglishPath(pathname) && !isPortuguesePath(pathname);
+    return !isEnglishPath(pathname) && !isPortuguesePath(pathname) && !isFrenchPath(pathname);
   });
   const enUrls = entries.filter((e) => isEnglishPath(pathnameFromAbsolute(e.url)));
   const ptUrls = entries.filter((e) => isPortuguesePath(pathnameFromAbsolute(e.url)));
+  const frUrls = entries.filter((e) => isFrenchPath(pathnameFromAbsolute(e.url)));
 
   if (esUrls.length !== ALL_INDEXABLE_ROUTES.length || enUrls.length !== ALL_INDEXABLE_ROUTES.length) {
     errors.push(
@@ -351,6 +361,16 @@ function assertSitemapStructure(errors: string[]): void {
     errors.push(
       `Sitemap: se esperaban ${ALL_INDEXABLE_ROUTES.length} URLs pt-BR, hay ${ptUrls.length}.`
     );
+  }
+
+  if (FR_PUBLISHED) {
+    if (frUrls.length !== ALL_INDEXABLE_ROUTES.length) {
+      errors.push(
+        `Sitemap: se esperaban ${ALL_INDEXABLE_ROUTES.length} URLs FR, hay ${frUrls.length}.`
+      );
+    }
+  } else if (frUrls.length > 0) {
+    errors.push(`Sitemap: con FR_PUBLISHED=false no debe haber URLs /fr (hay ${frUrls.length}).`);
   }
 
   for (const entry of entries) {
@@ -378,7 +398,19 @@ function assertSitemapStructure(errors: string[]): void {
       errors.push(`Sitemap: x-default debe apuntar a ES en ${entry.url}`);
     }
 
-    for (const altUrl of [alternates.es, alternates.en, alternates['x-default']]) {
+    const requiredAltUrls = [alternates.es, alternates.en, alternates['x-default']];
+    if (alternates['pt-BR']) requiredAltUrls.push(alternates['pt-BR']);
+    if (FR_PUBLISHED) {
+      if (!alternates.fr) {
+        errors.push(`Sitemap: falta hreflang fr en ${entry.url}`);
+      } else {
+        requiredAltUrls.push(alternates.fr);
+      }
+    } else if (alternates.fr) {
+      errors.push(`Sitemap: hreflang fr no debe aparecer con FR_PUBLISHED=false (${entry.url})`);
+    }
+
+    for (const altUrl of requiredAltUrls) {
       if (!urlSet.has(altUrl)) {
         errors.push(`Sitemap: hreflang apunta a URL ausente del sitemap: ${altUrl} (desde ${entry.url})`);
       }
@@ -404,12 +436,13 @@ function assertSitemapStructure(errors: string[]): void {
 
     const isEn = pathname === '/en' || pathname.startsWith('/en/');
     const isPt = pathname === '/pt' || pathname.startsWith('/pt/');
+    const isFr = pathname === '/fr' || pathname.startsWith('/fr/');
     if (isEn && pathname === '/en') {
       // home EN ok
     } else if (isEn && !pathname.startsWith('/en/') && pathname !== '/en') {
       errors.push(`Sitemap: URL EN mal formada: ${entry.url}`);
     }
-    if (!isEn && !isPt && pathname.startsWith('/en')) {
+    if (!isEn && !isPt && !isFr && pathname.startsWith('/en')) {
       errors.push(`Sitemap: URL ES no debe usar prefijo /en: ${entry.url}`);
     }
     const logicalPath = isEn
@@ -420,19 +453,30 @@ function assertSitemapStructure(errors: string[]): void {
         ? pathname === '/pt'
           ? ''
           : pathname.slice(3)
-        : pathname;
+        : isFr
+          ? pathname === '/fr'
+            ? ''
+            : pathname.slice(3)
+          : pathname;
     if (alternates['pt-BR'] !== siteUrl('pt', logicalPath)) {
       errors.push(`Sitemap: hreflang pt-BR incorrecto en ${entry.url}`);
     } else if (!urlSet.has(alternates['pt-BR'])) {
       errors.push(`Sitemap: hreflang pt-BR ausente del sitemap: ${alternates['pt-BR']}`);
     }
+    if (FR_PUBLISHED && alternates.fr && alternates.fr !== siteUrl('fr', logicalPath)) {
+      errors.push(`Sitemap: hreflang fr incorrecto en ${entry.url}`);
+    }
   }
 
   for (const route of ALL_INDEXABLE_ROUTES) {
-    const es = siteUrl('es', route.path);
-    const en = siteUrl('en', route.path);
-    if (!urlSet.has(es)) errors.push(`Sitemap: falta URL ES para "${route.path || '/'}": ${es}`);
-    if (!urlSet.has(en)) errors.push(`Sitemap: falta URL EN para "${route.path || '/'}": ${en}`);
+    for (const locale of indexedLocales) {
+      const absolute = siteUrl(locale, route.path);
+      if (!urlSet.has(absolute)) {
+        errors.push(
+          `Sitemap: falta URL ${locale} para "${route.path || '/'}": ${absolute}`
+        );
+      }
+    }
   }
 }
 

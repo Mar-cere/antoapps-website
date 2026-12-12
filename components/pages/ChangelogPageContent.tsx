@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import { htmlLanguage, localePath } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import {
@@ -48,9 +48,9 @@ export default function ChangelogPageContent({ locale }: ChangelogPageContentPro
   const copy = getChangelogPageCopy(locale);
   const nav = getHomeV2Copy(locale).nav;
   const disclaimer =
-    locale === 'en'
+    resolveCopyLocale(locale) === 'en'
       ? 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.'
-      : locale === 'pt'
+      : resolveCopyLocale(locale) === 'pt'
         ? 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.'
         : 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.';
 

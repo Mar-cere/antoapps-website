@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { getAppStoreReviewSnippets } from '@/lib/app-store-reviews';
 import {
   APP_SCREENSHOT_PATHS,
@@ -980,11 +980,13 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
   };
 }
 
-const cache: Partial<Record<Locale, BienvenidaCopy>> = {};
+const cache: Partial<Record<CopyLocale, BienvenidaCopy>> = {};
 
 export function getBienvenidaCopy(locale: Locale): BienvenidaCopy {
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
   if (!cache[locale]) {
     cache[locale] = buildBienvenidaCopy(locale);
   }
-  return cache[locale]!;
+  return withFrenchUrlFallback(requestedLocale, cache[locale]!);
 }

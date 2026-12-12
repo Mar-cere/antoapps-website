@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { APP_VERSION, APP_VERSION_LABEL } from '@/lib/app-version';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import { htmlLanguage, localePath } from '@/lib/i18n/config';
 import { LocaleProvider } from '@/lib/i18n/context';
 import { getAppPageCopy } from '@/lib/i18n/copy/app';
@@ -39,20 +39,20 @@ export default function AppPageContent({ locale }: AppPageContentProps) {
   const product = home.product;
   const trial = getTrialCopy(locale);
   const storePair = {
-    ctaStoreLabel: locale === 'en' ? 'Download on' : locale === 'pt' ? 'Baixar na' : 'Descargar en',
+    ctaStoreLabel: resolveCopyLocale(locale) === 'en' ? 'Download on' : resolveCopyLocale(locale) === 'pt' ? 'Baixar na' : 'Descargar en',
     ctaStoreText: copy.cta.appStoreLabel,
     ctaBadge: trial.short,
     storeAria: copy.cta.appStoreAria,
-    ctaPlayLabel: locale === 'en' ? 'Get it on' : locale === 'pt' ? 'Disponível no' : 'Disponible en',
+    ctaPlayLabel: resolveCopyLocale(locale) === 'en' ? 'Get it on' : resolveCopyLocale(locale) === 'pt' ? 'Disponível no' : 'Disponible en',
     ctaPlayText: copy.cta.playLabel,
     ctaPlayBadge: trial.short,
     androidStoreAria: copy.cta.playAria,
   };
   const pagePath = localePath(locale, '/app');
   const disclaimer =
-    locale === 'en'
+    resolveCopyLocale(locale) === 'en'
       ? 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.'
-      : locale === 'pt'
+      : resolveCopyLocale(locale) === 'pt'
         ? 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.'
         : 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.';
 

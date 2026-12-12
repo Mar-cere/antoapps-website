@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type LegalLocale } from '@/lib/i18n/config';
+import { localePath, type LegalLocale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import type { LegalPageCopy } from '@/lib/i18n/copy/legal-shared';
 
@@ -15,7 +15,7 @@ export type PrivacyPageMetadata = {
   };
 };
 
-const metadataByLocale: Record<LegalLocale, PrivacyPageMetadata> = {
+const metadataByLocale: Record<CopyLocale, PrivacyPageMetadata> = {
   es: {
     title: 'Política de Privacidad - Anto',
     description:
@@ -694,10 +694,12 @@ function buildPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
 }
 
 export function privacyPageMetadata(locale: LegalLocale): Metadata {
-  const meta = metadataByLocale[locale];
+  const meta = metadataByLocale[resolveCopyLocale(locale)];
   return buildLocalizedPageMetadata(locale, '/privacidad', meta);
 }
 
 export function getPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
-  return buildPrivacyPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildPrivacyPageCopy(locale));
 }

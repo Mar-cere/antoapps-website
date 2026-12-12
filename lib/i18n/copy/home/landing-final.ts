@@ -1,4 +1,4 @@
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { getAppStoreReviewSnippets } from '@/lib/app-store-reviews';
 import { PRICING_USD } from '@/lib/pricing/plans';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
@@ -296,7 +296,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
             'Catálogo completo en la navegación, lienzo ABC interactivo y conexión con el grafo de insights para ver qué técnicas encajan con tus patrones. También puedes lanzar Pomodoro al enfocar una tarea.',
         },
       ],
-      moreHref: localePath('es', '/recursos'),
+      moreHref: localePath(locale, '/recursos'),
       moreLabel: 'Explorar biblioteca de recursos →',
     },
     finalCta: {
@@ -305,12 +305,12 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
     },
     minimalFooter: {
       links: [
-        { href: localePath('es', '/recursos'), label: 'Recursos' },
-        { href: localePath('es', '/app'), label: 'App' },
-        { href: localePath('es', '/seguridad'), label: 'Seguridad' },
-        { href: localePath('es', '/privacidad'), label: 'Privacidad' },
-        { href: localePath('es', '/terminos'), label: 'Términos' },
-        { href: localePath('es', '/contacto'), label: 'Contacto' },
+        { href: localePath(locale, '/recursos'), label: 'Recursos' },
+        { href: localePath(locale, '/app'), label: 'App' },
+        { href: localePath(locale, '/seguridad'), label: 'Seguridad' },
+        { href: localePath(locale, '/privacidad'), label: 'Privacidad' },
+        { href: localePath(locale, '/terminos'), label: 'Términos' },
+        { href: localePath(locale, '/contacto'), label: 'Contacto' },
       ],
       copyright: '© 2026 anto · Hecho con cuidado en Chile',
       linksAria: 'Enlaces del sitio',
@@ -503,7 +503,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
               'Catálogo completo na navegação, quadro ABC interativo e conexão com o grafo de insights para ver quais técnicas combinam com os seus padrões. Você também pode abrir o Pomodoro ao focar uma tarefa.',
           },
         ],
-        moreHref: localePath('pt', '/recursos'),
+        moreHref: localePath(locale, '/recursos'),
         moreLabel: 'Explorar a biblioteca de recursos →',
       },
       finalCta: {
@@ -512,12 +512,12 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
       },
       minimalFooter: {
         links: [
-          { href: localePath('pt', '/recursos'), label: 'Recursos' },
-          { href: localePath('pt', '/app'), label: 'App' },
-          { href: localePath('pt', '/seguridad'), label: 'Segurança' },
-          { href: localePath('pt', '/privacidad'), label: 'Privacidade' },
-          { href: localePath('pt', '/terminos'), label: 'Termos' },
-          { href: localePath('pt', '/contacto'), label: 'Contato' },
+          { href: localePath(locale, '/recursos'), label: 'Recursos' },
+          { href: localePath(locale, '/app'), label: 'App' },
+          { href: localePath(locale, '/seguridad'), label: 'Segurança' },
+          { href: localePath(locale, '/privacidad'), label: 'Privacidade' },
+          { href: localePath(locale, '/terminos'), label: 'Termos' },
+          { href: localePath(locale, '/contacto'), label: 'Contato' },
         ],
         copyright: '© 2026 anto · Feito com cuidado no Chile',
         linksAria: 'Links do site',
@@ -709,7 +709,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
             'A full catalog in navigation, an interactive ABC canvas, and connection to the insights graph to see which techniques fit your patterns. You can also launch Pomodoro when focusing a task.',
         },
       ],
-      moreHref: localePath('en', '/recursos'),
+      moreHref: localePath(locale, '/recursos'),
       moreLabel: 'Explore the resource library →',
     },
     finalCta: {
@@ -718,12 +718,12 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
     },
     minimalFooter: {
       links: [
-        { href: localePath('en', '/recursos'), label: 'Resources' },
-        { href: localePath('en', '/app'), label: 'App' },
-        { href: localePath('en', '/seguridad'), label: 'Security' },
-        { href: localePath('en', '/privacidad'), label: 'Privacy' },
-        { href: localePath('en', '/terminos'), label: 'Terms' },
-        { href: localePath('en', '/contacto'), label: 'Contact' },
+        { href: localePath(locale, '/recursos'), label: 'Resources' },
+        { href: localePath(locale, '/app'), label: 'App' },
+        { href: localePath(locale, '/seguridad'), label: 'Security' },
+        { href: localePath(locale, '/privacidad'), label: 'Privacy' },
+        { href: localePath(locale, '/terminos'), label: 'Terms' },
+        { href: localePath(locale, '/contacto'), label: 'Contact' },
       ],
       copyright: '© 2026 anto · Made with care in Chile',
       linksAria: 'Site links',
@@ -732,10 +732,12 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
 }
 
 export function getHomeLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
-  return buildLandingFinalCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildLandingFinalCopy(locale));
 }
 
 /** Reseñas App Store para la sección de prueba social (derivadas del catálogo central). */
 export function getHomeLandingReviews(locale: Locale) {
-  return getAppStoreReviewSnippets(locale);
+  return getAppStoreReviewSnippets(resolveCopyLocale(locale));
 }

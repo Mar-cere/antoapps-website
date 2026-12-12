@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { htmlLanguage, localePath } from '@/lib/i18n/config';
 import type { PsychoeducationGuide } from '@/lib/i18n/copy/pages/psychoeducation';
 import {
@@ -50,7 +50,7 @@ type GuideUiCopy = {
   guideKindBrief: string;
 };
 
-const uiCopy: Record<Locale, GuideUiCopy> = {
+const uiCopy: Record<CopyLocale, GuideUiCopy> = {
   es: {
     resourcesLabel: 'Recursos',
     resourcesHref: '/recursos',
@@ -240,9 +240,9 @@ function GuideSectionStack({
               <ul
                 className="psycho-guide__product-suggestions-list"
                 aria-label={
-                  locale === 'en'
+                  resolveCopyLocale(locale) === 'en'
                     ? 'Example phrases shown in the app'
-                    : locale === 'pt'
+                    : resolveCopyLocale(locale) === 'pt'
                       ? 'Exemplos de frases no app'
                       : 'Ejemplos de frases en la app'
                 }
@@ -266,7 +266,7 @@ export default function PsychoeducationGuidePageContent({
   slug,
   guide,
 }: PsychoeducationGuidePageContentProps) {
-  const ui = uiCopy[locale];
+  const ui = uiCopy[resolveCopyLocale(locale)];
   const crisisLines = getResourcesPageCopy(locale).crisis;
   const articlePath = `/recursos/${slug}`;
   const resourcesHref = localePath(locale, ui.resourcesHref);
@@ -383,11 +383,11 @@ export default function PsychoeducationGuidePageContent({
         <HomeMinimalNav
           locale={locale}
           ctaHref={localePath(locale, '/bienvenida')}
-          ctaLabel={locale === 'en' ? 'Support' : locale === 'pt' ? 'Apoio' : 'Apoyo'}
+          ctaLabel={resolveCopyLocale(locale) === 'en' ? 'Support' : resolveCopyLocale(locale) === 'pt' ? 'Apoio' : 'Apoyo'}
           ctaAria={
-            locale === 'en'
+            resolveCopyLocale(locale) === 'en'
               ? 'Continue to Anto support'
-              : locale === 'pt'
+              : resolveCopyLocale(locale) === 'pt'
                 ? 'Continuar para o apoio na Anto'
                 : 'Continuar al apoyo en Anto'
           }

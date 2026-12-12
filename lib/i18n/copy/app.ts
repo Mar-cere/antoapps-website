@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { withFrenchUrlFallback, localePath, type Locale, type CopyLocale, resolveCopyLocale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
@@ -84,7 +84,7 @@ export type AppPageCopy = {
   };
 };
 
-const metadataByLocale: Record<Locale, AppPageMetadata> = {
+const metadataByLocale: Record<CopyLocale, AppPageMetadata> = {
   es: {
     title: 'Anto: descarga la app para iPhone y Android',
     description:
@@ -514,10 +514,10 @@ function buildAppPageCopy(locale: Locale): AppPageCopy {
   };
 }
 
-const appPageCopyCache: Partial<Record<Locale, AppPageCopy>> = {};
+const appPageCopyCache: Partial<Record<CopyLocale, AppPageCopy>> = {};
 
 export function appPageMetadata(locale: Locale, _versionLabel?: string): Metadata {
-  const meta = metadataByLocale[locale];
+  const meta = metadataByLocale[resolveCopyLocale(locale)];
 
   return buildLocalizedPageMetadata(locale, '/app', {
     title: meta.title,
@@ -528,9 +528,9 @@ export function appPageMetadata(locale: Locale, _versionLabel?: string): Metadat
         {
           url: getEditorialImagePath('evening'),
           alt:
-            locale === 'en'
+            resolveCopyLocale(locale) === 'en'
               ? 'Low light of an evening at home'
-              : locale === 'pt'
+              : resolveCopyLocale(locale) === 'pt'
                 ? 'Luz baixa de uma noite em casa'
                 : 'Luz baja de una noche en casa',
         },
@@ -540,8 +540,9 @@ export function appPageMetadata(locale: Locale, _versionLabel?: string): Metadat
 }
 
 export function getAppPageCopy(locale: Locale): AppPageCopy {
-  if (!appPageCopyCache[locale]) {
-    appPageCopyCache[locale] = buildAppPageCopy(locale);
+  const copyLocale = resolveCopyLocale(locale);
+  if (!appPageCopyCache[copyLocale]) {
+    appPageCopyCache[copyLocale] = buildAppPageCopy(copyLocale);
   }
-  return appPageCopyCache[locale]!;
+  return withFrenchUrlFallback(locale, appPageCopyCache[copyLocale]!);
 }

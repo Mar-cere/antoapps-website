@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { withFrenchUrlFallback, type Locale, type CopyLocale, resolveCopyLocale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import type { BienvenidaV2TrustIcon } from '@/lib/i18n/copy/bienvenida';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
@@ -23,7 +23,7 @@ export type HomeHeroCopy = {
   appHref: string;
 };
 
-const homeHeroCopy: Record<Locale, (trialShort: string) => HomeHeroCopy> = {
+const homeHeroCopy: Record<CopyLocale, (trialShort: string) => HomeHeroCopy> = {
   es: (trialShort) => ({
     eyebrow: 'Apoyo emocional con IA',
     titlePrefix: 'Cuando tu mente\nno para,',
@@ -109,5 +109,5 @@ const homeHeroCopy: Record<Locale, (trialShort: string) => HomeHeroCopy> = {
 
 export function getHomeHeroCopy(locale: Locale): HomeHeroCopy {
   const trial = getTrialCopy(locale);
-  return homeHeroCopy[locale](trial.short);
+  return withFrenchUrlFallback(locale, homeHeroCopy[resolveCopyLocale(locale)](trial.short));
 }

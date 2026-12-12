@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { detectInAppBrowser } from '@/lib/device/in-app-browser';
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import type { BienvenidaCopy } from '@/lib/i18n/copy/bienvenida';
 
 type InstagramBrowserHintProps = {
@@ -33,11 +33,11 @@ export default function InstagramBrowserHint({
   if (variant === 'cta') {
     return (
       <p className="lad-v2-inapp-cta-note" role="note">
-        {locale === 'en' ? (
+        {resolveCopyLocale(locale) === 'en' ? (
           <>
             If it doesn&apos;t open: <strong>⋯</strong> → <strong>{browserAction}</strong>
           </>
-        ) : locale === 'pt' ? (
+        ) : resolveCopyLocale(locale) === 'pt' ? (
           <>
             Se não abrir: <strong>⋯</strong> → <strong>{browserAction}</strong>
           </>
@@ -53,11 +53,11 @@ export default function InstagramBrowserHint({
   return (
     <div className="lad-inapp-hint lad-inapp-hint--quiet" role="status">
       <p>
-        {locale === 'en' ? (
+        {resolveCopyLocale(locale) === 'en' ? (
           <>
             Tap <strong>⋯</strong> → <strong>{browserAction}</strong> to download
           </>
-        ) : locale === 'pt' ? (
+        ) : resolveCopyLocale(locale) === 'pt' ? (
           <>
             Toque em <strong>⋯</strong> → <strong>{browserAction}</strong> para baixar
           </>

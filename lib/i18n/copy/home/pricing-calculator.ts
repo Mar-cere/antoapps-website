@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 import { PRICING_USD } from '@/lib/pricing/plans';
 import { PRICING_SAVINGS_PERCENT } from '@/lib/pricing/savings';
 
@@ -52,7 +52,7 @@ export type PricingCalculatorCopy = {
   plans: PricingPlan[];
 };
 
-const pricingCalculatorCopy: Record<Locale, PricingCalculatorCopy> = {
+const pricingCalculatorCopy: Record<CopyLocale, PricingCalculatorCopy> = {
   es: {
     toggle: {
       selectPlan: 'Seleccionar Plan',
@@ -203,5 +203,5 @@ const pricingCalculatorCopy: Record<Locale, PricingCalculatorCopy> = {
 };
 
 export function getPricingCalculatorCopy(locale: Locale): PricingCalculatorCopy {
-  return pricingCalculatorCopy[locale];
+  return withFrenchUrlFallback(locale, pricingCalculatorCopy[resolveCopyLocale(locale)]);
 }

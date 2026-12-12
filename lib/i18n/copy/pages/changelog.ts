@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { APP_VERSION } from '@/lib/app-version';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 
@@ -961,11 +961,14 @@ function buildChangelogPageCopy(locale: Locale): ChangelogPageCopy {
 }
 
 export function getChangelogPageCopy(locale: Locale): ChangelogPageCopy {
-  return buildChangelogPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildChangelogPageCopy(locale));
 }
 
 export function changelogPageMetadata(locale: Locale): Metadata {
-  const { meta } = buildChangelogPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const { meta } = buildChangelogPageCopy(resolveCopyLocale(locale));
 
   return {
     ...buildLocalizedPageMetadata(locale, meta.canonicalPath, {

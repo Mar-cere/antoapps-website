@@ -1,5 +1,5 @@
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
-import type { LegalLocale, Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type LegalLocale, type Locale } from '@/lib/i18n/config';
 import { appPageMetadata, getAppPageCopy } from '@/lib/i18n/copy/app';
 import { getBienvenidaCopy } from '@/lib/i18n/copy/bienvenida';
 import { getContactPageCopy } from '@/lib/i18n/copy/contact';
@@ -31,8 +31,8 @@ type EditorialWebPageJsonLdProps = {
 };
 
 function locText(locale: LegalLocale, en: string, pt: string, es: string): string {
-  if (locale === 'en') return en;
-  if (locale === 'pt') return pt;
+  if (resolveCopyLocale(locale) === 'en') return en;
+  if (resolveCopyLocale(locale) === 'pt') return pt;
   return es;
 }
 

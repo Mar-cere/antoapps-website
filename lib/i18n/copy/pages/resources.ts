@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { APP_VERSION_LABEL } from '@/lib/app-version';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type CopyLocale, type Locale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import {
   PSYCHOEDUCATION_SLUGS,
@@ -108,7 +108,7 @@ function psychoeducationResources(locale: Locale): ResourceItem[] {
 }
 
 export const FEATURED_HUMAN_LABELS: Record<
-  Locale,
+  CopyLocale,
   Record<(typeof FEATURED_GUIDE_SLUGS)[number], string>
 > = {
   es: {
@@ -136,10 +136,12 @@ export const FEATURED_HUMAN_LABELS: Record<
 
 /** Puntos de entrada humanos → URL canónica (SEO + agentes IA). */
 export function getResourcesFeaturedEntryPoints(locale: Locale): ResourceFeaturedLink[] {
-  return FEATURED_GUIDE_SLUGS.map((slug) => ({
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, FEATURED_GUIDE_SLUGS.map((slug) => ({
     href: psychoeducationGuidePath(locale, slug),
     label: FEATURED_HUMAN_LABELS[locale][slug],
-  }));
+  })));
 }
 
 function featuredLinksForLocale(locale: Locale): ResourceFeaturedLink[] {
@@ -403,11 +405,14 @@ function buildResourcesPageCopy(locale: Locale): ResourcesPageCopy {
 }
 
 export function getResourcesPageCopy(locale: Locale): ResourcesPageCopy {
-  return buildResourcesPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildResourcesPageCopy(locale));
 }
 
 export function resourcesPageMetadata(locale: Locale): Metadata {
-  const { meta } = buildResourcesPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const { meta } = buildResourcesPageCopy(resolveCopyLocale(locale));
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,
     description: meta.description,

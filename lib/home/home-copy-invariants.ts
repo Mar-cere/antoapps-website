@@ -1,5 +1,5 @@
 import { APP_VERSION } from '@/lib/app-version';
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale } from '@/lib/i18n/config';
 import { FEATURE_ICON_IDS } from '@/lib/types/feature-icons';
 import { getHomeFaqCopy } from '@/lib/i18n/copy/home/faq';
 import { getHomeSectionsCopy } from '@/lib/i18n/copy/home/sections';
@@ -16,19 +16,19 @@ import {
   getWebSiteJsonLd,
 } from '@/lib/i18n/copy/seo/json-ld';
 
-const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
 
 const EXPECTED_FEATURE_CARD_COUNT = 9;
 const EXPECTED_WHATS_NEW_ITEMS = 6;
 const EXPECTED_FAQ_VISIBLE = 18;
 
-const V15_LANDING_MARKERS: Record<Locale, RegExp[]> = {
+const V15_LANDING_MARKERS: Record<CopyLocale, RegExp[]> = {
   es: [/hub de técnicas/i, /grafo/i, /sesión persistente|insight diario/i],
   en: [/techniques hub/i, /graph/i, /persistent session|daily insight/i],
   pt: [/hub de técnicas/i, /grafo/i, /sessão persistente|insight diário/i],
 };
 
-const V15_JSON_LD_MARKERS: Record<Locale, RegExp[]> = {
+const V15_JSON_LD_MARKERS: Record<CopyLocale, RegExp[]> = {
   es: [/hub de técnicas/i, /grafo de insights/i, /WAI/i, /sesión persistente/i],
   en: [/techniques hub/i, /insights graph/i, /WAI/i, /persistent session/i],
   pt: [/hub de técnicas/i, /grafo de insights/i, /WAI/i, /sessão persistente/i],
@@ -103,7 +103,7 @@ export function assertHomeCopyInvariants(): string[] {
       }
     }
 
-    const requiredV15FaqQuestions: Record<Locale, RegExp[]> = {
+    const requiredV15FaqQuestions: Record<CopyLocale, RegExp[]> = {
       es: [/hub de técnicas/i, /WAI post-sesión/i, /iniciar sesión cada vez/i],
       en: [/techniques hub/i, /post-session WAI/i, /log in every time/i],
       pt: [/hub de técnicas/i, /WAI pós-sessão/i, /entrar de novo toda vez/i],

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, withFrenchUrlFallback, localePath, type Locale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import { getEditorialImagePath } from '@/lib/assets/editorial-images';
 const CANONICAL_PATH = '/desarrollo';
@@ -869,15 +869,19 @@ function buildDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
 }
 
 export function getDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
-  return buildDesarrolloPageCopy(locale);
+  const requestedLocale = locale;
+  locale = resolveCopyLocale(locale);
+  return withFrenchUrlFallback(requestedLocale, buildDesarrolloPageCopy(locale));
 }
 
 export function desarrolloPageMetadata(locale: Locale): Metadata {
-  const { meta } = buildDesarrolloPageCopy(locale);
+  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
+  const contentLocale = resolveCopyLocale(locale);
+  const { meta } = buildDesarrolloPageCopy(contentLocale);
   const alt =
-    locale === 'en'
+    contentLocale === 'en'
       ? 'Hands holding a phone open to an unanswered chat, beside a notebook with handwritten questions'
-      : locale === 'pt'
+      : contentLocale === 'pt'
         ? 'Mãos segurando um celular aberto num chat sem resposta e, ao lado, um caderno com perguntas escritas à mão'
         : 'Manos con el teléfono abierto a un chat sin respuesta y, al lado, un cuaderno con preguntas escritas a mano';
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {

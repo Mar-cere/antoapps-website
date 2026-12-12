@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale } from '@/lib/i18n/config';
 import { siteUrl } from '@/lib/i18n/metadata';
 import { SITE_ORIGIN } from '@/lib/seo/site';
 import { getResearchPageCopy } from '@/lib/i18n/copy/pages/research';
@@ -15,8 +15,8 @@ export function getResearchJsonLd(locale: Locale) {
   const copy = getResearchPageCopy(locale);
   const url = siteUrl(locale, RESEARCH_PATH);
   const homeUrl = siteUrl(locale, '/');
-  const isEn = locale === 'en';
-  const isPt = locale === 'pt';
+  const isEn = resolveCopyLocale(locale) === 'en';
+  const isPt = resolveCopyLocale(locale) === 'pt';
   const inLanguage = isEn ? 'en' : isPt ? 'pt-BR' : 'es';
 
   const imageUrl = copy.figure.src.startsWith('http')

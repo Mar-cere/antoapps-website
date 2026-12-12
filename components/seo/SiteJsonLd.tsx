@@ -15,7 +15,8 @@ export default function SiteJsonLd() {
   const software = getSoftwareApplicationJsonLd(locale);
   const organization = getOrganizationJsonLd(locale);
   const website = getWebSiteJsonLd(locale);
-  const isHome = pathname === '/' || pathname === '/en';
+  const isHome =
+    pathname === '/' || pathname === '/en' || pathname === '/pt' || pathname === '/fr';
   const homePage = isHome ? getHomeWebPageJsonLd(locale) : null;
 
   return (

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { localePath, type Locale } from '@/lib/i18n/config';
+import { localePath, sitemapLocales, type Locale } from '@/lib/i18n/config';
 import { INDEXABLE_ROUTES } from '@/lib/seo/indexable-routes';
 import { PSYCHOEDUCATION_INDEXABLE_ROUTES } from '@/lib/seo/psychoeducation-routes';
 import { SITE_ORIGIN } from '@/lib/seo/site';
@@ -11,57 +11,49 @@ function absoluteUrl(locale: Locale, logicalPath: string): string {
 }
 
 function buildLanguageAlternates(logicalPath: string): Record<string, string> {
-  const esUrl = absoluteUrl('es', logicalPath);
-  return {
-    es: esUrl,
+  const languages: Record<string, string> = {
+    es: absoluteUrl('es', logicalPath),
     en: absoluteUrl('en', logicalPath),
     'pt-BR': absoluteUrl('pt', logicalPath),
-    'x-default': esUrl,
+    'x-default': absoluteUrl('es', logicalPath),
   };
+  if (sitemapLocales().includes('fr')) {
+    languages.fr = absoluteUrl('fr', logicalPath);
+  }
+  return languages;
 }
 
 /**
  * Genera entradas del sitemap con hreflang (alternates.languages).
- * Cada ruta lógica aparece en español, inglés y portugués de Brasil.
+ * Cada ruta lógica aparece en los locales indexables (es, en, pt; fr si FR_PUBLISHED).
  */
 export function buildSitemapEntries(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
+  const locales = sitemapLocales();
 
   for (const route of ALL_INDEXABLE_ROUTES) {
     const languages = buildLanguageAlternates(route.path);
     const lastModified = new Date(route.lastModified);
 
-    entries.push({
-      url: absoluteUrl('es', route.path),
-      lastModified,
-      changeFrequency: route.changeFrequency,
-      priority: route.priorityEs,
-      alternates: { languages },
-    });
-
-    entries.push({
-      url: absoluteUrl('en', route.path),
-      lastModified,
-      changeFrequency: route.changeFrequency,
-      priority: route.priorityEn,
-      alternates: { languages },
-    });
-
-    entries.push({
-      url: absoluteUrl('pt', route.path),
-      lastModified,
-      changeFrequency: route.changeFrequency,
-      priority: route.priorityEn,
-      alternates: { languages },
-    });
+    for (const locale of locales) {
+      entries.push({
+        url: absoluteUrl(locale, route.path),
+        lastModified,
+        changeFrequency: route.changeFrequency,
+        priority: locale === 'es' ? route.priorityEs : route.priorityEn,
+        alternates: { languages },
+      });
+    }
   }
 
   return entries;
 }
 
-/** Número esperado de URLs en el sitemap (es, en y pt-BR de cada ruta). */
+/** Número esperado de URLs en el sitemap según locales indexables. */
 export function expectedSitemapUrlCount(): number {
-  return (INDEXABLE_ROUTES.length + PSYCHOEDUCATION_INDEXABLE_ROUTES.length) * 3;
+  return (
+    (INDEXABLE_ROUTES.length + PSYCHOEDUCATION_INDEXABLE_ROUTES.length) * sitemapLocales().length
+  );
 }
 
 /** Todas las URLs absolutas que debe contener el sitemap. */

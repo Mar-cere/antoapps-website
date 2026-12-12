@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, type Locale, type CopyLocale } from '@/lib/i18n/config';
 
 /** Dimensiones de los assets de landing (sin notch/status bar, ~2.5×). */
 export const APP_SCREENSHOT_WIDTH = 1178;
@@ -24,7 +24,7 @@ export type HomeLandingScreenshotKey = keyof typeof HOME_LANDING_SCREENSHOT_PATH
 
 export const APP_SCREENSHOT_KEYS = ['chat', 'home'] as const satisfies readonly AppScreenshotKey[];
 
-const altByKey: Record<AppScreenshotKey, Record<Locale, string>> = {
+const altByKey: Record<AppScreenshotKey, Record<CopyLocale, string>> = {
   chat: {
     es: 'Conversación real en Anto — el usuario escribe que no puede dormir y Anto responde con empatía y un paso concreto',
     en: 'Real Anto conversation — user writes they cannot sleep and Anto responds with empathy and a concrete step',
@@ -37,7 +37,7 @@ const altByKey: Record<AppScreenshotKey, Record<Locale, string>> = {
   },
 };
 
-const homeLandingAltByKey: Record<HomeLandingScreenshotKey, Record<Locale, string>> = {
+const homeLandingAltByKey: Record<HomeLandingScreenshotKey, Record<CopyLocale, string>> = {
   chatAnxiety: {
     es: 'Anto respondiendo a ansiedad laboral con empatía y sugerencias concretas',
     en: 'Anto responding to work anxiety with empathy and concrete suggestions',
@@ -65,12 +65,12 @@ const homeLandingAltByKey: Record<HomeLandingScreenshotKey, Record<Locale, strin
   },
 };
 
-const labelByKey: Record<AppScreenshotKey, Record<Locale, string>> = {
+const labelByKey: Record<AppScreenshotKey, Record<CopyLocale, string>> = {
   chat: { es: 'Chat de apoyo', en: 'Support chat', pt: 'Conversa de apoio' },
   home: { es: 'Tu día organizado', en: 'Your day, organized', pt: 'O seu dia organizado' },
 };
 
-const descriptionByKey: Record<AppScreenshotKey, Record<Locale, string>> = {
+const descriptionByKey: Record<AppScreenshotKey, Record<CopyLocale, string>> = {
   chat: {
     es: 'Escribe lo que sientes y recibe claridad en segundos.',
     en: 'Write what you feel and get clarity in seconds.',
@@ -84,19 +84,19 @@ const descriptionByKey: Record<AppScreenshotKey, Record<Locale, string>> = {
 };
 
 export function getAppScreenshotAlt(key: AppScreenshotKey, locale: Locale): string {
-  return altByKey[key][locale];
+  return altByKey[key][resolveCopyLocale(locale)];
 }
 
 export function getHomeLandingScreenshotAlt(key: HomeLandingScreenshotKey, locale: Locale): string {
-  return homeLandingAltByKey[key][locale];
+  return homeLandingAltByKey[key][resolveCopyLocale(locale)];
 }
 
 export function getAppScreenshotLabel(key: AppScreenshotKey, locale: Locale): string {
-  return labelByKey[key][locale];
+  return labelByKey[key][resolveCopyLocale(locale)];
 }
 
 export function getAppScreenshotDescription(key: AppScreenshotKey, locale: Locale): string {
-  return descriptionByKey[key][locale];
+  return descriptionByKey[key][resolveCopyLocale(locale)];
 }
 
 export function getAppScreenshotPath(key: AppScreenshotKey): string {

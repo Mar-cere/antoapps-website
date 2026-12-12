@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/i18n/config';
+import { type Locale, type CopyLocale, resolveCopyLocale, withFrenchUrlFallback } from '@/lib/i18n/config';
 
 export type SharedUiCopy = {
   loading: string;
@@ -20,7 +20,7 @@ export type SharedUiCopy = {
   pullToRefreshRefreshing: string;
 };
 
-const uiCopy: Record<Locale, SharedUiCopy> = {
+const uiCopy: Record<CopyLocale, SharedUiCopy> = {
   es: {
     loading: 'Cargando',
     loadingSrOnly: 'Cargando...',
@@ -81,5 +81,5 @@ const uiCopy: Record<Locale, SharedUiCopy> = {
 };
 
 export function getUiCopy(locale: Locale): SharedUiCopy {
-  return uiCopy[locale];
+  return withFrenchUrlFallback(locale, uiCopy[resolveCopyLocale(locale)]);
 }

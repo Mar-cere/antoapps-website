@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import type { Locale } from '@/lib/i18n/config';
-import { htmlLanguage } from '@/lib/i18n/config';
+import { resolveCopyLocale, htmlLanguage } from '@/lib/i18n/config';
 import ObservatoryLoginForm from '@/components/observatory/login/ObservatoryLoginForm';
 import '@/styles/pages/observatory-ingreso.css';
 
@@ -27,7 +27,7 @@ type NexusIngresoScreenProps = {
 };
 
 export default function NexusIngresoScreen({ locale }: NexusIngresoScreenProps) {
-  const copy = ingresoCopy[locale];
+  const copy = ingresoCopy[resolveCopyLocale(locale)];
 
   return (
     <main className="obs-login" lang={htmlLanguage(locale)}>

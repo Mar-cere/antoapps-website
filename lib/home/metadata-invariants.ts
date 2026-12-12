@@ -1,9 +1,9 @@
-import type { Locale } from '@/lib/i18n/config';
+import type { CopyLocale, Locale } from '@/lib/i18n/config';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
 import { homePageMetadata } from '@/lib/i18n/copy/pages/home-metadata';
 import { homeOgImageAlt } from '@/lib/home/opengraph-image';
 
-const LOCALES: readonly Locale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
 
 const LEGACY_HEADLINE = /apoyo emocional 24\/7|24\/7 emotional support|home v2|sandbox/i;
 const CLINICAL_OR_LEGACY_INTENT =
