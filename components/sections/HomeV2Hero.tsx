@@ -55,7 +55,7 @@ export default function HomeV2Hero({ locale = 'es' }: HomeV2HeroProps) {
           />
           <div className="home-v2-hero__figure-shade" aria-hidden="true" />
           <div className="home-v2-hero__figure-chat">
-            <HomeV2ChatVignette thread={hero.chat} locale={locale} size="hero" />
+            <HomeV2ChatVignette thread={hero.chat} locale={locale} size="hero" brandCase="lower" />
           </div>
         </figure>
       </div>

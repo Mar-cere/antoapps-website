@@ -339,14 +339,16 @@ export function assertHomeCopyInvariants(): string[] {
       if (!/findahelpline\.com/i.test(homeV2.explore.coda.disclaimer)) {
         errors.push(`${tag} home-v2 crisis disclaimer debe enlazar findahelpline.com`);
       }
-      // Etiquetas de semana en minúscula
+      // Etiquetas de semana con inicial mayúscula (misma caja tipográfica que es/en/pt)
       const evidence = homeV2.moments.find((m) => m.id === 'evidence');
       const bars =
         evidence && evidence.media.kind === 'evidence' ? evidence.media.evidence.bars : [];
-      for (const bar of bars) {
-        if (bar.label !== bar.label.toLowerCase()) {
-          errors.push(`${tag} etiqueta de semana debe ir en minúscula: "${bar.label}"`);
-        }
+      const expectedWeekLabels = ['Lourde', 'Encore lourde', 'Un peu plus légère', 'Plus calme'];
+      const actualLabels = bars.map((bar) => bar.label);
+      if (actualLabels.join('|') !== expectedWeekLabels.join('|')) {
+        errors.push(
+          `${tag} etiquetas de semana fr deben ser ${expectedWeekLabels.join(', ')} (tiene ${actualLabels.join(', ')})`
+        );
       }
     }
   }

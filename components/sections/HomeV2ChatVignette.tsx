@@ -9,6 +9,11 @@ type HomeV2ChatVignetteProps = {
   /** hero/moment = home editorial; ads = fold de conversión (más corto, menos motion) */
   size?: 'hero' | 'moment' | 'ads';
   className?: string;
+  /**
+   * Solo home: marca en minúscula («anto»). Guías, research y bienvenida
+   * siguen con «Anto» por defecto.
+   */
+  brandCase?: 'lower' | 'title';
 };
 
 function youLabelFor(locale: Locale): string {
@@ -24,8 +29,9 @@ export default function HomeV2ChatVignette({
   locale = 'es',
   size = 'moment',
   className = '',
+  brandCase = 'title',
 }: HomeV2ChatVignetteProps) {
-  const antoLabel = locale === 'fr' ? 'anto' : 'Anto';
+  const antoLabel = brandCase === 'lower' ? 'anto' : 'Anto';
   const youLabel = youLabelFor(locale);
   const chatClass =
     size === 'hero' ? 'home-v2-chat--live' : size === 'ads' ? 'home-v2-chat--ads' : '';

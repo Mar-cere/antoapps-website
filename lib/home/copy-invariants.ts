@@ -123,6 +123,34 @@ export function assertHomeLandingCopyInvariants(): string[] {
     if (!copy.minimalFooter.copyright.includes('2026')) {
       errors.push(`${tag} minimalFooter.copyright debe incluir año 2026`);
     }
+    if (!copy.minimalFooter.limits.trim() || !copy.minimalFooter.limitsLinkLabel.trim()) {
+      errors.push(`${tag} minimalFooter.limits / limitsLinkLabel incompletos`);
+    }
+    if (
+      locale === 'es' &&
+      (!/no diagnostica/i.test(copy.minimalFooter.limits) || !/seguridad/i.test(copy.minimalFooter.limitsLinkLabel))
+    ) {
+      errors.push(`${tag} minimalFooter.limits debe remitir a Seguridad`);
+    }
+    if (
+      locale === 'en' &&
+      (!/does not diagnose/i.test(copy.minimalFooter.limits) || !/security/i.test(copy.minimalFooter.limitsLinkLabel))
+    ) {
+      errors.push(`${tag} minimalFooter.limits must point to Security`);
+    }
+    if (
+      locale === 'pt' &&
+      (!/não diagnostica/i.test(copy.minimalFooter.limits) || !/segurança/i.test(copy.minimalFooter.limitsLinkLabel))
+    ) {
+      errors.push(`${tag} minimalFooter.limits deve apontar para Segurança`);
+    }
+    if (
+      locale === 'fr' &&
+      (!/n['’]établit pas de diagnostic/i.test(copy.minimalFooter.limits) ||
+        !/sécurité/i.test(copy.minimalFooter.limitsLinkLabel))
+    ) {
+      errors.push(`${tag} minimalFooter.limits doit renvoyer à Sécurité`);
+    }
     if (locale === 'es' && !copy.minimalFooter.copyright.toLowerCase().includes('chile')) {
       errors.push(`${tag} minimalFooter.copyright debe mencionar Chile`);
     }

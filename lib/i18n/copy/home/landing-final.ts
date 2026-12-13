@@ -105,6 +105,8 @@ export type HomeLandingFinalCopy = {
     links: readonly { href: string; label: string }[];
     copyright: string;
     linksAria: string;
+    limits: string;
+    limitsLinkLabel: string;
   };
 };
 
@@ -314,6 +316,8 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
       ],
       copyright: '© 2026 anto · Hecho con cuidado en Chile',
       linksAria: 'Enlaces del sitio',
+      limits: 'Anto no diagnostica ni sustituye a un terapeuta.',
+      limitsLinkLabel: 'Más en Seguridad',
     },
   };
   }
@@ -521,6 +525,8 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
         ],
         copyright: '© 2026 anto · Feito com cuidado no Chile',
         linksAria: 'Links do site',
+        limits: 'A Anto não diagnostica nem substitui um terapeuta.',
+        limitsLinkLabel: 'Mais em Segurança',
       },
     };
   }
@@ -729,6 +735,8 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
         ],
         copyright: '© 2026 anto · Fait avec soin au Chili',
         linksAria: 'Liens du site',
+        limits: 'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
+        limitsLinkLabel: 'Plus sur Sécurité',
       },
     };
   }
@@ -935,6 +943,8 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
       ],
       copyright: '© 2026 anto · Made with care in Chile',
       linksAria: 'Site links',
+      limits: 'Anto does not diagnose or replace a therapist.',
+      limitsLinkLabel: 'More in Security',
     },
   };
 }

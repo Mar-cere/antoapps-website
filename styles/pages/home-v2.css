@@ -518,6 +518,19 @@ body:has(.home-v2-shell) {
   padding: 0 0.35rem;
 }
 
+/* Home: viñeta de chat sin uppercase forzado («anto», Tú/You/Você/Toi). */
+.home-v2-hero .home-v2-chat .home-v2-panel__title,
+.home-v2-moments .home-v2-chat .home-v2-panel__title {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.home-v2-hero .home-v2-chat .home-v2-chat__who,
+.home-v2-moments .home-v2-chat .home-v2-chat__who {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
 .home-v2-chat__bubble {
   margin: 0;
   padding: 0.7rem 0.85rem;
@@ -1533,6 +1546,22 @@ body:has(.home-v2-shell) {
 .home-v2-shell .home-landing-footer__link {
   font-size: 0.875rem;
   color: var(--home-v2-muted);
+}
+
+.home-v2-shell .home-landing-footer__limits {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  color: var(--home-v2-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.home-v2-shell .home-landing-footer__limits-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .home-v2-shell .home-landing-footer__copy {
