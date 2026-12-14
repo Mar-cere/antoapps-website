@@ -336,8 +336,22 @@ export function assertHomeCopyInvariants(): string[] {
       if (/\bAnto\b/.test(homeV2.hero.storeAria) || /\bAnto\b/.test(homeV2.nav.ctaAria)) {
         errors.push(`${tag} home-v2 aria/nav no debe usar «Anto» capitalizado`);
       }
-      if (!/findahelpline\.com/i.test(homeV2.explore.coda.disclaimer)) {
-        errors.push(`${tag} home-v2 crisis disclaimer debe enlazar findahelpline.com`);
+      {
+        const crisisSurface = [
+          homeV2.explore.coda.disclaimer,
+          homeV2.explore.coda.crisisLink?.label ?? '',
+          homeV2.explore.coda.crisisLink?.href ?? '',
+        ].join(' ');
+        if (!/findahelpline\.com/i.test(crisisSurface)) {
+          errors.push(`${tag} home-v2 crisis disclaimer debe enlazar findahelpline.com`);
+        }
+        if (
+          !homeV2.explore.coda.crisisLink ||
+          homeV2.explore.coda.crisisLink.href !== 'https://findahelpline.com' ||
+          homeV2.explore.coda.crisisLink.label !== 'findahelpline.com'
+        ) {
+          errors.push(`${tag} home-v2 crisisLink debe apuntar a https://findahelpline.com`);
+        }
       }
       // Etiquetas de semana con inicial mayúscula (misma caja tipográfica que es/en/pt)
       const evidence = homeV2.moments.find((m) => m.id === 'evidence');

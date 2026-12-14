@@ -215,6 +215,12 @@ export type HomeV2Copy = {
     coda: {
       trust: readonly string[];
       disclaimer: string;
+      /** Enlace de crisis opcional (p. ej. findahelpline en fr). */
+      crisisLink?: {
+        href: string;
+        label: string;
+        externalHint: string;
+      };
     };
   };
   finalCta: {
@@ -1096,7 +1102,12 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
         coda: {
           trust: ['Privé par conception'],
           disclaimer:
-            'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. En crise, cherche de l’aide via findahelpline.com.',
+            'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. En crise, cherche de l’aide via',
+          crisisLink: {
+            href: 'https://findahelpline.com',
+            label: 'findahelpline.com',
+            externalHint: 'S’ouvre dans un nouvel onglet',
+          },
         },
       },
       finalCta: {
