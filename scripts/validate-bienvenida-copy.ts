@@ -10,4 +10,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('OK: invariantes de copy bienvenida (es + en).');
+console.log('OK: invariantes de copy bienvenida (es + en + pt + fr).');

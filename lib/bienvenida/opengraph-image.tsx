@@ -1,15 +1,16 @@
 import { ImageResponse } from 'next/og';
-import { resolveCopyLocale, type Locale, type CopyLocale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { getBienvenidaCopy } from '@/lib/i18n/copy/bienvenida';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 
 export const BIENVENIDA_OG_SIZE = { width: 1200, height: 630 };
 export const BIENVENIDA_OG_CONTENT_TYPE = 'image/png';
 
-const platformLine: Record<CopyLocale, string> = {
+const platformLine: Record<Locale, string> = {
   es: 'App para iPhone y Android',
   en: 'iPhone and Android app',
   pt: 'App para iPhone e Android',
+  fr: 'App pour iPhone et Android',
 };
 
 export function bienvenidaOgImageAlt(locale: Locale): string {
@@ -73,7 +74,7 @@ export function bienvenidaOpenGraphImage(locale: Locale) {
             fontWeight: 500,
           }}
         >
-          <span>{platformLine[resolveCopyLocale(locale)]}</span>
+          <span>{platformLine[locale]}</span>
           <span>·</span>
           <span>{trial.short}</span>
         </div>
