@@ -174,6 +174,7 @@ function referencesFor(locale: Locale): ResearchReference[] {
     'Spitzer et al. (2006) — GAD-7',
     'Vaidyam et al. (2019) — agents conversationnels',
     'Torok et al. (2020) — prévention numérique',
+    // REVISAR FR: «exposition inhibitrice» vs «apprentissage inhibiteur» (Craske)
     'Craske et al. (2014) — exposition inhibitrice',
   ] as const;
   const labels =
@@ -590,7 +591,7 @@ function buildResearchPageCopy(locale: Locale): ResearchPageCopy {
       },
       takes: {
         title: 'Ce qu’on en tire',
-        support: 'Quatre idées qui font vraiment bouger le produit — pas un dump de papers.',
+        support: 'Quatre idées qui font vraiment bouger le produit — pas un tas d’articles.',
         items: [
           {
             title: 'La TCC comme cadre clinique',
@@ -601,7 +602,7 @@ function buildResearchPageCopy(locale: Locale): ResearchPageCopy {
             body: 'Les méta-analyses d’apps rapportent une réduction des symptômes face au contrôle, souvent plus nette face aux contrôles inactifs (Firth et al., 2017a, 2017b). Réels, petits à modérés — pas la rémission comme promesse.',
           },
           {
-            title: 'Les agents comme catégorie, avec des trous',
+            title: 'Les agents comme catégorie, avec des lacunes',
             body: 'Des ECR comme Woebot (Fitzpatrick et al., 2017) et des revues d’agents conversationnels (Vaidyam et al., 2019) suggèrent une aide entre les séances pour certaines personnes — et soulignent éthique, sécurité et lacunes d’évidence.',
           },
           {
