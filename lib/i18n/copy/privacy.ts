@@ -329,7 +329,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
           {
             kind: 'ul',
             items: [
-              'Prestataires de services : nous partageons des informations avec des prestataires qui nous aident à faire fonctionner l’application (hébergement, analyse, traitement des paiements via Apple).',
+              'Prestataires de services : nous partageons des informations avec des prestataires qui nous aident à faire fonctionner l’application (hébergement, analyse, gestion des paiements via Apple).',
               'Conformité légale : nous pouvons divulguer des informations si la loi l’exige ou en réponse à des demandes légales valides.',
               'Urgences de santé : en cas d’urgence médicale ou de risque imminent de préjudice, nous pouvons partager des informations pertinentes avec les services d’urgence ou des professionnels de santé mentale.',
               'Avec ton consentement : nous partageons des informations lorsque tu nous donnes un consentement explicite.',
@@ -384,8 +384,8 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
               'Rectification : corriger des informations inexactes ou incomplètes.',
               'Suppression : demander la suppression de tes informations personnelles lorsqu’elles ne sont plus nécessaires.',
               'Portabilité : recevoir tes informations personnelles dans un format structuré et couramment utilisé.',
-              'Opposition : t’opposer au traitement de tes informations personnelles dans certaines circonstances.',
-              'Retrait du consentement : retirer ton consentement au traitement des données lorsqu’il repose sur le consentement.',
+              'Opposition : t’opposer à l’utilisation de tes informations personnelles dans certaines circonstances.',
+              'Retrait du consentement : retirer ton consentement à l’utilisation des données lorsqu’il repose sur le consentement.',
             ],
           },
           {
@@ -439,7 +439,7 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
         blocks: [
           {
             kind: 'p',
-            text: 'Si tu as des questions, des préoccupations ou des demandes liées à cette Politique de confidentialité ou au traitement de tes données personnelles, contacte-nous à :',
+            text: 'Si tu as des questions, des préoccupations ou des demandes liées à cette Politique de confidentialité ou à l’utilisation de tes données personnelles, contacte-nous à :',
           },
           { kind: 'p', text: 'E-mail : soporte@antoapps.com' },
           {
