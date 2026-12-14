@@ -1,4 +1,4 @@
-import { resolveCopyLocale, withFrenchUrlFallback, type Locale, type CopyLocale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { getAppStoreReviewSnippets } from '@/lib/app-store-reviews';
 import {
   APP_SCREENSHOT_PATHS,
