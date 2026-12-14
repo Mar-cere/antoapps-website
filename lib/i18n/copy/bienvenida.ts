@@ -790,7 +790,7 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
           },
           {
             quote:
-              'Ce n’est pas une conversation générique : j’ai l’impression qu’elle comprend le contexte et me laisse un pas concret.',
+              'Ce n’est pas une conversation générique : j’ai l’impression qu’il comprend le contexte et me laisse un pas concret.',
             author: 'Tomás M.',
           },
         ],
@@ -807,7 +807,7 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
             icon: 'crisis',
             title: 'Si tu es en crise',
             description:
-              'anto peut t’orienter vers des lignes d’aide et des ressources. Elle ne remplace pas une urgence ni un professionnel.',
+              'anto peut t’orienter vers des lignes d’aide et des ressources. Il ne remplace pas une urgence ni un professionnel.',
           },
           {
             icon: 'privacy',
@@ -870,7 +870,7 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
           {
             question: 'Est-ce que c’est comme un suivi professionnel ?',
             answer:
-              'Non. anto est un soutien émotionnel avec l’IA : elle t’aide à trier ce que tu ressens et à avancer avec des pas concrets. Elle n’établit pas de diagnostic et ne remplace pas un suivi clinique.',
+              'Non. anto est un soutien émotionnel avec l’IA : il t’aide à trier ce que tu ressens et à avancer avec des pas concrets. Il n’établit pas de diagnostic et ne remplace pas un suivi clinique.',
             privacyLinkLabel: 'Politique de confidentialité',
           },
           {

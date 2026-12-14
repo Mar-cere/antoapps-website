@@ -32,29 +32,66 @@ type AppPageContentProps = {
   locale: Locale;
 };
 
+const CRISIS_LINES_HREF = 'https://findahelpline.com/';
+
+function storeCtaLabels(locale: Locale): { store: string; play: string } {
+  if (locale === 'fr') return { store: 'Télécharger sur', play: 'Disponible sur' };
+  const copyLocale = resolveCopyLocale(locale);
+  if (copyLocale === 'en') return { store: 'Download on', play: 'Get it on' };
+  if (copyLocale === 'pt') return { store: 'Baixar na', play: 'Disponível no' };
+  return { store: 'Descargar en', play: 'Disponible en' };
+}
+
+function appDisclaimer(locale: Locale): {
+  text: string;
+  crisisLinkLabel?: string;
+  crisisLinkHref?: string;
+  crisisExternalHint?: string;
+} {
+  if (locale === 'fr') {
+    return {
+      text:
+        'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+      crisisLinkLabel: 'Lignes d’urgence par pays',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+    };
+  }
+  const copyLocale = resolveCopyLocale(locale);
+  if (copyLocale === 'en') {
+    return {
+      text: 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.',
+    };
+  }
+  if (copyLocale === 'pt') {
+    return {
+      text: 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.',
+    };
+  }
+  return {
+    text: 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.',
+  };
+}
+
 export default function AppPageContent({ locale }: AppPageContentProps) {
   const copy = getAppPageCopy(locale);
   const home = getHomeV2Copy(locale);
   const nav = home.nav;
   const product = home.product;
   const trial = getTrialCopy(locale);
+  const storeLabels = storeCtaLabels(locale);
   const storePair = {
-    ctaStoreLabel: resolveCopyLocale(locale) === 'en' ? 'Download on' : resolveCopyLocale(locale) === 'pt' ? 'Baixar na' : 'Descargar en',
+    ctaStoreLabel: storeLabels.store,
     ctaStoreText: copy.cta.appStoreLabel,
     ctaBadge: trial.short,
     storeAria: copy.cta.appStoreAria,
-    ctaPlayLabel: resolveCopyLocale(locale) === 'en' ? 'Get it on' : resolveCopyLocale(locale) === 'pt' ? 'Disponível no' : 'Disponible en',
+    ctaPlayLabel: storeLabels.play,
     ctaPlayText: copy.cta.playLabel,
     ctaPlayBadge: trial.short,
     androidStoreAria: copy.cta.playAria,
   };
   const pagePath = localePath(locale, '/app');
-  const disclaimer =
-    resolveCopyLocale(locale) === 'en'
-      ? 'Anto does not replace therapy or professional clinical care. If you are in crisis, seek emergency help in your country.'
-      : resolveCopyLocale(locale) === 'pt'
-        ? 'A Anto não substitui terapia nem atendimento clínico profissional. Se você estiver em crise, procure ajuda de emergência no seu país.'
-        : 'Anto no sustituye terapia ni atención clínica profesional. Si estás en crisis, busca ayuda de emergencia en tu país.';
+  const disclaimer = appDisclaimer(locale);
 
   return (
     <LocaleProvider locale={locale}>
@@ -203,7 +240,25 @@ export default function AppPageContent({ locale }: AppPageContentProps) {
 
           <section className="app-disclaimer">
             <div className="home-landing-container">
-              <p className="disclaimer-text">{disclaimer}</p>
+              <p className="disclaimer-text">
+                {disclaimer.text}
+                {disclaimer.crisisLinkHref && disclaimer.crisisLinkLabel ? (
+                  <>
+                    {' '}
+                    <a
+                      href={disclaimer.crisisLinkHref}
+                      className="resources-crisis__link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {disclaimer.crisisLinkLabel}
+                      {disclaimer.crisisExternalHint ? (
+                        <span className="visually-hidden"> ({disclaimer.crisisExternalHint})</span>
+                      ) : null}
+                    </a>
+                  </>
+                ) : null}
+              </p>
             </div>
           </section>
         </main>

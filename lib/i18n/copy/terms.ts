@@ -276,7 +276,7 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
         blocks: [
           {
             kind: 'p',
-            text: 'anto est une application d’accompagnement émotionnel. Elle offre un soutien par intelligence artificielle. Le service est conçu pour compléter, et non remplacer, un suivi professionnel de santé mentale.',
+            text: 'anto est une application d’accompagnement émotionnel. Il offre un soutien par intelligence artificielle. Le service est conçu pour compléter, et non remplacer, un suivi professionnel de santé mentale.',
           },
         ],
       },

@@ -40,6 +40,9 @@ export type NexusTrustItem = {
   body: string;
   href: string;
   linkLabel: string;
+  crisisLinkLabel?: string;
+  crisisLinkHref?: string;
+  crisisExternalHint?: string;
 };
 
 export type NexusPageCopy = {
@@ -496,9 +499,12 @@ const copyFr: NexusPageCopy = {
       {
         id: 'limits',
         title: 'Limites',
-        body: 'Il ne te dit pas si tu as une condition de santé et ne remplace pas un professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays via findahelpline.com.',
+        body: 'Il ne te dit pas si tu as une condition de santé et ne remplace pas un professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
         href: localePath('fr', '/seguridad'),
         linkLabel: 'Limites cliniques',
+        crisisLinkLabel: 'Lignes d’urgence par pays',
+        crisisLinkHref: 'https://findahelpline.com/',
+        crisisExternalHint: 'S’ouvre dans un nouvel onglet',
       },
     ],
   },
