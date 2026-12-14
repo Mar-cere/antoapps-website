@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import { getHomeV2Copy } from '@/lib/i18n/copy/home/home-v2';
+import '@/styles/components/resources-crisis.css';
 
 type HomeV2ExploreProps = {
   locale?: Locale;
@@ -10,6 +11,7 @@ type HomeV2ExploreProps = {
 /** Discovery editorial + coda legal — un solo cierre, sin strip suelto. */
 export default function HomeV2Explore({ locale = 'es' }: HomeV2ExploreProps) {
   const { explore } = getHomeV2Copy(locale);
+  const crisisLink = explore.coda.crisisLink;
 
   return (
     <section className="home-v2-explore" aria-labelledby="home-v2-explore-title" data-fade-section>
@@ -39,7 +41,24 @@ export default function HomeV2Explore({ locale = 'es' }: HomeV2ExploreProps) {
               </span>
             ))}
           </p>
-          <p className="home-v2-explore__legal">{explore.coda.disclaimer}</p>
+          <p className="home-v2-explore__legal">
+            {explore.coda.disclaimer}
+            {crisisLink ? (
+              <>
+                {' '}
+                <a
+                  href={crisisLink.href}
+                  className="resources-crisis__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {crisisLink.label}
+                  <span className="visually-hidden"> ({crisisLink.externalHint})</span>
+                </a>
+                .
+              </>
+            ) : null}
+          </p>
         </div>
       </div>
     </section>

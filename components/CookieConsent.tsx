@@ -28,6 +28,7 @@ const cookieCopyPt = {
 
 function resolveLocale(pathname: string): Locale {
   const locale = pathLocaleFromPathname(pathname);
+  if (locale === 'fr') return 'fr';
   const copyLocale = resolveCopyLocale(locale);
   return copyLocale === 'pt' ? 'es' : copyLocale;
 }

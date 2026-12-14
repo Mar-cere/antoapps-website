@@ -55,6 +55,12 @@ export default function HomeMinimalFooter({
           ))}
         </nav>
         <LanguageSwitcher locale={locale} path={switchPath} className="home-landing-footer__lang" />
+        <p className="home-landing-footer__limits">
+          {minimalFooter.limits}{' '}
+          <Link href={localePath(locale, '/seguridad')} className="home-landing-footer__limits-link">
+            {minimalFooter.limitsLinkLabel}
+          </Link>
+        </p>
         <p className="home-landing-footer__copy">
           {minimalFooter.copyright}
         </p>

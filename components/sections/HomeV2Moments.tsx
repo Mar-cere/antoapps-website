@@ -18,7 +18,7 @@ type HomeV2MomentsProps = {
 function MomentMedia({ media, locale }: { media: HomeV2MomentMedia; locale: Locale }) {
   switch (media.kind) {
     case 'chat':
-      return <HomeV2ChatVignette thread={media.chat} locale={locale} size="moment" />;
+      return <HomeV2ChatVignette thread={media.chat} locale={locale} size="moment" brandCase="lower" />;
     case 'summary':
       return <HomeV2SessionSummary summary={media.summary} />;
     case 'technique':

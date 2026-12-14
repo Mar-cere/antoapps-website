@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { FR_PUBLISHED, resolveCopyLocale, type Locale } from '@/lib/i18n/config';
+import { FR_PUBLISHED, type Locale } from '@/lib/i18n/config';
 import { getTrialCopy } from '@/lib/i18n/copy/trial';
 import { hreflangLanguages, siteUrl } from '@/lib/i18n/metadata';
 
@@ -14,8 +14,7 @@ import { hreflangLanguages, siteUrl } from '@/lib/i18n/metadata';
  * `/opengraph-image`. Fijar `images` sustituye esa URL y el HTML anuncia un 404.
  */
 export function homePageMetadata(locale: Locale): Metadata {
-  const contentLocale = resolveCopyLocale(locale);
-  const trial = getTrialCopy(contentLocale);
+  const trial = getTrialCopy(locale);
   const canonical = siteUrl(locale, '/');
   const unpublishedFr = locale === 'fr' && !FR_PUBLISHED;
 
@@ -26,7 +25,32 @@ export function homePageMetadata(locale: Locale): Metadata {
 
   const robots = unpublishedFr ? { robots: { index: false, follow: true } } : {};
 
-  if (contentLocale === 'pt') {
+  if (locale === 'fr') {
+    return {
+      title: 'anto : app d’accompagnement émotionnel',
+      description:
+        'anto est une app pour écrire ce qui tourne en boucle et repartir avec un pas concret. iPhone/Android. Ne remplace pas un suivi professionnel. Essai 1 jour.',
+      keywords:
+        'anto, qu’est-ce qu’anto, accompagnement émotionnel, pas concret, iPhone, Android, essai gratuit',
+      alternates,
+      ...robots,
+      openGraph: {
+        type: 'website',
+        url: canonical,
+        title: 'anto — Quand tout coûte un peu plus',
+        description: `anto est une app d’accompagnement émotionnel. Tu écris ce qui tourne en boucle et tu repars avec un pas concret. Sur iPhone et Android. Ne remplace pas un suivi professionnel. ${trial.pricingNote}`,
+        siteName: 'anto',
+        locale: 'fr_FR',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'anto — Quand tout coûte un peu plus',
+        description: `anto est une app d’accompagnement émotionnel. Tu écris ce qui tourne en boucle et tu repars avec un pas concret. Sur iPhone et Android. Ne remplace pas un suivi professionnel. ${trial.short}.`,
+      },
+    };
+  }
+
+  if (locale === 'pt') {
     return {
       title: 'O que é a Anto: app de acompanhamento emocional',
       description:
@@ -41,7 +65,7 @@ export function homePageMetadata(locale: Locale): Metadata {
         title: 'Anto — Quando tudo custa um pouco mais',
         description: `A Anto é um app de acompanhamento emocional. Você escreve o que fica em loop e sai com um passo concreto. No iPhone e no Android. Não substitui um terapeuta. ${trial.pricingNote}`,
         siteName: 'Anto',
-        locale: locale === 'fr' ? 'fr_FR' : 'pt_BR',
+        locale: 'pt_BR',
       },
       twitter: {
         card: 'summary_large_image',
@@ -51,7 +75,7 @@ export function homePageMetadata(locale: Locale): Metadata {
     };
   }
 
-  if (contentLocale === 'en') {
+  if (locale === 'en') {
     return {
       title: 'Anto app: AI emotional support for iPhone and Android',
       description:
@@ -66,7 +90,7 @@ export function homePageMetadata(locale: Locale): Metadata {
         title: 'Anto — When everything costs a little more',
         description: `Anto is an emotional support app. You write looping thoughts and leave with one concrete step. On iPhone and Android. Does not replace a therapist. ${trial.pricingNote}`,
         siteName: 'Anto',
-        locale: locale === 'fr' ? 'fr_FR' : 'en_US',
+        locale: 'en_US',
       },
       twitter: {
         card: 'summary_large_image',

@@ -50,6 +50,19 @@ const trialCopy: Record<CopyLocale, TrialCopy> = {
   },
 };
 
+const trialCopyFr: TrialCopy = {
+  short: '1 jour gratuit',
+  label: 'Essai gratuit d’1 jour',
+  faqPremiumAnswer:
+    'Oui. Une journée complète, sans carte. Accès complet. Annule quand tu veux. iPhone et Android.',
+  faqPricingAnswer: `Le téléchargement est gratuit et inclut 1 jour d’essai sans frais. Ensuite, le forfait mensuel commence à ${usdLabel(PRICING_USD.month)}. Tu peux annuler quand tu veux dans l’App Store (iPhone) ou Google Play (Android).`,
+  differentiatorSuffix:
+    'Les tarifs restent accessibles, avec un essai d’1 jour pour explorer les fonctions (selon le parcours dans l’app).',
+  pricingNote: 'Inclut 1 jour gratuit sur l’App Store ou Google Play au téléchargement.',
+  heroNote: 'Essaie 1 jour gratuit sur iPhone ou Android.',
+};
+
 export function getTrialCopy(locale: Locale): TrialCopy {
+  if (locale === 'fr') return trialCopyFr;
   return withFrenchUrlFallback(locale, trialCopy[resolveCopyLocale(locale)]);
 }

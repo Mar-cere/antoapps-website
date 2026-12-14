@@ -1,4 +1,4 @@
-import { resolveCopyLocale, type Locale, type CopyLocale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 
 export type NotFoundCopy = {
@@ -10,7 +10,7 @@ export type NotFoundCopy = {
   downloadHref: string;
 };
 
-const copy: Record<CopyLocale, Omit<NotFoundCopy, 'homeHref' | 'downloadHref'>> = {
+const copy: Record<Locale, Omit<NotFoundCopy, 'homeHref' | 'downloadHref'>> = {
   es: {
     title: 'Página no encontrada',
     lead: 'Lo sentimos, la página que buscas no existe.',
@@ -29,10 +29,16 @@ const copy: Record<CopyLocale, Omit<NotFoundCopy, 'homeHref' | 'downloadHref'>> 
     homeLabel: 'Voltar ao Início',
     downloadLabel: 'Baixar',
   },
+  fr: {
+    title: 'Page introuvable',
+    lead: 'Désolé, la page que tu cherches n’existe pas.',
+    homeLabel: 'Retour à l’accueil',
+    downloadLabel: 'Télécharger',
+  },
 };
 
 export function getNotFoundCopy(locale: Locale): NotFoundCopy {
-  const c = copy[resolveCopyLocale(locale)];
+  const c = copy[locale];
   return {
     ...c,
     homeHref: localePath(locale, '/'),

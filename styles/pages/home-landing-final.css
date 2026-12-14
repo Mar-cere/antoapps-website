@@ -835,6 +835,22 @@
     color: rgba(255, 255, 255, 0.55);
 }
 
+.home-landing-footer__limits {
+    width: 100%;
+    max-width: 46rem;
+    font-size: 0.625rem;
+    color: var(--hl-text-muted);
+    margin: 0;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.home-landing-footer__limits-link {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+}
+
 .home-landing-footer__copy {
     font-size: 0.625rem;
     color: var(--hl-text-muted);
