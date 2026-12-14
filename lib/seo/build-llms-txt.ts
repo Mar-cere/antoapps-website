@@ -667,7 +667,7 @@ export function buildLlmsTxt(): string {
   const homeEs = getHomeV2Copy('es');
   const homeEn = getHomeV2Copy('en');
   const homePt = getHomeV2Copy('pt');
-  const homeFr = getHomeV2Copy('fr');
+  const homeFr = FR_PUBLISHED ? getHomeV2Copy('fr') : null;
 
   const lines = [
     '# Anto',
@@ -677,8 +677,12 @@ export function buildLlmsTxt(): string {
     '',
     `> ${homePt.hero.support} No iPhone e no Android. Não substitui o atendimento clínico.`,
     '',
-    `> ${homeFr.hero.support} Sur iPhone et Android. Ne remplace pas un suivi professionnel.`,
-    '',
+    ...(homeFr
+      ? [
+          `> ${homeFr.hero.support} Sur iPhone et Android. Ne remplace pas un suivi professionnel.`,
+          '',
+        ]
+      : []),
     '---',
     '',
     'Anto (AntoApps) es una aplicación móvil de acompañamiento emocional continuo con inteligencia artificial,',
@@ -707,9 +711,13 @@ export function buildLlmsTxt(): string {
     'A Anto NÃO substitui atendimento clínico, diagnóstico médico, psicoterapia presencial nem serviços de emergência.',
     'As guias de psicoeducação são material educativo — não constituem diagnóstico nem tratamento.',
     'Diante de risco de suicídio, autolesão ou violência: contate a emergência local imediatamente.',
-    'anto ne remplace pas un suivi professionnel, un diagnostic médical, une psychothérapie en présentiel ni les services d’urgence.',
-    'Les guides de psychoéducation sont du matériel éducatif — ils ne constituent ni diagnostic ni traitement.',
-    'En cas de risque suicidaire, d’automutilation ou de violence : contacter immédiatement les urgences locales ou findahelpline.com.',
+    ...(FR_PUBLISHED
+      ? [
+          'anto ne remplace pas un suivi professionnel, un diagnostic médical, une psychothérapie en présentiel ni les services d’urgence.',
+          'Les guides de psychoéducation sont du matériel éducatif — ils ne constituent ni diagnostic ni traitement.',
+          'En cas de risque suicidaire, d’automutilation ou de violence : contacter immédiatement les urgences locales ou findahelpline.com.',
+        ]
+      : []),
     '',
     '## URLs canónicas / Canonical URLs',
     '',
@@ -750,10 +758,14 @@ export function buildLlmsTxt(): string {
     '',
     localeNarrative('pt').join('\n'),
     '',
-    '---',
-    '',
-    localeNarrative('fr').join('\n'),
-    '',
+    ...(FR_PUBLISHED
+      ? [
+          '---',
+          '',
+          localeNarrative('fr').join('\n'),
+          '',
+        ]
+      : []),
     '## Rutas excluidas / Excluded routes (do not cite as public content)',
     '',
     '- /api/ (internal APIs)',
@@ -808,9 +820,13 @@ export function buildLlmsFullTxt(): string {
     '## Momentos da home (português)',
     '',
     ...getHomeV2Copy('pt').moments.flatMap((m) => [`### ${m.title}`, m.body, '']),
-    '## Moments de la home (français)',
-    '',
-    ...getHomeV2Copy('fr').moments.flatMap((m) => [`### ${m.title}`, m.body, '']),
+    ...(FR_PUBLISHED
+      ? [
+          '## Moments de la home (français)',
+          '',
+          ...getHomeV2Copy('fr').moments.flatMap((m) => [`### ${m.title}`, m.body, '']),
+        ]
+      : []),
     `Generated dynamically — companion to ${SITE_ORIGIN}/llms.txt`,
     '',
   ];
@@ -862,12 +878,10 @@ export function llmsTxtRequiredSnippets(): string[] {
     'play.google.com',
     '/pt/terminos',
     '/pt/privacidad',
-    'un peu plus',
-    'Qu’est-ce qu’anto (français)',
   ];
 
   if (FR_PUBLISHED) {
-    snippets.push(`Français : ${SITE_ORIGIN}/fr`);
+    snippets.push('un peu plus', 'Qu’est-ce qu’anto (français)', `Français : ${SITE_ORIGIN}/fr`);
   }
 
   for (const slug of PSYCHOEDUCATION_SLUGS) {
