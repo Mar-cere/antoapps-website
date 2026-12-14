@@ -17,6 +17,7 @@ import CookieConsent from '@/components/CookieConsent';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/pages/home-v2.css';
 import '@/styles/components/changelog.css';
+import '@/styles/components/resources-crisis.css';
 
 type ChangelogPageContentProps = {
   locale: Locale;

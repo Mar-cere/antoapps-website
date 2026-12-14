@@ -14,6 +14,7 @@ import NexusNav from '@/components/nexus/NexusNav';
 import NexusWorld from '@/components/nexus/NexusWorld';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/components/nexus.css';
+import '@/styles/components/resources-crisis.css';
 
 type NexusPageContentProps = {
   locale: Locale;

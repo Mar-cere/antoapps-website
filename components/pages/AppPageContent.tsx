@@ -23,6 +23,7 @@ import { getTrialCopy } from '@/lib/i18n/copy/trial';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/pages/home-v2.css';
 import '@/styles/components/app-page.css';
+import '@/styles/components/resources-crisis.css';
 
 function fillVars(text: string): string {
   return text.replaceAll('{version}', APP_VERSION).replaceAll('{versionLabel}', APP_VERSION_LABEL);
