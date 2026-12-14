@@ -120,6 +120,18 @@ const metadataByLocale: Record<CopyLocale, AppPageMetadata> = {
   },
 };
 
+const metadataFr: AppPageMetadata = {
+  title: 'anto : télécharge l’app pour iPhone et Android',
+  description:
+    'Télécharge anto sur l’App Store ou Google Play. Tu écris ce qui tourne en boucle et tu repars avec un pas concret. Ne remplace pas un suivi professionnel. Essai d’1 jour.',
+  openGraph: {
+    title: 'anto : télécharge l’app pour iPhone et Android',
+    description:
+      'Télécharge anto sur l’App Store ou Google Play. Tu écris ce qui tourne en boucle et tu repars avec un pas concret. Ne remplace pas un suivi professionnel. Essai d’1 jour.',
+    url: 'https://antoapps.com/fr/app',
+  },
+};
+
 function buildAppPageCopy(locale: Locale): AppPageCopy {
   const trial = getTrialCopy(locale);
   const isEn = locale === 'en';
@@ -385,6 +397,136 @@ function buildAppPageCopy(locale: Locale): AppPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'L’application',
+      },
+      hero: {
+        title: 'Accompagnement émotionnel, sur ton téléphone.',
+        subtitle:
+          'Sur iPhone et Android. Tu écris ce qui tourne en boucle et tu repars avec un pas. Essai d’1 jour. Version actuelle {version}.',
+        badges: {
+          versionLabel: '{versionLabel}',
+          availability: '⏰ Disponible 24/7',
+          privacy: '🔒 Confidentialité d’abord',
+          languages: '🌍 Espagnol et anglais',
+        },
+      },
+      whatIs: {
+        title: 'Qu’est-ce qu’anto ?',
+        body: 'Il ne te dit pas si tu as une condition de santé et ne remplace pas l’aide d’un professionnel. C’est un accompagnement au quotidien : tu écris comment tu te sens, tu reçois une orientation claire et tu construis des habitudes à ton rythme, avec respect pour ta confidentialité.',
+        imageAlt: 'Lumière du matin sur une chaise vide près de la fenêtre',
+      },
+      screenshots: {
+        title: 'Comment ça se lit de l’intérieur',
+        subtitle: 'Le fil d’une nuit, et un guide court.',
+      },
+      benefits: {
+        title: 'Pourquoi utiliser anto',
+        subtitle: 'Ce que tu remarques dès les premières conversations, pas une liste technique.',
+        cards: [
+          {
+            icon: '💬',
+            label: 'Quelqu’un à qui parler, quand tu en as besoin',
+            description:
+              'Ouvre l’app quand ton esprit s’emballe ou que tu as besoin de clarté. Sans rendez-vous ni file d’attente. L’app est disponible à toute heure ; ce n’est pas une ligne d’urgence.',
+          },
+          {
+            icon: '🎯',
+            label: 'Une orientation qui s’ajuste à toi',
+            description:
+              'Les réponses suivent ce que tu partages : un pas pratique, de l’espace pour nommer ce que tu ressens, ou un soutien plus structuré.',
+          },
+          {
+            icon: '🔒',
+            label: 'Un espace à toi',
+            description:
+              'Tes conversations sont privées. Tu décides ce que tu partages et comment tu utilises l’app.',
+          },
+          {
+            icon: '🧘',
+            label: 'Des outils pour le quotidien',
+            description:
+              'Tâches, habitudes, journal et rappels liés à ce que tu ressens vraiment.',
+          },
+          {
+            icon: '📈',
+            label: 'Voir ce qui évolue',
+            description:
+              'Tendances et résumés t’aident à remarquer des schémas et à reconnaître de petits progrès.',
+          },
+          {
+            icon: '🚨',
+            label: 'Soutien dans les moments difficiles',
+            description:
+              'Si des signaux de risque apparaissent, l’app peut t’orienter vers des ressources et des personnes de confiance. Elle ne remplace pas une urgence.',
+            link: {
+              href: localePath(locale, '/recursos/grounding-ansiedad-crisis'),
+              label: 'Quand l’anxiété monte',
+            },
+          },
+        ],
+      },
+      latestUpdates: {
+        title: 'Ce que nous avons amélioré',
+        subtitle: 'Ce qui a changé dans la version 1.7.0.',
+        cards: [
+          {
+            icon: '🏠',
+            label: 'Un parcours plus clair',
+            description:
+              'Accueil, Ma journée, chat, Explorer et Réglages, dans un langage du quotidien.',
+          },
+          {
+            icon: '💬',
+            label: 'La première conversation commence dans le chat',
+            description:
+              'Tu choisis ce qui compte maintenant et tu peux modifier la phrase avec laquelle tu ouvres.',
+          },
+          {
+            icon: '📝',
+            label: 'À la fermeture, le résumé nomme le fil',
+            description:
+              'Sans score ni étiquette d’émotion. Tu peux noter ce que tu emportes et demander un seul rappel pour revenir.',
+          },
+        ],
+        note: {
+          beforeChangelog: 'Le détail complet est dans',
+          changelogLabel: 'l’historique des versions',
+          changelogHref: localePath(locale, '/changelog'),
+          betweenChangelogBienvenida: ', vois le parcours',
+          bienvenidaLabel: 'Bienvenue',
+          bienvenidaHref: localePath(locale, '/bienvenida'),
+          betweenBienvenidaPrivacidad: ' et consulte',
+          privacidadLabel: 'Confidentialité',
+          privacidadHref: localePath(locale, '/privacidad'),
+          afterPrivacidad: '.',
+        },
+      },
+      featuresLink: {
+        title: 'Tu veux plus de détail ?',
+        subtitle: 'Ce qu’anto inclut : chat, hub d’exercices, check-ins, accueil.',
+        label: 'Voir sur l’accueil',
+        href: featuresHref,
+        resourcesLabel: 'Voir les guides',
+        resourcesHref: localePath(locale, '/recursos'),
+      },
+      cta: {
+        title: 'Envie d’essayer anto ?',
+        subtitle: `Télécharge l’app et commence à ton rythme. ${trial.heroNote}`,
+        appStoreLabel: 'App Store',
+        playLabel: 'Google Play',
+        appStoreAria: 'Télécharger anto sur l’App Store',
+        playAria: 'Télécharger anto sur Google Play',
+        contactLabel: 'Contact',
+        contactHref: localePath(locale, '/contacto'),
+      },
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -515,9 +657,10 @@ function buildAppPageCopy(locale: Locale): AppPageCopy {
 }
 
 const appPageCopyCache: Partial<Record<CopyLocale, AppPageCopy>> = {};
+let appPageCopyFr: AppPageCopy | undefined;
 
 export function appPageMetadata(locale: Locale, _versionLabel?: string): Metadata {
-  const meta = metadataByLocale[resolveCopyLocale(locale)];
+  const meta = locale === 'fr' ? metadataFr : metadataByLocale[resolveCopyLocale(locale)];
 
   return buildLocalizedPageMetadata(locale, '/app', {
     title: meta.title,
@@ -528,11 +671,13 @@ export function appPageMetadata(locale: Locale, _versionLabel?: string): Metadat
         {
           url: getEditorialImagePath('evening'),
           alt:
-            resolveCopyLocale(locale) === 'en'
+            locale === 'en'
               ? 'Low light of an evening at home'
-              : resolveCopyLocale(locale) === 'pt'
+              : locale === 'pt'
                 ? 'Luz baixa de uma noite em casa'
-                : 'Luz baja de una noche en casa',
+                : locale === 'fr'
+                  ? 'Lumière basse d’une soirée à la maison'
+                  : 'Luz baja de una noche en casa',
         },
       ],
     },
@@ -540,6 +685,12 @@ export function appPageMetadata(locale: Locale, _versionLabel?: string): Metadat
 }
 
 export function getAppPageCopy(locale: Locale): AppPageCopy {
+  if (locale === 'fr') {
+    if (!appPageCopyFr) {
+      appPageCopyFr = buildAppPageCopy('fr');
+    }
+    return appPageCopyFr;
+  }
   const copyLocale = resolveCopyLocale(locale);
   if (!appPageCopyCache[copyLocale]) {
     appPageCopyCache[copyLocale] = buildAppPageCopy(copyLocale);

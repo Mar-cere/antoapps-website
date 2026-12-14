@@ -41,12 +41,18 @@ const CRISIS_DISCLAIMER = {
     linkLabel: 'Líneas de emergencia por país',
     externalHint: 'Abre en una pestaña nueva',
   },
+  fr: {
+    text: 'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+    linkLabel: 'Lignes d’urgence par pays',
+    externalHint: 'S’ouvre dans un nouvel onglet',
+  },
 } as const;
 
 const FIGURE_ALT = {
   es: 'Manos con el teléfono abierto a un chat sin respuesta y, al lado, un cuaderno con preguntas escritas a mano',
   en: 'Hands holding a phone open to an unanswered chat, beside a notebook with handwritten questions',
   pt: 'Mãos com o celular aberto num chat sem resposta e, ao lado, um caderno com perguntas escritas à mão',
+  fr: 'Mains tenant un téléphone ouvert sur un chat sans réponse, à côté d’un carnet avec des questions manuscrites',
 } as const;
 
 const iconStroke = {
@@ -176,7 +182,8 @@ function LineIcon({ glyph }: { glyph: string }) {
 export default function DesarrolloPageContent({ locale }: DesarrolloPageContentProps) {
   const copy = getDesarrolloPageCopy(locale);
   const nav = getHomeV2Copy(locale).nav;
-  const crisis = CRISIS_DISCLAIMER[resolveCopyLocale(locale)];
+  const crisis =
+    locale === 'fr' ? CRISIS_DISCLAIMER.fr : CRISIS_DISCLAIMER[resolveCopyLocale(locale)];
 
   return (
     <LocaleProvider locale={locale}>
@@ -199,7 +206,7 @@ export default function DesarrolloPageContent({ locale }: DesarrolloPageContentP
                 <div className="development-masthead__frame">
                   <Image
                     src={getEditorialImagePath('thoughtLoop')}
-                    alt={FIGURE_ALT[resolveCopyLocale(locale)]}
+                    alt={locale === 'fr' ? FIGURE_ALT.fr : FIGURE_ALT[resolveCopyLocale(locale)]}
                     width={1536}
                     height={1024}
                     className="development-masthead__img"

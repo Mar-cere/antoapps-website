@@ -92,6 +92,37 @@ function buildAboutPageCopy(locale: Locale): AboutPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    const lede = 'Un accompagnement pour quand tout coûte un peu plus.';
+    return {
+      meta: {
+        title: 'À propos d’anto | Ce que c’est et ce que ce n’est pas',
+        description: `${lede} N’établit pas de diagnostic et ne remplace pas un suivi professionnel. Fait au Chili.`,
+      },
+      h1: 'À propos d’anto',
+      lede,
+      figure: {
+        src: getEditorialImagePath('evening'),
+        alt: 'Lumière du soir dans une pièce calme, fenêtre au crépuscule',
+        caption: 'Fait au Chili, par une personne.',
+        width: EDITORIAL_WIDTH,
+        height: EDITORIAL_HEIGHT,
+      },
+      paragraphs: [
+        'anto est une app d’accompagnement émotionnel avec IA. Pour les heures calmes, entre la journée et le lit, ou entre les rendez-vous. Tu écris ce que tu ressens. Tu repars avec plus de clarté et un petit pas concret.',
+        'Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Un thérapeute ou un professionnel humain reste ce qu’il y a de plus recommandé.',
+        'Fait au Chili, par une personne. Pas de pubs avec ton histoire. Les conversations restent les tiennes.',
+      ],
+      microcopy: 'iPhone et Android · 1 jour gratuit · Sans carte · Annule quand tu veux',
+      storeBadge: '1 jour gratuit',
+      disclaimer:
+        'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+      crisisLinkLabel: 'Lignes d’urgence par pays',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+    };
+  }
+
   const lede = 'Un acompañante para cuando todo cuesta un poco más.';
   return {
     meta: {
@@ -123,6 +154,7 @@ function buildAboutPageCopy(locale: Locale): AboutPageCopy {
 }
 
 export function getAboutPageCopy(locale: Locale): AboutPageCopy {
+  if (locale === 'fr') return buildAboutPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildAboutPageCopy(locale));
