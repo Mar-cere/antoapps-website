@@ -48,6 +48,17 @@ const metadataByLocale: Record<CopyLocale, PrivacyPageMetadata> = {
   },
 };
 
+const metadataFr: PrivacyPageMetadata = {
+  title: 'Politique de confidentialité - anto',
+  description:
+    'Politique de confidentialité d’anto. Découvre comment on protège et traite tes données personnelles.',
+  openGraph: {
+    title: 'Politique de confidentialité - anto',
+    description: 'Découvre comment on protège et traite tes données personnelles.',
+    url: 'https://antoapps.com/fr/privacidad',
+  },
+};
+
 function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
   if (locale === 'en') {
     return [
@@ -238,6 +249,203 @@ function buildPrivacySections(locale: LegalLocale): LegalPageCopy['sections'] {
             kind: 'p-link',
             before: 'For more information about the app terms of use, see our ',
             linkText: 'Terms of Service',
+            linkHref: localePath(locale, '/terminos'),
+            after: '.',
+          },
+        ],
+      },
+    ];
+  }
+
+  if (locale === 'fr') {
+    return [
+      {
+        title: '1. Informations que nous collectons',
+        blocks: [
+          { kind: 'h3', text: '1.1. Informations que tu fournis' },
+          {
+            kind: 'p',
+            text: 'Nous collectons les informations que tu fournis directement lorsque tu :',
+          },
+          {
+            kind: 'ul',
+            items: [
+              'Crées un compte dans l’application',
+              'Utilises l’assistant IA et partages des conversations',
+              'Remplis des formulaires ou des enquêtes dans l’application',
+              'Contactes notre support',
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Ces informations peuvent inclure : nom, adresse e-mail, conversations avec l’assistant IA, réponses à des questionnaires optionnels d’auto-observation (PHQ-9, GAD-7), et toute autre information que tu choisis de partager.',
+          },
+          { kind: 'h3', text: '1.2. Informations collectées automatiquement' },
+          {
+            kind: 'p',
+            text: 'Quand tu utilises anto, nous collectons automatiquement certaines informations sur ton appareil et l’usage de l’application, notamment :',
+          },
+          {
+            kind: 'ul',
+            items: [
+              'Informations sur l’appareil (modèle, système d’exploitation, version)',
+              'Identifiants uniques de l’appareil',
+              'Données d’usage de l’application (fréquence, fonctions utilisées)',
+              'Informations techniques et de performance',
+            ],
+          },
+          { kind: 'h3', text: '1.3. Informations d’abonnement' },
+          {
+            kind: 'p',
+            text: 'Quand tu effectues un achat via l’Apple App Store, Apple traite le paiement et nous fournit des informations sur ton abonnement, notamment son statut et la période de facturation. Nous ne stockons pas d’informations de carte bancaire ni de moyens de paiement, car tout passe par Apple.',
+          },
+        ],
+      },
+      {
+        title: '2. Comment nous utilisons tes informations',
+        blocks: [
+          { kind: 'p', text: 'Nous utilisons les informations collectées pour :' },
+          {
+            kind: 'ul',
+            items: [
+              'Fournir et améliorer le service : nous utilisons tes conversations et données pour personnaliser les réponses de l’assistant IA et améliorer la qualité du service.',
+              'Analyse émotionnelle : nous traitons tes conversations pour faire une analyse émotionnelle et repérer des schémas de pensée que tu peux revoir.',
+              'Détection de crise : nous analysons ton contenu pour repérer des signaux de risque et proposer des ressources d’aide si besoin.',
+              'Gestion des abonnements : nous traitons les informations d’abonnement pour gérer ton compte et donner accès aux fonctions premium.',
+              'Communication : nous te contactons pour des mises à jour du service, des changements de conditions ou de politiques, ou pour répondre à tes questions.',
+              'Sécurité et prévention de la fraude : nous utilisons des informations pour protéger la sécurité de l’application et prévenir les activités frauduleuses.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '3. Partage des informations',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Nous ne vendons ni ne louons tes informations personnelles à des tiers.',
+          },
+          { kind: 'p', text: 'Nous partageons des informations uniquement dans les cas suivants :' },
+          {
+            kind: 'ul',
+            items: [
+              'Prestataires de services : nous partageons des informations avec des prestataires qui nous aident à faire fonctionner l’application (hébergement, analyse, gestion des paiements via Apple).',
+              'Conformité légale : nous pouvons divulguer des informations si la loi l’exige ou en réponse à des demandes légales valides.',
+              'Urgences de santé : en cas d’urgence médicale ou de risque imminent de préjudice, nous pouvons partager des informations pertinentes avec les services d’urgence ou des professionnels de santé mentale.',
+              'Avec ton consentement : nous partageons des informations lorsque tu nous donnes un consentement explicite.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '4. Sécurité des données',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Nous mettons en place des mesures de sécurité techniques et organisationnelles pour protéger tes informations personnelles contre l’accès non autorisé, l’altération, la divulgation ou la destruction :',
+          },
+          {
+            kind: 'ul',
+            items: [
+              'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Seul toi accèdes à ton compte.',
+              'Authentification à deux facteurs lorsque c’est applicable',
+              'Accès restreint aux informations personnelles, réservé au personnel autorisé',
+              'Surveillance régulière des systèmes pour détecter des vulnérabilités',
+              'Respect des normes de sécurité du secteur',
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Cependant, aucune méthode de transmission sur Internet ou de stockage électronique n’est sûre à 100 %. Même si nous nous efforçons de protéger tes informations, nous ne pouvons pas garantir une sécurité absolue.',
+          },
+        ],
+      },
+      {
+        title: '5. Conservation des données',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Nous conservons tes informations personnelles tant que ton compte est actif ou aussi longtemps que nécessaire pour fournir les services, respecter des obligations légales, résoudre des litiges et faire appliquer nos accords.',
+          },
+          {
+            kind: 'p',
+            text: 'Tu peux supprimer ton compte et tes données depuis l’app anto. Tu peux aussi le demander par e-mail à soporte@antoapps.com. Nous supprimerons tes informations conformément à nos politiques de conservation et aux exigences légales.',
+          },
+        ],
+      },
+      {
+        title: '6. Tes droits',
+        blocks: [
+          { kind: 'p', text: 'Tu as le droit de :' },
+          {
+            kind: 'ul',
+            items: [
+              'Accès : demander une copie des informations personnelles que nous détenons sur toi.',
+              'Rectification : corriger des informations inexactes ou incomplètes.',
+              'Suppression : demander la suppression de tes informations personnelles lorsqu’elles ne sont plus nécessaires.',
+              'Portabilité : recevoir tes informations personnelles dans un format structuré et couramment utilisé.',
+              'Opposition : t’opposer à l’utilisation de tes informations personnelles dans certaines circonstances.',
+              'Retrait du consentement : retirer ton consentement à l’utilisation des données lorsqu’il repose sur le consentement.',
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Pour exercer ces droits, contacte-nous à soporte@antoapps.com. Nous répondons aux demandes d’accès, de rectification, de suppression, d’opposition, de portabilité et de retrait du consentement dans un délai maximal de 30 jours calendaires.',
+          },
+        ],
+      },
+      {
+        title: '7. Confidentialité des mineurs',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'anto ne s’adresse pas aux personnes de moins de 18 ans. Nous ne collectons pas sciemment d’informations personnelles auprès de mineurs de moins de 18 ans. Si nous découvrons que nous avons collecté des informations d’un mineur sans le consentement parental, nous prendrons des mesures pour les supprimer.',
+          },
+        ],
+      },
+      {
+        title: '8. Modifications de cette politique',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Nous pouvons mettre à jour cette Politique de confidentialité de temps à autre. Nous t’informerons des changements importants en publiant la nouvelle politique sur cette page et en mettant à jour la date de « Dernière mise à jour ».',
+          },
+          {
+            kind: 'p',
+            text: 'Nous te recommandons de relire cette politique périodiquement pour rester informé de la façon dont nous protégeons tes informations.',
+          },
+        ],
+      },
+      {
+        title: '9. Transferts internationaux',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Tes informations peuvent être transférées et traitées dans des pays autres que le tien. En utilisant anto, tu consens au transfert de tes informations vers ces pays. Nous veillons à ce que des garanties appropriées soient en place pour protéger tes informations lors de ces transferts.',
+          },
+        ],
+      },
+      {
+        title: '10. Cookies et technologies similaires',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Nous utilisons des cookies et des technologies similaires pour améliorer ton expérience, analyser l’usage de l’application et personnaliser le contenu. Tu peux gérer tes préférences de cookies dans les réglages de ton appareil ou de ton navigateur.',
+          },
+        ],
+      },
+      {
+        title: '11. Contact',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Si tu as des questions, des préoccupations ou des demandes liées à cette Politique de confidentialité ou à l’utilisation de tes données personnelles, contacte-nous à :',
+          },
+          { kind: 'p', text: 'E-mail : soporte@antoapps.com' },
+          {
+            kind: 'p-link',
+            before: 'Pour en savoir plus sur les conditions d’utilisation de l’application, consulte nos ',
+            linkText: 'Conditions d’utilisation',
             linkHref: localePath(locale, '/terminos'),
             after: '.',
           },
@@ -676,6 +884,24 @@ function buildPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Confidentialité',
+      },
+      title: 'Politique de confidentialité',
+      lastUpdated: 'Dernière mise à jour : décembre 2026',
+      sections: buildPrivacySections(locale),
+      disclaimer:
+        'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+      crisisLinkLabel: 'Lignes d’urgence par pays',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -694,11 +920,12 @@ function buildPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
 }
 
 export function privacyPageMetadata(locale: LegalLocale): Metadata {
-  const meta = metadataByLocale[resolveCopyLocale(locale)];
+  const meta = locale === 'fr' ? metadataFr : metadataByLocale[resolveCopyLocale(locale)];
   return buildLocalizedPageMetadata(locale, '/privacidad', meta);
 }
 
 export function getPrivacyPageCopy(locale: LegalLocale): LegalPageCopy {
+  if (locale === 'fr') return buildPrivacyPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildPrivacyPageCopy(locale));

@@ -455,6 +455,181 @@ const metricsEs: DesarrolloMetric[] = [];
 
 const metricsEn: DesarrolloMetric[] = [];
 
+const architectureLayersFr: DesarrolloArchitectureLayer[] = [
+  {
+    icon: '📱',
+    title: 'Client mobile',
+    description: 'React Native + Expo. Navigation native et Socket.IO.',
+    tags: ['React Native', 'Expo', 'TypeScript', 'Socket.IO'],
+  },
+  {
+    icon: '🌐',
+    title: 'Client web',
+    description: 'Next.js, TypeScript, routes ES/EN/PT/FR.',
+    tags: ['Next.js', 'React', 'TypeScript', 'CSS'],
+  },
+  {
+    icon: '⚙️',
+    title: 'API et temps réel',
+    description: 'Express, REST, Socket.IO, logs Winston.',
+    tags: ['Node.js', 'Express', 'Socket.IO', 'Winston'],
+  },
+  {
+    icon: '🤖',
+    title: 'Couche IA',
+    description: 'OpenAI, prompts avec contexte de session, historique de chat dans MongoDB.',
+    tags: ['OpenAI', 'Prompts', 'MongoDB', 'Redis'],
+  },
+  {
+    icon: '💾',
+    title: 'Persistance',
+    description: 'MongoDB (utilisateurs, chat, abonnements). Redis pour la session.',
+    tags: ['MongoDB', 'Mongoose', 'Redis', 'Indexes'],
+  },
+];
+
+const processStepsFr: DesarrolloProcessStep[] = [
+  {
+    title: 'Plan',
+    description: 'Architecture, APIs, comment ça se présente.',
+    details: [],
+  },
+  {
+    title: 'API',
+    description:
+      'Express, OpenAI, JWT. Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Seul toi accèdes à ton compte. anto et le modèle lisent le texte. WebSockets.',
+    details: [],
+  },
+  {
+    title: 'Clients',
+    description: 'React Native et Next.js.',
+    details: [],
+  },
+  {
+    title: 'Revue',
+    description: 'Lint, types, build sur GitHub Actions.',
+    details: [],
+  },
+  {
+    title: 'Deploy',
+    description: 'Site sur Vercel, API sur Render, Sentry.',
+    details: [],
+  },
+];
+
+const techStackFr: DesarrolloTechCategory[] = [
+  {
+    icon: '📱',
+    title: 'Frontend mobile',
+    items: [
+      { name: 'React Native', spec: 'iOS et Android' },
+      { name: 'Expo', spec: '' },
+      { name: 'TypeScript', spec: '' },
+      { name: 'React Navigation', spec: '' },
+      { name: 'Socket.IO', spec: '' },
+      { name: 'Expo Notifications', spec: '' },
+    ],
+  },
+  {
+    icon: '🌐',
+    title: 'Frontend web',
+    items: [
+      { name: 'Next.js', spec: '' },
+      { name: 'React', spec: '' },
+      { name: 'TypeScript', spec: '' },
+      { name: 'CSS tokens', spec: '' },
+      { name: 'socket.io-client', spec: '' },
+    ],
+  },
+  {
+    icon: '⚡',
+    title: 'Backend',
+    items: [
+      { name: 'Node.js', spec: '' },
+      { name: 'Express', spec: '' },
+      { name: 'MongoDB', spec: '' },
+      { name: 'Socket.IO', spec: '' },
+      { name: 'Winston', spec: '' },
+      { name: 'Sentry', spec: '' },
+    ],
+  },
+  {
+    icon: '🤖',
+    title: 'IA et données',
+    items: [
+      { name: 'OpenAI', spec: '' },
+      { name: 'Pipeline de prompts', spec: 'contexte de session' },
+      { name: 'Redis', spec: '' },
+      { name: 'i18n ES/EN/PT/FR', spec: '' },
+    ],
+  },
+  {
+    icon: '🔒',
+    title: 'Sécurité',
+    items: [
+      { name: 'JWT + refresh', spec: '' },
+      { name: 'bcrypt', spec: '' },
+      { name: 'Helmet', spec: '' },
+      { name: 'validation des payloads', spec: '' },
+      { name: 'rate limiting', spec: '' },
+    ],
+  },
+  {
+    icon: '🚀',
+    title: 'DevOps et intégrations',
+    items: [
+      { name: 'GitHub Actions', spec: '' },
+      { name: 'Vercel', spec: '' },
+      { name: 'Render', spec: '' },
+      { name: 'Mercado Pago', spec: '' },
+      { name: 'SendGrid', spec: '' },
+      { name: 'ESLint', spec: '' },
+    ],
+  },
+];
+
+const challengesFr: DesarrolloChallenge[] = [
+  {
+    icon: '⚡',
+    title: 'Temps réel',
+    challenge: 'Répondre pendant que la conversation avance.',
+    solution: 'Socket.IO, Redis, requêtes simples.',
+  },
+  {
+    icon: '🔒',
+    title: 'Confidentialité',
+    challenge: 'Protéger des conversations privées.',
+    solution:
+      'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Seul toi accèdes à ton compte. anto et le modèle lisent le texte. Auth JWT et en-têtes de sécurité.',
+  },
+  {
+    icon: '📱',
+    title: 'Multiplateforme',
+    challenge: 'iOS, Android et web sans trois produits.',
+    solution: 'React Native sur le téléphone, Next.js pour ce site.',
+  },
+  {
+    icon: '🤖',
+    title: 'IA',
+    challenge: 'Utiliser OpenAI avec le fil de la personne.',
+    solution: 'Prompts avec contexte de session.',
+  },
+  {
+    icon: '📊',
+    title: 'Échelle',
+    challenge: 'Faire grandir l’app et les conversations.',
+    solution: 'API sur Render, site sur Vercel, GitHub Actions.',
+  },
+  {
+    icon: '🎨',
+    title: 'Usage',
+    challenge: 'Que ce soit compréhensible et utilisable.',
+    solution: 'Une interface simple, la même voix que le reste du site.',
+  },
+];
+
+const metricsFr: DesarrolloMetric[] = [];
+
 const architectureLayersPt: DesarrolloArchitectureLayer[] = [
   {
     icon: '📱',
@@ -796,6 +971,79 @@ function buildDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Développement',
+      },
+      meta: {
+        title: 'Développement - anto | Stack et architecture',
+        description:
+          'Architecture full-stack, IA conversationnelle et messagerie en temps réel, pensées pour un usage fiable au quotidien.',
+        openGraphTitle: 'Développement - anto | Stack technologique',
+        openGraphDescription:
+          'React Native · Next.js · Node.js · MongoDB · OpenAI — comment anto est construit.',
+        canonicalPath: CANONICAL_PATH,
+      },
+      hero: {
+        badge: 'Stack en production',
+        title: 'L’ingénierie derrière anto',
+        subtitle:
+          'Architecture full-stack, IA conversationnelle et messagerie en temps réel, pensées pour un usage fiable au quotidien.',
+        stackLine: 'React Native (Expo) → Express.js / Socket.IO → MongoDB → OpenAI',
+        highlightTechs: heroHighlightTechs,
+      },
+      architecture: {
+        sectionTitle: 'Architecture en couches',
+        intro:
+          'Clients mobile et web, API Node avec WebSockets, pipeline IA avec contexte de session, MongoDB et Redis.',
+        layers: architectureLayersFr,
+      },
+      process: {
+        sectionTitle: 'Pipeline de construction',
+        sectionSubtitle: 'Du dépôt à la production (Vercel, Render, EAS, GitHub Actions).',
+        steps: processStepsFr,
+      },
+      techStack: {
+        title: 'Stack technologique en production',
+        intro: 'Bibliothèques et services qui font tourner l’app, l’API et ce site.',
+        categories: techStackFr,
+      },
+      challenges: {
+        sectionTitle: 'Défis et solutions',
+        challengeLabel: 'Défi :',
+        solutionLabel: 'Solution :',
+        items: challengesFr,
+      },
+      metrics: {
+        sectionTitle: 'Métriques de développement',
+        items: metricsFr,
+      },
+      developer: {
+        sectionTitle: 'Qui le construit',
+        name: 'Marcelo Ull Marambio',
+        bio: 'Ingénieur full-stack : React Native/Expo, Next.js, Node.js, MongoDB, Socket.IO et intégrations OpenAI.',
+        email: DEVELOPER_EMAIL,
+        githubAriaLabel: 'Marcelo Ull Marambio sur GitHub',
+        githubLabel: 'GitHub',
+        githubHref: GITHUB_PROFILE,
+        linkedinAriaLabel: 'Marcelo Ull Marambio sur LinkedIn',
+        linkedinLabel: 'LinkedIn',
+        linkedinHref: LINKEDIN_PROFILE,
+      },
+      cta: {
+        title: 'Si tu as une question sur comment anto est construit, écris-moi.',
+        description: '',
+        contactLabel: 'Contact',
+        contactHref: localePath(locale, '/contacto'),
+        emailLabel: 'E-mail direct',
+        emailHref: `mailto:${DEVELOPER_EMAIL}`,
+      },
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -869,21 +1117,23 @@ function buildDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
 }
 
 export function getDesarrolloPageCopy(locale: Locale): DesarrolloPageCopy {
+  if (locale === 'fr') return buildDesarrolloPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildDesarrolloPageCopy(locale));
 }
 
 export function desarrolloPageMetadata(locale: Locale): Metadata {
-  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
-  const contentLocale = resolveCopyLocale(locale);
+  const contentLocale = locale === 'fr' ? 'fr' : resolveCopyLocale(locale);
   const { meta } = buildDesarrolloPageCopy(contentLocale);
   const alt =
     contentLocale === 'en'
       ? 'Hands holding a phone open to an unanswered chat, beside a notebook with handwritten questions'
       : contentLocale === 'pt'
         ? 'Mãos segurando um celular aberto num chat sem resposta e, ao lado, um caderno com perguntas escritas à mão'
-        : 'Manos con el teléfono abierto a un chat sin respuesta y, al lado, un cuaderno con preguntas escritas a mano';
+        : contentLocale === 'fr'
+          ? 'Mains tenant un téléphone ouvert sur un chat sans réponse, à côté d’un carnet avec des questions manuscrites'
+          : 'Manos con el teléfono abierto a un chat sin respuesta y, al lado, un cuaderno con preguntas escritas a mano';
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,
     description: meta.description,

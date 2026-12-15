@@ -50,6 +50,17 @@ const metadataByLocale: Record<CopyLocale, TermsPageMetadata> = {
   },
 };
 
+const metadataFr: TermsPageMetadata = {
+  title: 'Conditions d’utilisation - anto | Conditions d’usage',
+  description:
+    'Conditions d’utilisation de l’application anto. Lis nos conditions de service avant d’utiliser l’application.',
+  openGraph: {
+    title: 'Conditions d’utilisation - anto',
+    description: 'Conditions d’utilisation de l’application anto.',
+    url: 'https://antoapps.com/fr/terminos',
+  },
+};
+
 function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
   if (locale === 'en') {
     return [
@@ -236,6 +247,202 @@ function buildTermsSections(locale: LegalLocale): LegalPageCopy['sections'] {
             kind: 'p-link',
             before: 'For more information about how we handle your data, see our ',
             linkText: 'Privacy Policy',
+            linkHref: localePath(locale, '/privacidad'),
+            after: '.',
+          },
+        ],
+      },
+    ];
+  }
+
+  if (locale === 'fr') {
+    return [
+      {
+        title: '1. Acceptation des conditions',
+        blocks: [
+          {
+            kind: 'p',
+            // REVISAR FR: «Conditions d’utilisation» / «Terms of Service» — pas d’équivalent juridique officiel FR dans la source ES.
+            text: 'En accédant à et en utilisant l’application anto (« l’Application » ou « le Service »), tu acceptes d’être lié par ces Conditions d’utilisation (« Conditions »). Si tu n’es d’accord avec aucune partie de ces conditions, tu ne dois pas utiliser l’Application.',
+          },
+          {
+            kind: 'p',
+            text: 'Ces Conditions constituent un accord juridiquement contraignant entre toi (« Utilisateur » ou « tu ») et anto (« nous », « notre » ou « l’Entreprise »).',
+          },
+        ],
+      },
+      {
+        title: '2. Utilisation du Service',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'anto est une application d’accompagnement émotionnel. Il offre un soutien par intelligence artificielle. Le service est conçu pour compléter, et non remplacer, un suivi professionnel de santé mentale.',
+          },
+        ],
+      },
+      {
+        title: '3. Abonnements à renouvellement automatique',
+        blocks: [
+          { kind: 'h3', text: '3.1. Description du service d’abonnement' },
+          {
+            kind: 'p',
+            text: 'anto propose des formules d’abonnement à renouvellement automatique qui donnent un accès complet à toutes les fonctions de l’application, notamment :',
+          },
+          {
+            kind: 'ul',
+            items: [
+              'Assistant IA pour le bien-être émotionnel 24/7 (ne remplace pas un suivi clinique)',
+              'Outils de bien-être et suivi des progrès',
+            ],
+          },
+          { kind: 'h3', text: '3.2. Renouvellement automatique' },
+          {
+            kind: 'p',
+            text: 'Les abonnements se renouvellent automatiquement à la fin de chaque période de facturation (mensuelle, trimestrielle ou annuelle, selon la formule choisie), sauf annulation avant la fin de la période en cours.',
+          },
+          {
+            kind: 'p',
+            text: 'Au renouvellement, le prix de l’abonnement est automatiquement débité sur ton moyen de paiement associé à l’Apple App Store (iPhone) ou à Google Play (Android).',
+          },
+          { kind: 'h3', text: '3.3. Prix et facturation' },
+          {
+            kind: 'p',
+            text: 'Les prix des abonnements sont clairement affichés avant l’achat et peuvent varier selon la formule choisie :',
+          },
+          {
+            kind: 'ul',
+            items: [
+              `Formule mensuelle : ${usdLabel(PRICING_USD.month)}`,
+              `Formule 3 mois : ${usdLabel(PRICING_USD.threeMonths)} (Économise ${PRICING_SAVINGS_PERCENT.threeMonths} %)`,
+              `Formule annuelle : ${usdLabel(PRICING_USD.year)} (Économise ${PRICING_SAVINGS_PERCENT.year} %)`,
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Tous les prix incluent les taxes applicables. Les paiements sont traités via l’Apple App Store (iPhone) ou Google Play (Android) et sont soumis à leurs conditions respectives.',
+          },
+          { kind: 'h3', text: '3.4. Annulation de l’abonnement' },
+          {
+            kind: 'p',
+            text: 'Tu peux annuler ton abonnement à tout moment. L’annulation prend effet à la fin de la période de facturation en cours, et tu conserves l’accès à toutes les fonctions jusqu’à ce moment.',
+          },
+          { kind: 'p', text: 'Pour annuler sur iPhone (iOS) :' },
+          {
+            kind: 'ol',
+            items: [
+              'Ouvre l’app Réglages sur ton appareil iOS',
+              'Touche ton nom en haut',
+              'Touche « Médias et achats » ou « Abonnements »',
+              'Touche « Gérer » et sélectionne ton abonnement anto',
+              'Touche « Annuler l’abonnement »',
+            ],
+          },
+          { kind: 'p', text: 'Pour annuler sur Android :' },
+          {
+            kind: 'ol',
+            items: [
+              'Ouvre l’app Google Play Store',
+              'Touche l’icône de ton profil en haut à droite',
+              'Touche « Paiements et abonnements » → « Abonnements »',
+              'Sélectionne ton abonnement anto',
+              'Touche « Annuler l’abonnement » et suis les instructions',
+            ],
+          },
+          { kind: 'h3', text: '3.5. Remboursements' },
+          {
+            kind: 'p',
+            text: 'Les remboursements sont soumis à la politique de remboursement de l’Apple App Store (iPhone) ou de Google Play (Android).',
+          },
+          {
+            kind: 'p',
+            text: 'Sur iPhone : contacte directement l’assistance Apple via reportaproblema.apple.com.',
+          },
+          {
+            kind: 'p',
+            text: 'Sur Android : demande un remboursement via le Google Play Store (Paiements et abonnements → Budget et historique → trouve l’achat → Demander un remboursement), ou contacte l’assistance Google Play.',
+          },
+          {
+            kind: 'p',
+            text: 'anto ne traite pas les remboursements directement, car toutes les transactions passent par les boutiques d’applications respectives.',
+          },
+          { kind: 'h3', text: '3.6. Changements de prix' },
+          {
+            kind: 'p',
+            text: 'Nous nous réservons le droit de modifier les prix des abonnements à tout moment. Si nous augmentons le prix de ta formule actuelle, nous t’en informerons au moins 30 jours à l’avance. Si tu n’acceptes pas le nouveau prix, tu peux annuler ton abonnement avant que le changement ne prenne effet.',
+          },
+          { kind: 'h3', text: '3.7. Période d’essai gratuite' },
+          {
+            kind: 'p',
+            text: 'anto peut proposer une période d’essai d’1 jour pour explorer les fonctions, selon la formule et la boutique d’applications. Les conditions exactes (début, portée et facturation après l’essai) sont affichées au moment de l’achat ou de l’abonnement dans l’app et sur l’Apple App Store (iPhone) ou Google Play (Android).',
+          },
+        ],
+      },
+      {
+        title: '4. Compte utilisateur',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Pour utiliser anto, tu dois créer un compte en fournissant des informations exactes et à jour. Tu es responsable de la confidentialité des identifiants de ton compte et de toutes les activités qui s’y déroulent.',
+          },
+        ],
+      },
+      {
+        title: '5. Propriété intellectuelle',
+        blocks: [
+          {
+            kind: 'p',
+            // REVISAR FR: formulation large de propriété intellectuelle calquée sur ES/EN.
+            text: 'Tout le contenu de l’application, y compris sans s’y limiter les textes, graphiques, logos, icônes, images, extraits audio, téléchargements numériques et compilations de données, est la propriété d’anto ou de ses fournisseurs de contenu et est protégé par les lois sur la propriété intellectuelle.',
+          },
+        ],
+      },
+      {
+        title: '6. Limitation de responsabilité',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'anto est un outil d’accompagnement émotionnel et ne remplace pas un suivi professionnel de santé mentale. En cas d’urgence médicale ou de crise de santé mentale, tu dois contacter immédiatement les services d’urgence ou des professionnels de santé mentale.',
+          },
+          {
+            kind: 'p',
+            text: 'anto n’est pas responsable des décisions prises sur la base du contenu ou des recommandations fournies par l’application.',
+          },
+        ],
+      },
+      {
+        title: '7. Modifications des Conditions',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Nous nous réservons le droit de modifier ces conditions à tout moment. Les modifications prennent effet immédiatement après leur publication sur cette page. Il est de ta responsabilité de relire ces conditions périodiquement.',
+          },
+          {
+            kind: 'p',
+            text: 'L’usage continu de l’application après toute modification vaut acceptation des nouvelles conditions.',
+          },
+        ],
+      },
+      {
+        title: '8. Droit applicable',
+        blocks: [
+          {
+            kind: 'p',
+            // REVISAR FR: compétence des tribunaux chiliens — formulation calquée sur ES.
+            text: 'Ces conditions sont régies par les lois du Chili. Tout litige lié à ces conditions ou à l’usage de l’application sera tranché par les tribunaux compétents du Chili.',
+          },
+        ],
+      },
+      {
+        title: '9. Contact',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Pour des questions sur ces conditions, contacte-nous à : soporte@antoapps.com',
+          },
+          {
+            kind: 'p-link',
+            before: 'Pour en savoir plus sur la façon dont nous traitons tes données, consulte notre ',
+            linkText: 'Politique de confidentialité',
             linkHref: localePath(locale, '/privacidad'),
             after: '.',
           },
@@ -666,6 +873,24 @@ function buildTermsPageCopy(locale: LegalLocale): LegalPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Conditions d’utilisation',
+      },
+      title: 'Conditions d’utilisation',
+      lastUpdated: 'Dernière mise à jour : janvier 2025',
+      sections: buildTermsSections(locale),
+      disclaimer:
+        'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+      crisisLinkLabel: 'Lignes d’urgence par pays',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -684,11 +909,12 @@ function buildTermsPageCopy(locale: LegalLocale): LegalPageCopy {
 }
 
 export function termsPageMetadata(locale: LegalLocale): Metadata {
-  const meta = metadataByLocale[resolveCopyLocale(locale)];
+  const meta = locale === 'fr' ? metadataFr : metadataByLocale[resolveCopyLocale(locale)];
   return buildLocalizedPageMetadata(locale, '/terminos', meta);
 }
 
 export function getTermsPageCopy(locale: LegalLocale): LegalPageCopy {
+  if (locale === 'fr') return buildTermsPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildTermsPageCopy(locale));

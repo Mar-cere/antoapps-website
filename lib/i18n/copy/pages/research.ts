@@ -166,7 +166,25 @@ function referencesFor(locale: Locale): ResearchReference[] {
     'Torok et al. (2020) — prevenção digital',
     'Craske et al. (2014) — exposição inibitória',
   ] as const;
-  const labels = locale === 'en' ? labelsEn : locale === 'pt' ? labelsPt : labelsEs;
+  const labelsFr = [
+    'Woebot — ECR conversationnel avec TCC',
+    'Firth et al. (2017a) — apps et dépression',
+    'Firth et al. (2017b) — apps et anxiété',
+    'Hofmann & Smits (2008) — TCC et anxiété',
+    'Spitzer et al. (2006) — GAD-7',
+    'Vaidyam et al. (2019) — agents conversationnels',
+    'Torok et al. (2020) — prévention numérique',
+    // REVISAR FR: «exposition inhibitrice» vs «apprentissage inhibiteur» (Craske)
+    'Craske et al. (2014) — exposition inhibitrice',
+  ] as const;
+  const labels =
+    locale === 'en'
+      ? labelsEn
+      : locale === 'pt'
+        ? labelsPt
+        : locale === 'fr'
+          ? labelsFr
+          : labelsEs;
   return REFERENCES.map((item, index) => ({
     ...item,
     label: labels[index],
@@ -528,6 +546,185 @@ function buildResearchPageCopy(locale: Locale): ResearchPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Recherche',
+      },
+      crumbAria: 'Fil d’Ariane',
+      meta: {
+        title: 'Recherche — données qui informent anto | anto',
+        description:
+          'Comment anto lit la littérature clinique et de santé mentale numérique : TCC, GAD-7, agents conversationnels — et ce qu’il n’affirme pas. Littérature de catégorie avec DOI APA. Complète ; ne remplace pas un suivi professionnel.',
+        openGraphTitle: 'Recherche — données qui informent anto',
+        openGraphDescription:
+          'Une lecture éditoriale de la littérature derrière anto : ce qu’on en tire, comment ça apparaît dans le produit, et des limites claires.',
+        canonicalPath: CANONICAL_PATH,
+        keywords:
+          // REVISAR FR: «évidence» / «évidence de catégorie» dans les mots-clés SEO
+          'anto recherche, évidence TCC, GAD-7, santé mentale numérique, agents conversationnels, citations APA, évidence de catégorie, base scientifique anto',
+      },
+      hero: {
+        title: 'On lit les données. On ne les transforme pas en promesse.',
+        subtitle:
+          'anto s’informe dans la littérature clinique et de santé mentale numérique — pas dans des essais propres à anto, et il ne remplace pas un suivi professionnel.',
+      },
+      pullQuote:
+        'Les données orientent le design. Elles ne transforment pas une app en étiquette clinique, en guérison ni en remplacement d’un clinicien.',
+      reading: {
+        title: 'Comment on lit',
+        paragraphs: [
+          'Le champ grandit : accompagnement conversationnel, techniques inspirées de la TCC, échelles validées, parcours de risque. La littérature montre ce qui tient et ce qui ne tient pas. On conçoit vers le premier et on nomme le second.',
+          // REVISAR FR: «évidence de catégorie» calque ES/EN; alternative «données probantes de la catégorie»
+          'Cette page n’affirme pas d’essais randomisés propres à anto. Elle montre l’évidence de catégorie qui façonne protocoles, psychoéducation et choix de produit — avec des sources que tu peux ouvrir.',
+        ],
+      },
+      figure: {
+        src: getEditorialImagePath('deskRain'),
+        alt: 'Bureau de nuit près d’une fenêtre sous la pluie — carnet ouvert et lampe chaude, un endroit calme pour lire ce qui informe le produit',
+        caption:
+          'Les données se lisent à un bureau ; on ne les annonce pas comme une guérison — heures ordinaires, limites réelles.',
+        width: EDITORIAL_WIDTH,
+        height: EDITORIAL_HEIGHT,
+      },
+      takes: {
+        title: 'Ce qu’on en tire',
+        support: 'Quatre idées qui font vraiment bouger le produit — pas un tas d’articles.',
+        items: [
+          {
+            title: 'La TCC comme cadre clinique',
+            body: 'Les méta-analyses soutiennent la TCC pour l’anxiété de l’adulte face au placebo (Hofmann & Smits, 2008). Les parcours d’anto empruntent ce modèle : pensées, émotions, comportements — le chat n’est pas un suivi professionnel.',
+          },
+          {
+            title: 'Effets numériques, en général modestes',
+            body: 'Les méta-analyses d’apps rapportent une réduction des symptômes face au contrôle, souvent plus nette face aux contrôles inactifs (Firth et al., 2017a, 2017b). Réels, petits à modérés — pas la rémission comme promesse.',
+          },
+          {
+            title: 'Les agents comme catégorie, avec des lacunes',
+            body: 'Des ECR comme Woebot (Fitzpatrick et al., 2017) et des revues d’agents conversationnels (Vaidyam et al., 2019) suggèrent une aide entre les séances pour certaines personnes — et soulignent éthique, sécurité et lacunes d’évidence.',
+          },
+          {
+            title: 'Repérage, pas d’étiquette clinique',
+            body: 'Le GAD-7 (Spitzer et al., 2006) suit des tendances en soins primaires. Dans anto, il sert à observer le temps — jamais comme étiquette clinique à lui seul.',
+          },
+        ],
+      },
+      product: {
+        title: 'Comment ça apparaît dans anto',
+        support:
+          'Vignettes éditoriales — le ton du produit, pas des captures App Store comme preuve.',
+        items: [
+          {
+            title: 'Conversation avec structure',
+            body: 'Quand quelqu’un nomme l’anxiété, anto peut rester dans le moment et offrir une prochaine étape concrète — plus proche d’un agent avec des composantes de TCC que d’un chat ouvert.',
+            media: {
+              kind: 'chat',
+              chat: {
+                ariaLabel: 'Exemple de chat anto : anxiété nommée, puis une étape concrète',
+                messages: [
+                  {
+                    role: 'user',
+                    text: 'Je suis à 8. Poitrine serrée. L’esprit ne ralentit pas.',
+                  },
+                  {
+                    role: 'anto',
+                    text: 'Cette intensité est réelle. Avant d’analyser — un petit pas : nomme une chose que tu sens sous tes pieds.',
+                  },
+                  {
+                    role: 'user',
+                    text: 'Le sol. Froid.',
+                  },
+                  {
+                    role: 'anto',
+                    text: 'Reste avec ça deux respirations. Ensuite on regarde ce qui tourne dans l’esprit — sans forcer que ça s’arrête.',
+                  },
+                ],
+              },
+            },
+          },
+          {
+            title: 'Tendances, pas d’étiquettes',
+            body: 'Les check-ins brefs empruntent l’idée des échelles validées : des motifs sur des semaines, pas une étiquette clinique tamponnée sur un score.',
+            media: {
+              kind: 'evidence',
+              evidence: {
+                ariaLabel: 'Exemple de check-in anxiété sur quatre semaines — pas une étiquette clinique',
+                chromeTitle: 'Check-in',
+                scaleName: 'Anxiété',
+                scaleRange: 'check-in bref',
+                currentLabel: 'Cette semaine',
+                currentValue: '8',
+                trendLabel: 'Dernièrement',
+                trend: 'Un peu plus léger qu’il y a un mois',
+                scaleMax: 21,
+                bars: [
+                  { label: 'S1', value: 14 },
+                  { label: 'S2', value: 12 },
+                  { label: 'S3', value: 10 },
+                  { label: 'S4', value: 8 },
+                ],
+                insightLabel: 'Ce qui a marqué',
+                insight: 'Les nuits plus calmes ont suivi des jours avec une prochaine étape claire',
+                disclaimer:
+                  'Exemple seulement. Informé par des repérages brefs comme le GAD-7 — tendances, pas une étiquette clinique.',
+              },
+            },
+          },
+          {
+            title: 'Une clôture qui nomme le motif',
+            body: 'Les clôtures de séance font ressortir les liens pensée–émotion–comportement — le triangle TCC — sans affirmer un parcours de soin clinique.',
+            media: {
+              kind: 'summary',
+              summary: {
+                ariaLabel: 'Exemple de clôture de séance qui nomme un motif pensée–émotion',
+                chromeTitle: 'Clôture',
+                moodFrom: 'Serré',
+                moodTo: 'plus stable',
+                moodLabel: 'arc de l’humeur',
+                theme: 'Anxiété au travail avant une présentation — l’esprit a sauté à la pire fin.',
+                patternLabel: 'Motif',
+                pattern: 'Pensée → alarme dans le corps → envie d’éviter de préparer',
+                helpedLabel: 'Ce qui a aidé',
+                helped: 'Une étape concrète (ouvrir la première diapositive) plutôt que de résoudre toute la peur',
+              },
+            },
+          },
+        ],
+      },
+      limits: {
+        title: 'Ce qu’on n’affirme pas',
+        paragraphs: [
+          'anto n’établit pas de diagnostic, ne prescrit pas et ne remplace pas les urgences. Les signaux numériques de risque peuvent montrer des ressources ; ils ne remplacent pas une ligne de crise ni les services d’urgence locaux.',
+          // REVISAR FR: «évidence de catégorie»
+          'L’évidence de catégorie n’est pas un essai d’efficacité d’anto. Quand il existera une recherche propre, elle figurera ici avec le même standard bibliographique.',
+        ],
+      },
+      references: {
+        title: 'Références (APA)',
+        summaryLabel: 'Voir les citations complètes',
+        support: 'Liens DOI stables pour chaque source nommée sur cette page.',
+        items: references,
+      },
+      disclaimer:
+        'Psychoéducation et transparence de produit. Ne remplace pas une évaluation clinique ni un suivi professionnel. Face à un risque suicidaire ou à de la violence, cherche de l’aide d’urgence locale immédiatement.',
+      cta: {
+        bridge:
+          'Si tu recherches la santé mentale numérique et que tu veux parler méthodes, limites ou collaboration — écris-nous.',
+        contactLabel: 'Contact',
+        contactHref: localePath(locale, '/contacto'),
+        emailLabel: DEVELOPER_EMAIL,
+        emailHref: `mailto:${DEVELOPER_EMAIL}`,
+      },
+      resourcesLink: {
+        label: 'Retour aux ressources',
+        href: localePath(locale, '/recursos'),
+      },
+      externalLinkHint: 'S’ouvre dans un nouvel onglet',
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -704,14 +901,17 @@ function buildResearchPageCopy(locale: Locale): ResearchPageCopy {
 }
 
 export function getResearchPageCopy(locale: Locale): ResearchPageCopy {
+  if (locale === 'fr') return buildResearchPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildResearchPageCopy(locale));
 }
 
 export function researchPageMetadata(locale: Locale): Metadata {
-  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
-  const copy = buildResearchPageCopy(resolveCopyLocale(locale));
+  const copy =
+    locale === 'fr'
+      ? buildResearchPageCopy('fr')
+      : buildResearchPageCopy(resolveCopyLocale(locale));
   const { meta, figure } = copy;
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,

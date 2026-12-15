@@ -91,6 +91,18 @@ const metadataByLocale: Record<CopyLocale, ContactPageMetadata> = {
   },
 };
 
+const metadataFr: ContactPageMetadata = {
+  title: 'Contact | Une personne te répond',
+  description:
+    'Je te réponds quand je peux. Écris pour l’app, ton compte ou un problème.',
+  openGraph: {
+    title: 'Contact | Une personne te répond',
+    description:
+      'Je te réponds quand je peux. Écris pour l’app, ton compte ou un problème.',
+    url: 'https://antoapps.com/fr/contacto',
+  },
+};
+
 
 function buildContactPageCopy(locale: Locale): ContactPageCopy {
   if (locale === 'en') {
@@ -187,6 +199,53 @@ function buildContactPageCopy(locale: Locale): ContactPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Contact',
+      },
+      hero: {
+        title: 'Une personne te répond',
+        subtitle:
+          'Je te réponds quand je peux. Écris pour l’app, ton compte ou un problème.',
+      },
+      formSection: {
+        title: 'Envoie-nous un message',
+        form: {
+          labels: {
+            name: 'Nom',
+            email: 'E-mail',
+            message: 'Message',
+            requiredMark: '*',
+          },
+          submit: 'Envoyer',
+          sending: 'Envoi…',
+          success: {
+            title: 'Message envoyé',
+            message:
+              'J’ai reçu ton message et je te réponds quand je peux. Regarde ta boîte de réception au cas où j’aurais besoin de plus d’infos.',
+            dismiss: 'Envoyer un autre message',
+          },
+          toast: {
+            error: 'Impossible d’envoyer le message. Réessaie.',
+          },
+          validation: {
+            required: 'Ce champ est obligatoire',
+            emailInvalid: 'Entre une adresse e-mail valide',
+            minLength: (min) => `Ce champ doit contenir au moins ${min} caractères`,
+          },
+        },
+      },
+      disclaimer:
+        'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+      crisisLinkLabel: 'Lignes d’urgence par pays',
+      crisisLinkHref: CRISIS_LINES_HREF,
+      crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -233,14 +292,15 @@ function buildContactPageCopy(locale: Locale): ContactPageCopy {
   };
 }
 export function contactPageMetadata(locale: Locale): Metadata {
-
-  const meta = metadataByLocale[resolveCopyLocale(locale)];
+  const meta = locale === 'fr' ? metadataFr : metadataByLocale[resolveCopyLocale(locale)];
   const alt =
     locale === 'en'
       ? 'Rainy night desk with an open notebook and a warm lamp'
       : locale === 'pt'
         ? 'Escrivaninha à noite, com chuva na janela, caderno aberto e uma luminária quente'
-        : 'Escritorio de noche con lluvia en la ventana, libreta abierta y lámpara cálida';
+        : locale === 'fr'
+          ? 'Bureau de nuit sous la pluie, carnet ouvert et lampe chaude'
+          : 'Escritorio de noche con lluvia en la ventana, libreta abierta y lámpara cálida';
   return buildLocalizedPageMetadata(locale, '/contacto', {
     ...meta,
     openGraph: {
@@ -258,6 +318,7 @@ export function contactPageMetadata(locale: Locale): Metadata {
 }
 
 export function getContactPageCopy(locale: Locale): ContactPageCopy {
+  if (locale === 'fr') return buildContactPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildContactPageCopy(locale));

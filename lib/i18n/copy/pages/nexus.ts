@@ -40,6 +40,9 @@ export type NexusTrustItem = {
   body: string;
   href: string;
   linkLabel: string;
+  crisisLinkLabel?: string;
+  crisisLinkHref?: string;
+  crisisExternalHint?: string;
 };
 
 export type NexusPageCopy = {
@@ -401,12 +404,120 @@ const copyByLocale: Record<CopyLocale, NexusPageCopy> = {
   },
 };
 
+const copyFr: NexusPageCopy = {
+  skip: 'Aller au contenu',
+  meta: {
+    title: 'À l’intérieur d’anto | anto',
+    description:
+      'Chaque conversation façonne l’intelligence qui te comprend. Historique, récurrence et un pas concret. Complète ; ne remplace pas un suivi professionnel.',
+    keywords:
+      'anto, intelligence adaptative, accompagnement émotionnel, contexte personnel, apprentissage continu',
+    openGraphTitle: 'À l’intérieur d’anto | anto',
+    openGraphDescription:
+      'Chaque conversation façonne l’intelligence qui te comprend. Historique, récurrence et un pas concret.',
+    canonicalPath: CANONICAL_PATH,
+    ogAlt: 'À l’intérieur d’anto. Chaque conversation façonne l’intelligence qui te comprend.',
+  },
+  nav: {
+    aria: 'Navigation d’anto',
+    logoAria: 'anto, aller à l’accueil',
+    wordmark: 'anto',
+    menuLabel: 'Ouvrir le menu',
+    menuClose: 'Fermer le menu',
+    items: [
+      { href: localePath('fr', '/app'), label: 'Comment ça marche' },
+      { href: localePath('fr', '/investigacion'), label: 'Science' },
+      { href: localePath('fr', '/seguridad'), label: 'Sécurité' },
+      { href: localePath('fr', '/desarrollo'), label: 'Évolution' },
+      { href: localePath('fr', '/sobre-nosotros'), label: 'À propos d’anto' },
+    ],
+    cta: 'Essayer anto',
+    ctaHref: localePath('fr', '/bienvenida'),
+  },
+  hero: {
+    title: 'Tu ne recommences pas à zéro chaque nuit.',
+    dek: 'Ce que tu as déjà raconté entre dans cette réponse. Elle ne part pas d’un message isolé.',
+    storeApp: 'Télécharger sur l’App Store',
+    storeGoogle: 'Disponible sur Google Play',
+    tryOutline: 'Essayer anto',
+    tryHref: localePath('fr', '/bienvenida'),
+    micro: '1 jour gratuit · Sans carte · Annule quand tu veux',
+    demoLink: 'Ou vois comment ça commence',
+    demoHref: '#same-message',
+  },
+  productProof: {
+    kicker: 'Sur le téléphone',
+    title: 'Le même message. Deux nuits différentes.',
+    dek: 'anto n’invente pas qui tu es. Il utilise ce que tu as déjà ouvert.',
+    tabs: [
+      {
+        id: 'without-thread',
+        label: 'Sans fil',
+        description: 'Comme si c’était la première fois.',
+      },
+      {
+        id: 'with-memory',
+        label: 'Avec mémoire',
+        description: 'Avec la nuit d’hier encore vivante.',
+      },
+    ],
+    userMessage: 'Je n’arrive pas à dormir. Présentation vendredi et la tête ne s’arrête pas.',
+    replies: [
+      'Ça a l’air épuisant. Qu’est-ce qui pèse le plus maintenant ?',
+      'Hier soir, dormir était déjà difficile à cause de la présentation. Ce soir, ouvre juste la première diapositive. Deux minutes.',
+    ],
+  },
+  invite: {
+    title: 'Quand tu veux, commence.',
+    storeApp: 'Télécharger sur l’App Store',
+    storeGoogle: 'Disponible sur Google Play',
+    tryOutline: 'Essayer anto',
+    tryHref: localePath('fr', '/bienvenida'),
+    micro: '1 jour gratuit · Annule quand tu veux',
+    limit:
+      'anto ne te dit pas si tu as une condition de santé et ne remplace pas l’aide d’un professionnel.',
+  },
+  trust: {
+    aria: 'Confidentialité, science et limites',
+    imageAlt:
+      'Bureau de nuit près d’une fenêtre sous la pluie, carnet ouvert et lampe allumée.',
+    items: [
+      {
+        id: 'privacy',
+        title: 'Confidentialité',
+        body: 'Les conversations voyagent chiffrées uniquement en transit, entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte.',
+        href: localePath('fr', '/seguridad'),
+        linkLabel: 'Sécurité',
+      },
+      {
+        id: 'science',
+        title: 'Science',
+        body: 'anto s’informe dans la littérature clinique et nomme ses limites. Il n’affirme pas d’essais qui lui seraient propres.',
+        href: localePath('fr', '/investigacion'),
+        linkLabel: 'Recherche',
+      },
+      {
+        id: 'limits',
+        title: 'Limites',
+        body: 'Il ne te dit pas si tu as une condition de santé et ne remplace pas un professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+        href: localePath('fr', '/seguridad'),
+        linkLabel: 'Limites cliniques',
+        crisisLinkLabel: 'Lignes d’urgence par pays',
+        crisisLinkHref: 'https://findahelpline.com/',
+        crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+      },
+    ],
+  },
+  organismAria: 'Visualisation décorative d’un champ d’intelligence en mouvement.',
+};
+
 export function getNexusPageCopy(locale: Locale): NexusPageCopy {
+  if (locale === 'fr') return copyFr;
   return withFrenchUrlFallback(locale, copyByLocale[resolveCopyLocale(locale)]);
 }
 
 export function nexusPageMetadata(locale: Locale): Metadata {
-  const { meta } = copyByLocale[resolveCopyLocale(locale)];
+  const { meta } = locale === 'fr' ? copyFr : copyByLocale[resolveCopyLocale(locale)];
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,
     description: meta.description,

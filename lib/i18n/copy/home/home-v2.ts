@@ -1039,7 +1039,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           {
             question: 'Qu’est-ce qu’anto ?',
             answer:
-              'anto est une app d’accompagnement émotionnel au quotidien. Elle utilise une assistance d’IA en arrière-plan. Elle n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Disponible sur iPhone et Android.',
+              'anto est une app d’accompagnement émotionnel au quotidien. Il utilise une assistance d’IA en arrière-plan. Il n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Disponible sur iPhone et Android.',
           },
           {
             question: 'Qu’y a-t-il à part le chat ?',

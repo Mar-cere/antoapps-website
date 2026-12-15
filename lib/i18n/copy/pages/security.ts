@@ -223,6 +223,84 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Sécurité',
+      },
+      crumbAria: 'Fil d’Ariane',
+      meta: {
+        title: 'Comment on soigne ce que tu écris | Chiffrement et limites - anto',
+        description:
+          'Les conversations sont chiffrées uniquement en transit, entre ton téléphone et nos serveurs. N’établit pas de diagnostic et ne remplace pas un suivi professionnel.',
+        openGraphTitle: 'Comment on soigne ce que tu écris - anto',
+        openGraphDescription:
+          'Pourquoi le fil est lu, comment les conversations voyagent chiffrées jusqu’aux serveurs et qui accède au compte. Ce n’est pas un service clinique.',
+        canonicalPath: CANONICAL_PATH,
+      },
+      hero: {
+        title: 'Comment on soigne ce que tu écris',
+      },
+      pullQuote:
+        'anto garde le fil pour que tu ne recommences pas à zéro. Ça demande de lire ce que tu écris. Ça ne demande pas un public.',
+      reading: {
+        title: 'Pourquoi c’est lu',
+        paragraphs: [
+          'Pour t’accompagner, anto a besoin du texte : répondre, se souvenir de ce qui revient, offrir une prochaine étape. C’est la promesse de ne pas repartir de zéro. anto et le modèle lisent ces mots pour fournir le service.',
+          'Le fil n’est pas vendu. Il n’est pas utilisé pour de la pub.',
+        ],
+      },
+      figure: {
+        src: figureSrc,
+        alt: 'Personne de dos qui traverse le salon, téléphone à la main, lumière de fenêtre',
+        caption: 'Le fil reste dans ton compte. Pas sur une scène.',
+        width: EDITORIAL_WIDTH,
+        height: EDITORIAL_HEIGHT,
+      },
+      takes: {
+        title: 'Le trajet et le stockage',
+        items: [
+          {
+            title: 'Sur le trajet',
+            body: 'Le trafic entre ton appareil et les serveurs passe en HTTPS (TLS). Ça protège le chemin. À l’arrivée, le service lit le texte : le chiffrement ne couvre que le transit.',
+          },
+          {
+            title: 'Conservé',
+            body: 'Le fil est gardé dans ton compte, sur nos serveurs, pour que tu ne recommences pas à zéro. Seul toi accèdes à ce compte.',
+          },
+          {
+            title: 'Qui lit',
+            body: 'Toi, quand tu te connectes. anto et le modèle, pour répondre et se souvenir. Le modèle est un fournisseur d’IA qui traite le texte.',
+          },
+          {
+            title: 'Supprimer ton compte',
+            body: 'Tu peux supprimer ton compte et tes données depuis l’app anto. Tu peux aussi le demander par e-mail à soporte@antoapps.com. Nous supprimerons tes informations selon nos politiques de conservation et les exigences légales.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Limites',
+        body: 'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+        crisisLinkLabel: 'Lignes d’urgence par pays',
+        crisisLinkHref: CRISIS_LINES_HREF,
+        crisisExternalHint: 'S’ouvre dans un nouvel onglet',
+      },
+      contact: {
+        title: 'Contact',
+        securityLead: 'Si tu trouves une faille de sécurité, écris à',
+        securityEmail: DEVELOPER_EMAIL,
+        dataLead:
+          'Tu peux supprimer ton compte et tes données depuis l’app anto. Tu peux aussi le demander par e-mail à',
+        dataEmail: SUPPORT_EMAIL,
+        privacyPrefix: 'Le détail légal est dans la',
+        privacyLabel: 'politique de confidentialité',
+        privacyHref,
+      },
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -301,6 +379,7 @@ function buildSecurityPageCopy(locale: Locale): SecurityPageCopy {
 }
 
 export function getSecurityPageCopy(locale: Locale): SecurityPageCopy {
+  if (locale === 'fr') return buildSecurityPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildSecurityPageCopy(locale));

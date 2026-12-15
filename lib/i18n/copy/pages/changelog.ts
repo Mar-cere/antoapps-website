@@ -576,6 +576,260 @@ const versionsEn: ChangelogVersion[] = [
   },
 ];
 
+const versionsFr: ChangelogVersion[] = [
+  {
+    version: '1.7.0',
+    date: '2026-09-26',
+    status: 'current',
+    highlights: [
+      'Une nouvelle image et une app plus facile à parcourir : Accueil, Ma journée, chat, Explorer et Réglages, dans un langage du quotidien.',
+      'La première conversation commence dans le chat. Tu choisis ce qui compte maintenant et tu peux modifier la phrase avec laquelle tu ouvres.',
+      'Bienvenue, inscription, carte des thèmes et décisions plus claires.',
+      'Quand tu fermes une discussion, le résumé nomme le fil. Sans score ni étiquette d’émotion. Tu peux noter ce que tu emportes dans le journal et demander un seul rappel pour revenir : cet après-midi, demain, ou dans 3 jours.',
+      'Le résumé et le profil se lisent avec plus de calme. L’activité montre une présence, pas une progression. Les schémas ne s’ouvrent que si tu confirmes que tu vas déjà mieux.',
+      'Tu revois ce dont anto se souvient : tu confirmes, tu mets de côté, ou tu demandes d’oublier. L’historique du chat n’est pas effacé. Tu peux arrêter d’utiliser ces souvenirs dans le chat.',
+      'Dans un moment difficile, les ressources se lisent avec plus de calme et tu peux masquer le clavier.',
+    ],
+    changes: [],
+  },
+  {
+    version: '1.6.1',
+    date: '2026-08-27',
+    status: 'stable',
+    highlights: [
+      'Onboarding plus court : un tour en 3 étapes qui se termine dans le chat.',
+      'Les échelles d’auto-observation n’apparaissent plus au démarrage.',
+      'L’intérêt de départ est optionnel. L’accueil attend qu’il y ait un fil.',
+    ],
+    changes: [],
+  },
+  {
+    version: '1.5.0',
+    date: '2026-06-23',
+    status: 'stable',
+    highlights: [
+      'Version 1.5.0 (Expo) — build iOS 39, Android 25',
+      'Accueil et tableau de bord repensés, avec insights rotatifs et focus unifié',
+      'Session persistante, onboarding renouvelé, et graphe relié au chat',
+    ],
+    changes: [
+      {
+        type: 'feature',
+        description:
+          'Tableau de bord consolidé : insight d’accueil humanisé, racha centrée sur le chat, et accueil optimisé',
+      },
+      {
+        type: 'feature',
+        description:
+          'Hub de techniques dans la barre de navigation : catalogue complet, accès rapide et toile ABC interactive',
+      },
+      {
+        type: 'feature',
+        description:
+          'Écran unifié tâches et habitudes, ton bien-être, et Pomodoro quand tu te concentres sur une tâche',
+      },
+      {
+        type: 'feature',
+        description:
+          'Graphe et insights liés à des techniques concrètes ; mémoire des sujets récurrents dans le prompt du chat',
+      },
+      {
+        type: 'feature',
+        description:
+          'Résumé et rapport d’observation repensés, avec « ce qui t’aide » navigable et UX actionnable',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Onboarding et bienvenue repensés : bénéfices, validation, thème clair/sombre, bootstrap sans scintillement',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Session persistante : restauration sans mot de passe à chaque ouverture ; rafraîchissement JWT automatique',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Chat : les suggestions persistent à la réouverture, meilleure gestion des pensées intrusives et continuité des messages courts',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Analyse émotionnelle élargie : perte de motivation, image du corps, expériences de harcèlement',
+      },
+      {
+        type: 'improvement',
+        description: 'Paywall repensé avec mémoire du jour et formule annuelle mise en avant',
+      },
+      {
+        type: 'improvement',
+        description: 'Android : minSdk 26 pour la compatibilité Health Connect',
+      },
+      {
+        type: 'fix',
+        description: 'Contacts d’urgence, crise et alertes rétablis ; fermeture d’onboarding et accès au chat corrigés',
+      },
+    ],
+  },
+  {
+    version: '1.4.1',
+    date: '2026-05-30',
+    status: 'stable',
+    highlights: [
+      'Version 1.4.1 (Expo) — build iOS 31, Android 17',
+      'Essai gratuit d’1 jour standardisé',
+      'Navigation en mode sombre et améliorations UX du chat',
+    ],
+    changes: [
+      {
+        type: 'improvement',
+        description:
+          'Période d’essai unifiée à 1 jour (APP_TRIAL_DAYS) dans l’inscription, l’abonnement et les communications',
+      },
+      {
+        type: 'improvement',
+        description:
+          'FloatingNavBar avec mode sombre, icônes dynamiques et meilleure lisibilité selon le thème',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Chat : en-tête simplifié ; résumés de session avec dates localisées (ES/EN)',
+      },
+      {
+        type: 'improvement',
+        description: 'Journal de gratitude : pied de page affiné et meilleure interaction clavier',
+      },
+    ],
+  },
+  {
+    version: '1.4.0',
+    date: '2026-05-26',
+    status: 'stable',
+    highlights: [
+      'Internationalisation de toute l’app (espagnol et anglais)',
+      'Backend de chat sensible à la langue',
+      'Modes de conversation et flux de chat élargi',
+    ],
+    changes: [
+      {
+        type: 'feature',
+        description: 'i18n complet dans l’app, les e-mails, le push et le checkout : support ES/EN côté frontend et backend',
+      },
+      {
+        type: 'feature',
+        description: 'Backend de chat avec réponses et résumés adaptés à la langue du profil',
+      },
+      {
+        type: 'feature',
+        description: 'Nouveaux modes de conversation intégrés à l’expérience de chat',
+      },
+      {
+        type: 'improvement',
+        description: 'Récupération de mot de passe avec validation renforcée',
+      },
+    ],
+  },
+  {
+    version: '1.2.7',
+    date: '2026-03-27',
+    status: 'stable',
+    highlights: [
+      'Version 1.2.7 (Expo)',
+      'Expérience de chat améliorée (v1.2.x)',
+      'Préférences de ton et de style de réponse de l’assistant (quand disponibles dans l’app)',
+      'Transparence : confidentialité intégrée aux conversations',
+    ],
+    changes: [
+      { type: 'improvement', description: 'Chat : raffinement UX et cohérence avec le profil et l’API' },
+      {
+        type: 'improvement',
+        description: 'Préférences de conversation : réglages de style de réponse quand c’est applicable',
+      },
+      {
+        type: 'improvement',
+        description: 'Transparence : informations de confidentialité intégrées à l’expérience de chat',
+      },
+    ],
+  },
+  {
+    version: '1.1.0',
+    date: '2026-01-08',
+    status: 'stable',
+    highlights: [
+      'Reconnaissance de schémas de pensée (15 types)',
+      'Optimisations mobiles avancées',
+    ],
+    changes: [
+      {
+        type: 'feature',
+        description: 'Reconnaissance de 15 schémas de pensée courants pendant les conversations',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Système de chat enrichi avec suivi émotionnel et outils du hub selon le contexte',
+      },
+      {
+        type: 'improvement',
+        description:
+          'Analyse émotionnelle avancée avec suivi des tendances dans le temps',
+      },
+      { type: 'feature', description: 'Pull-to-refresh sur mobile pour actualiser facilement le contenu' },
+      { type: 'feature', description: 'Gestes de balayage améliorés pour la navigation mobile et la fermeture du menu' },
+      {
+        type: 'improvement',
+        description: 'Optimisations tactiles : cibles plus grandes (48 px minimum), meilleur retour visuel',
+      },
+      {
+        type: 'improvement',
+        description: 'Viewport optimisé pour les appareils avec encoche (iPhone X et plus)',
+      },
+      {
+        type: 'improvement',
+        description: 'Menu mobile amélioré avec gestes de balayage pour fermer et animations plus fluides',
+      },
+      { type: 'improvement', description: 'Prévention du zoom accidentel sur les champs mobiles (font-size: 16px)' },
+      {
+        type: 'improvement',
+        description: 'Défilement tactile optimisé avec -webkit-overflow-scrolling: touch et scroll snap',
+      },
+      { type: 'fix', description: 'Correction du problème d’expansion dans la FAQ' },
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: '2025-01-15',
+    highlights: [
+      'Lancement initial d’anto',
+      'Assistant IA pour le bien-être émotionnel',
+    ],
+    changes: [
+      {
+        type: 'feature',
+        description: 'Assistant IA avec conversations orientées bien-être et techniques fondées sur des preuves',
+      },
+      {
+        type: 'feature',
+        description: 'Analyse émotionnelle avancée avec suivi des schémas et de l’humeur',
+      },
+      {
+        type: 'feature',
+        description: 'Outils de bien-être : exercices de mindfulness, méditation et techniques de relaxation',
+      },
+      { type: 'feature', description: 'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Seul toi accèdes à ton compte.' },
+      { type: 'feature', description: 'Disponibilité 24/7 sans limites d’usage ni temps d’attente' },
+      { type: 'feature', description: 'Système d’authentification sécurisé avec JWT et biométrie' },
+      { type: 'feature', description: 'Intégration Mercado Pago pour les abonnements et paiements sécurisés' },
+      { type: 'feature', description: 'Interface intuitive et accessible, conçue pour tous les utilisateurs' },
+      { type: 'feature', description: 'Système de rapports et suivi des progrès émotionnels' },
+      { type: 'feature', description: 'Notifications push personnalisées pour rappels et soutien' },
+      { type: 'feature', description: 'Support iOS et Android avec React Native' },
+    ],
+  },
+];
+
 const versionsPt: ChangelogVersion[] = [
   {
     version: '1.7.0',
@@ -922,6 +1176,46 @@ function buildChangelogPageCopy(locale: Locale): ChangelogPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Versions',
+      },
+      meta: {
+        title: 'Historique des versions | anto',
+        description: `Historique des versions de l’app anto (Expo). Version actuelle ${APP_VERSION} : une présence plus claire et un accompagnement qui suit le fil.`,
+        openGraphTitle: 'Historique des versions | anto',
+        openGraphDescription: `Changelog de l’application anto : ${APP_VERSION}, une présence plus claire et un accompagnement qui suit le fil.`,
+        canonicalPath: CANONICAL_PATH,
+      },
+      header: {
+        title: 'Historique des versions',
+        subtitle: 'Historique des versions et mises à jour de l’application anto',
+        storeVersionBadge: `Version dans les boutiques : ${APP_VERSION}`,
+        statusText:
+          'Ce site est la référence publique de l’historique des versions et des nouveautés d’anto.',
+      },
+      versionLabels: {
+        highlightsTitle: 'Points forts',
+        changesTitle: 'Changements',
+        statusCurrent: 'Actuelle',
+        statusStable: 'Stable',
+        statusBeta: 'Bêta',
+        statusDeprecated: 'Obsolète',
+      },
+      dateLocale: 'fr-FR',
+      versions: versionsFr,
+      footer: {
+        textBeforeContact: 'Tu as une suggestion ou tu as trouvé un bug ? Écris via',
+        contactLinkLabel: 'notre formulaire de contact',
+        contactHref: localePath(locale, '/contacto'),
+        textAfterContact: ' pour signaler un problème ou demander de l’aide.',
+      },
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -961,14 +1255,14 @@ function buildChangelogPageCopy(locale: Locale): ChangelogPageCopy {
 }
 
 export function getChangelogPageCopy(locale: Locale): ChangelogPageCopy {
+  if (locale === 'fr') return buildChangelogPageCopy('fr');
   const requestedLocale = locale;
   locale = resolveCopyLocale(locale);
   return withFrenchUrlFallback(requestedLocale, buildChangelogPageCopy(locale));
 }
 
 export function changelogPageMetadata(locale: Locale): Metadata {
-  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
-  const { meta } = buildChangelogPageCopy(resolveCopyLocale(locale));
+  const { meta } = buildChangelogPageCopy(locale === 'fr' ? 'fr' : resolveCopyLocale(locale));
 
   return {
     ...buildLocalizedPageMetadata(locale, meta.canonicalPath, {

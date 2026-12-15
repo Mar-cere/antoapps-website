@@ -1,4 +1,4 @@
-import { resolveCopyLocale, withFrenchUrlFallback, type Locale, type CopyLocale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { getAppStoreReviewSnippets } from '@/lib/app-store-reviews';
 import {
   APP_SCREENSHOT_PATHS,
@@ -713,6 +713,306 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      meta: {
+        // REVISAR FR
+        title: 'Quand ton esprit ne ralentit pas, anto t’aide à atterrir.',
+        description:
+          'App de soutien émotionnel pour iPhone et Android : quand l’anxiété ou un esprit qui tourne ne s’arrêtent pas, tu écris ce que tu ressens et tu repars avec clarté et un pas concret. Essai d’1 jour gratuit sur l’App Store ou Google Play.',
+        socialDescription: 'Commence gratuitement aujourd’hui · Sans carte · Privé',
+        ogHeadline: 'Soutien émotionnel quand ton esprit ne ralentit pas',
+        ogSubline:
+          'Écris ce que tu ressens. Clarté et un pas concret — pas juste une réponse générique.',
+        ogAlt: 'anto — Soutien émotionnel pour l’anxiété sur iPhone et Android',
+      },
+      hero: {
+        titleLine1: 'Quand ton esprit ne ralentit pas,',
+        titleLine2: {
+          A: 'Trie ce que tu ressens avec anto',
+          B: 'anto t’aide à y voir clair',
+          C: 'anto t’aide à atterrir',
+        },
+        subheadline: {
+          A: 'Écris ce que tu ressens — l’IA te rend clarté et un pas concret en quelques secondes.',
+          B: 'Écris ce que tu ressens — l’IA te rend clarté et un pas concret en quelques secondes.',
+          C: 'Écris ce que tu ressens. Clarté et un pas concret en quelques secondes.',
+        },
+      },
+      trial: {
+        heroCta: {
+          A: 'Télécharger sur l’App Store',
+          B: 'Commencer sur l’App Store',
+          C: 'App Store',
+        },
+        stickyCta: {
+          A: `Commence — ${trial.short}`,
+          B: `Télécharger — ${trial.short}`,
+          C: `Télécharger — ${trial.short}`,
+        },
+        stickyAndroidCta: 'Disponible sur Google Play',
+        stickyDesktopCta: 'Voir les options de téléchargement',
+        stickyAndroidAria: 'Télécharger anto sur Google Play',
+        stickyDesktopAria: 'Aller aux options de téléchargement',
+        finalCta: `Télécharger sur l’App Store — ${trial.short}`,
+        line: `${trial.short} · annule quand tu veux dans l’App Store`,
+        pricingLine: `Ensuite ${usdLabel(PRICING_USD.month)}/mois · annule quand tu veux`,
+        noCreditCard: 'Sans carte de crédit pour commencer',
+        aria: 'Télécharger anto sur l’App Store. Inclut 1 jour d’essai gratuit.',
+        stickyAria: 'Télécharger anto sur l’App Store. Essai gratuit d’1 jour.',
+        faqAnswer: trial.faqPricingAnswer,
+      },
+      privacyBadge: 'Tes conversations sont privées',
+      androidHeroCta: 'Google Play',
+      androidLink: 'Aussi sur Google Play pour Android',
+      androidStoreAria: 'Télécharger anto sur Google Play',
+      desktopPicker: {
+        prompt: 'Sur quel appareil es-tu ?',
+        iphone: 'J’ai un iPhone',
+        android: 'J’ai Android',
+        changeDevice: 'Changer d’appareil',
+        iphoneHint: 'Ouvre l’App Store — installe sur ton iPhone',
+      },
+      androidDevice: {
+        leadLine: 'anto est sur Google Play. Télécharge-la sur ton Android.',
+        iosFallback: 'Sur iPhone ? Télécharge sur l’App Store',
+      },
+      reviews: {
+        sectionTitle: 'Ce qu’on dit sur l’App Store',
+        sourceLabel: 'Avis publics sur l’App Store',
+        starsAria: '5 étoiles sur 5',
+        items: [
+          {
+            // REVISAR FR
+            quote:
+              'Ça m’aide à trier ce que je ressens quand je n’ai personne à qui parler à ce moment-là.',
+            author: 'Valentina R.',
+          },
+          {
+            quote:
+              'Ce n’est pas une conversation générique : j’ai l’impression qu’il comprend le contexte et me laisse un pas concret.',
+            author: 'Tomás M.',
+          },
+        ],
+      },
+      clinicalPillars: {
+        sectionTitle: 'Pourquoi anto est différente',
+        items: [
+          {
+            icon: 'evidence',
+            title: 'Ancrée dans des preuves',
+            description: 'Exercices dans le hub (TCC, ABC, mindfulness) — pas un chat générique.',
+          },
+          {
+            icon: 'crisis',
+            title: 'Si tu es en crise',
+            description:
+              'anto peut t’orienter vers des lignes d’aide et des ressources. Il ne remplace pas une urgence ni un professionnel.',
+          },
+          {
+            icon: 'privacy',
+            title: 'Confidentialité totale',
+            description: 'Tes conversations restent les tiennes. Sans pub, sans vente de données.',
+          },
+        ],
+      },
+      conversationDemo: {
+        ariaLabel: 'Démo animée d’une conversation avec anto',
+        label: 'Une vraie conversation, du début à la fin',
+        messages: [
+          { role: 'user', text: 'Je n’arrive pas à dormir — ma tête rejoue tout en boucle' },
+          {
+            role: 'anto',
+            text: 'Ça a l’air épuisant. Qu’est-ce qui pèse le plus maintenant : la peur, la culpabilité ou l’incertitude ?',
+          },
+          { role: 'user', text: 'Surtout la peur pour le travail demain' },
+          {
+            role: 'anto',
+            // REVISAR FR
+            text: 'Rétrécissons. Un pas pour ce soir : écris les 3 choses que tu contrôles demain. Tu veux essayer ?',
+          },
+        ],
+      },
+      audience: {
+        sectionTitle: 'anto est pour toi si…',
+        items: [
+          {
+            title: 'L’anxiété ne te laisse pas dormir',
+            description:
+              'Tu as besoin d’atterrir à 2 h du matin, pas d’attendre jusqu’à mardi chez un professionnel.',
+          },
+          {
+            title: 'Le stress au travail déborde',
+            description: 'Tu veux un pas concret aujourd’hui — pas un autre discours sur la productivité.',
+          },
+          {
+            title: 'Tu traverses une rupture ou une perte',
+            description:
+              'Tu as besoin d’un espace sûr pour démêler ce que tu ressens, à ton rythme.',
+          },
+        ],
+      },
+      inAppHint: {
+        iosBrowser: 'Ouvrir dans Safari',
+        androidBrowser: 'Ouvrir dans Chrome',
+      },
+      how: {
+        sectionTitle: 'Comment ça marche',
+        steps: [
+          'Écris ce que tu ressens, sans te filtrer.',
+          'Reçois de la clarté et un pas concret pour aujourd’hui.',
+          'Reviens quand tu en as besoin.',
+        ],
+      },
+      faq: {
+        sectionTitle: 'Questions fréquentes',
+        items: [
+          {
+            question: 'Est-ce que c’est comme un suivi professionnel ?',
+            answer:
+              'Non. anto est un soutien émotionnel avec l’IA : il t’aide à trier ce que tu ressens et à avancer avec des pas concrets. Il n’établit pas de diagnostic et ne remplace pas un suivi clinique.',
+            privacyLinkLabel: 'Politique de confidentialité',
+          },
+          {
+            question: 'Combien ça coûte après l’essai ?',
+            answer: trial.faqPricingAnswer,
+            privacyLinkLabel: 'Politique de confidentialité',
+          },
+          {
+            question: 'Qui voit ce que j’écris ?',
+            answer:
+              'Tes conversations sont privées. Nous ne vendons pas tes données et ne les utilisons pas pour la pub. Plus de détail dans notre',
+            privacyLinkLabel: 'Politique de confidentialité',
+          },
+        ],
+      },
+      final: {
+        headline: 'Envie d’essayer anto ?',
+      },
+      disclaimer:
+        'anto ne remplace pas un suivi professionnel ni une prise en charge clinique. En crise, cherche de l’aide professionnelle ou d’urgence dans ton pays.',
+      footer: {
+        privacy: 'Confidentialité',
+        terms: 'Conditions',
+        contact: 'Contact',
+        tagline: '© {year} anto · Fait avec soin au Chili',
+      },
+      trustStrip: {
+        availableOn: 'Disponible sur iPhone et Android',
+      },
+      androidCta: 'Disponible sur Google Play',
+      appPreview: {
+        ariaLabel: 'Aperçu de l’app anto',
+        userMessage: 'Je n’arrête pas de penser à tout ce qui va mal',
+        antoMessage:
+          'Ça a l’air épuisant. Qu’est-ce qui pèse le plus maintenant : la peur, la culpabilité ou l’incertitude ?',
+        inputPlaceholder: 'Écrire un message…',
+      },
+      screenshots: {
+        sectionTitle: 'Dans l’app',
+        images: [
+          {
+            src: APP_SCREENSHOT_PATHS.chat,
+            alt: 'Conversation dans l’app : la personne écrit qu’elle n’arrive pas à dormir et anto répond avec de la reconnaissance et un pas concret',
+          },
+          {
+            src: APP_SCREENSHOT_PATHS.home,
+            alt: 'Écran d’accueil anto avec habitudes, continuité du chat et tâches',
+          },
+        ],
+      },
+      v2: {
+        eyebrow: 'Soutien émotionnel pour l’anxiété',
+        heroTitlePrefix: 'Quand ton esprit ne ralentit pas,',
+        heroTitleHighlight: 'anto t’aide à atterrir.',
+        heroSub:
+          'Écris ce que tu ressens. Clarté et un pas concret quand l’anxiété ne lâche pas.',
+        ctaStoreLabel: 'Télécharger sur',
+        ctaStoreText: 'App Store',
+        ctaBadge: trial.short,
+        ctaMicro: 'Commence gratuitement aujourd’hui · Sans carte · Privé',
+        ctaMicroClose: 'Commence gratuitement aujourd’hui · Privé',
+        ctaPlayLabel: 'Disponible sur',
+        ctaPlayText: 'Google Play',
+        ctaPlayBadge: trial.short,
+        chatSectionLabel: 'Sur ton iPhone',
+        chat: {
+          ariaLabel: 'Exemple de chat anto : esprit qui tourne, puis un pas concret',
+          messages: [
+            {
+              role: 'user',
+              text: 'Ma tête ne s’arrête pas. Je n’arrive pas à dormir.',
+            },
+            {
+              role: 'anto',
+              text: 'Ça a l’air épuisant. Qu’est-ce qui pèse le plus maintenant ?',
+            },
+            {
+              role: 'anto',
+              text: 'Un pas pour ce soir : écris 3 choses que tu contrôles. Tu veux essayer ?',
+            },
+          ],
+        },
+        features: [
+          {
+            icon: 'privacy',
+            title: 'Privé',
+            subtitle:
+              'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte.',
+          },
+          {
+            icon: 'clock',
+            title: 'Quand tu en as besoin',
+            subtitle: 'Là quand ton esprit ne s’arrête pas',
+          },
+          {
+            icon: 'evidence',
+            title: 'Des pas clairs',
+            subtitle: 'Un prochain pas concret, pas un conseil vague',
+          },
+          {
+            icon: 'crisis',
+            title: 'Sans jugement',
+            subtitle: 'Un espace calme pour démêler ce que tu ressens',
+          },
+        ],
+        dashboard: {
+          label: 'Un miroir de ce que tu as écrit',
+          headline: 'Un miroir de ce que tu as écrit.',
+          subtitle:
+            'Après avoir parlé, anto te rend ce qui a été entendu et un pas concret. Sans étiquette. Sans score.',
+          mock: {
+            title: 'Ce qui a été entendu',
+            quote: 'Ma tête ne s’arrête pas. Je n’arrive pas à dormir.',
+            reframe: 'Cette nuit est lourde. Tout n’a pas à se résoudre maintenant.',
+            step: 'Écris 3 choses que tu contrôles. Deux minutes.',
+            footnote: 'Juste un exemple. Ce n’est pas un diagnostic.',
+          },
+        },
+        trustItems: [
+          { icon: 'lock', label: 'Privé' },
+          { icon: 'chile', label: 'Fait au Chili' },
+        ],
+        photoAlt: 'Une chambre calme la nuit, quand le sommeil ne vient pas',
+        limitsHeading: 'Bon à savoir',
+        limits: [
+          {
+            title: 'Pas une thérapie',
+            body: 'anto n’établit pas de diagnostic et ne remplace pas un suivi clinique.',
+          },
+          {
+            title: 'Privé',
+            body: 'Les conversations voyagent chiffrées entre ton téléphone et nos serveurs. Toi seul accèdes à ton compte. anto et le modèle lisent le texte pour rendre le service.',
+          },
+          {
+            title: 'Si tu es en crise',
+            body: 'Cherche de l’aide professionnelle ou d’urgence dans ton pays.',
+          },
+        ],
+      },
+    };
+  }
+
   return {
     meta: {
       title: 'Cuando tu mente no para, Anto te ayuda a aterrizar.',
@@ -980,13 +1280,17 @@ function buildBienvenidaCopy(locale: Locale): BienvenidaCopy {
   };
 }
 
-const cache: Partial<Record<CopyLocale, BienvenidaCopy>> = {};
+const cache: Partial<Record<Locale, BienvenidaCopy>> = {};
 
 export function getBienvenidaCopy(locale: Locale): BienvenidaCopy {
-  const requestedLocale = locale;
-  locale = resolveCopyLocale(locale);
+  if (locale === 'fr') {
+    if (!cache.fr) {
+      cache.fr = buildBienvenidaCopy('fr');
+    }
+    return cache.fr;
+  }
   if (!cache[locale]) {
     cache[locale] = buildBienvenidaCopy(locale);
   }
-  return withFrenchUrlFallback(requestedLocale, cache[locale]!);
+  return cache[locale]!;
 }

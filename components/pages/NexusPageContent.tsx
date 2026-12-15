@@ -14,10 +14,18 @@ import NexusNav from '@/components/nexus/NexusNav';
 import NexusWorld from '@/components/nexus/NexusWorld';
 import '@/styles/pages/home-landing-final.css';
 import '@/styles/components/nexus.css';
+import '@/styles/components/resources-crisis.css';
 
 type NexusPageContentProps = {
   locale: Locale;
 };
+
+function nexusDeveloperLabel(locale: Locale): string {
+  if (locale === 'fr') return 'accès développeurs';
+  if (locale === 'en') return 'Developer sign-in';
+  if (locale === 'pt') return 'Acesso de desenvolvedores';
+  return 'ingreso desarrolladores';
+}
 
 const CONTRACT = `THESIS: Anto's intelligence as continuity, told in type on a flat carbon page.
 OWN-WORLD: Carbon #101216, system sans, solid periwinkle. No particle field, no teal, no navy wash.
@@ -62,7 +70,25 @@ export default function NexusPageContent({ locale }: NexusPageContentProps) {
                   {copy.trust.items.map((item) => (
                     <li key={item.id} className="nexus-trust__item">
                       <h3 className="nexus-trust__heading">{item.title}</h3>
-                      <p className="nexus-trust__body">{item.body}</p>
+                      <p className="nexus-trust__body">
+                        {item.body}
+                        {item.crisisLinkHref && item.crisisLinkLabel ? (
+                          <>
+                            {' '}
+                            <a
+                              href={item.crisisLinkHref}
+                              className="resources-crisis__link"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {item.crisisLinkLabel}
+                              {item.crisisExternalHint ? (
+                                <span className="visually-hidden"> ({item.crisisExternalHint})</span>
+                              ) : null}
+                            </a>
+                          </>
+                        ) : null}
+                      </p>
                       <Link href={item.href} className="nexus-trust__link">
                         {item.linkLabel}
                       </Link>
@@ -77,7 +103,7 @@ export default function NexusPageContent({ locale }: NexusPageContentProps) {
           locale={locale}
           switchPath="/nexus"
           developerHref={localePath(locale, '/nexus/ingreso')}
-          developerLabel="ingreso desarrolladores"
+          developerLabel={nexusDeveloperLabel(locale)}
         />
         <CookieConsent
           compact

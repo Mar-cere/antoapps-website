@@ -1,8 +1,8 @@
-import type { CopyLocale, Locale } from '@/lib/i18n/config';
+import type { Locale } from '@/lib/i18n/config';
 import { getBienvenidaCopy } from '@/lib/i18n/copy/bienvenida';
 import { BIENVENIDA_VARIANTS } from '@/lib/bienvenida/parse-variant';
 
-const LOCALES: readonly CopyLocale[] = ['es', 'en', 'pt'];
+const LOCALES: readonly Locale[] = ['es', 'en', 'pt', 'fr'];
 const VARIANTS = BIENVENIDA_VARIANTS;
 
 const PLACEHOLDER_AUTHORS = /usuario de app store|app store user/i;
@@ -93,6 +93,34 @@ export function assertBienvenidaCopyInvariants(): string[] {
       }
       if (!copy.meta.ogHeadline.trim()) {
         errors.push(`${tag} meta.ogHeadline vazio`);
+      }
+    }
+
+    if (locale === 'fr') {
+      if (!/anxiété/i.test(copy.meta.description)) {
+        errors.push(`${tag} meta.description doit mentionner anxiété`);
+      }
+      if (!copy.meta.ogHeadline.trim()) {
+        errors.push(`${tag} meta.ogHeadline vide`);
+      }
+
+      const surface = JSON.stringify(copy);
+      for (const word of ['thérapie', 'traitement', 'diagnostic'] as const) {
+        const re = new RegExp(word, 'gi');
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(surface)) !== null) {
+          const start = Math.max(0, match.index - 48);
+          const window = surface.slice(start, match.index + word.length + 8).toLowerCase();
+          const negated =
+            /pas (un |de )?/.test(window) ||
+            /n['’]est pas/.test(window) ||
+            /n['’]établit pas/.test(window) ||
+            /ne remplace pas/.test(window);
+          if (!negated) {
+            errors.push(`${tag} bienvenida no debe prometer «${word}» sin negación`);
+            break;
+          }
+        }
       }
     }
 
