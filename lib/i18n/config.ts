@@ -1,7 +1,9 @@
 export type Locale = 'es' | 'en' | 'pt' | 'fr';
 
 /**
- * Locales con copy publicado. `fr` cae a inglés hasta F2–F4.
+ * Locales del Record tipado legado. `fr` tiene copy propio en getters
+ * (`locale === 'fr'`) para home, legales, producto, recursos y guías;
+ * `resolveCopyLocale` aún mapea fr→en donde quede fallback residual.
  * Usar en `Record<CopyLocale, …>` y en getters vía `resolveCopyLocale`.
  */
 export type CopyLocale = 'es' | 'en' | 'pt';
@@ -18,9 +20,9 @@ export const INDEXABLE_LOCALES: Locale[] = ['es', 'en', 'pt'];
 
 /**
  * Cuando es true, `/fr` entra en hreflang/sitemap y el selector muestra FR.
- * Mantener en false hasta que F2–F4 publiquen copy francés.
+ * Copy fr de home, legales, producto, recursos y guías ya publicado.
  */
-export const FR_PUBLISHED = false;
+export const FR_PUBLISHED = true;
 
 const LOCALE_PREFIX: Record<Exclude<Locale, 'es'>, string> = {
   en: '/en',
@@ -36,7 +38,10 @@ export function isLegalLocale(value: string): value is LegalLocale {
   return isLocale(value);
 }
 
-/** Copy publicado para `locale`; `fr` → `en` hasta F2–F4. */
+/**
+ * Copy tipado en `CopyLocale` para `locale`.
+ * Preferir `locale === 'fr'` + copy fr propio en superficies ya traducidas.
+ */
 export function resolveCopyLocale(locale: Locale): CopyLocale {
   return locale === 'fr' ? 'en' : locale;
 }
