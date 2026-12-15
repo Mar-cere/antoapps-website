@@ -188,7 +188,7 @@ function absoluteUrl(locale: Locale, logicalPath: string): string {
 }
 
 function cleanGuideTitle(title: string): string {
-  return title.replace(/\s*\|\s*(Guía\s+)?Anto.*$/i, '').trim();
+  return title.replace(/\s*\|\s*(Guía\s+|Guide\s+|Guia\s+)?Anto.*$/i, '').trim();
 }
 
 function formatPricingBlock(locale: Locale): string[] {
@@ -242,7 +242,10 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
   const { hero } = getResourcesPageCopy(locale);
 
   const entryLines = FEATURED_GUIDE_SLUGS.map((slug) => {
-    const label = FEATURED_HUMAN_LABELS[resolveCopyLocale(locale)][slug];
+    const label =
+      locale === 'fr'
+        ? FEATURED_HUMAN_LABELS.fr[slug]
+        : FEATURED_HUMAN_LABELS[resolveCopyLocale(locale)][slug];
     const url = absoluteUrl(locale, `/recursos/${slug}`);
     return `- [${label}](${url})`;
   });
@@ -251,18 +254,21 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
     labelEs: string;
     labelEn: string;
     labelPt: string;
+    labelFr: string;
     slugs: readonly PsychoeducationSlug[];
   }[] = [
     {
       labelEs: 'Ansiedad (incluida la social) / crisis / grounding',
       labelEn: 'Anxiety (including social) / crisis / grounding',
       labelPt: 'Ansiedade (inclusive a social) / crise / grounding',
+      labelFr: 'Anxiété (y compris sociale) / crise / grounding',
       slugs: ['grounding-ansiedad-crisis', 'ansiedad-y-preocupacion', 'estres-y-carga'],
     },
     {
       labelEs: 'TCC / distorsiones (breve + mapa: niveles y experimentos) / ABC',
       labelEn: 'CBT / distortions (brief + map: levels and experiments) / ABC',
       labelPt: 'TCC / distorções (breve + mapa: níveis e experimentos) / ABC',
+      labelFr: 'TCC / distortions (bref + carte : niveaux et expériences) / ABC',
       slugs: [
         'que-es-tcc',
         'distorsiones-cognitivas',
@@ -274,6 +280,7 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
       labelEs: 'Sueño (breve + mapa: ciclo, higiene, TCC-I) / regulación / mindfulness',
       labelEn: 'Sleep (brief + map: cycle, hygiene, CBT-I) / regulation / mindfulness',
       labelPt: 'Sono (breve + mapa: ciclo, higiene, TCC-I) / regulação / mindfulness',
+      labelFr: 'Sommeil (bref + carte : cycle, hygiène, TCC-I) / régulation / mindfulness',
       slugs: [
         'higiene-sueno-salud-mental',
         'mapa-sueno-e-insomnio',
@@ -286,12 +293,14 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
       labelEs: 'Ánimo / depresión / activación',
       labelEn: 'Mood / depression / activation',
       labelPt: 'Humor / depressão / ativação',
+      labelFr: 'Humeur / dépression / activation',
       slugs: ['depresion-guia-breve', 'activacion-conductual', 'agotamiento-y-burnout'],
     },
     {
       labelEs: 'Chequeos de ánimo / protocolos (TOC, trauma, ira, duelo)',
       labelEn: 'Mood checks / protocols (OCD, trauma, anger, grief)',
       labelPt: 'Cheques de humor / protocolos (TOC, trauma, raiva, luto)',
+      labelFr: 'Check-ins d’humeur / protocoles (TOC, trauma, colère, deuil)',
       slugs: [
         'escalas-phq9-gad7',
         'toc-y-erp',
@@ -303,7 +312,7 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
   ];
 
   const topicLines = topicGroups.flatMap((group) => {
-    const label = t(locale, group.labelEs, group.labelEn, group.labelPt);
+    const label = t(locale, group.labelEs, group.labelEn, group.labelPt, group.labelFr);
     const urls = group.slugs
       .map((slug) => absoluteUrl(locale, `/recursos/${slug}`))
       .join(', ');
@@ -315,22 +324,36 @@ function formatResourcesDiscoveryBlock(locale: Locale): string[] {
       locale,
       '### Recursos — puntos de entrada (intención humana)',
       '### Resources — entry points (human intent)',
-      '### Recursos — pontos de entrada (intenção humana)'
+      '### Recursos — pontos de entrada (intenção humana)',
+      '### Ressources — points d’entrée (intention humaine)'
     ),
     `- Hub: ${hubUrl}`,
-    `- ${t(locale, 'Orientación', 'Orientation', 'Orientação')}: ${hero.seoIntro}`,
+    `- ${t(locale, 'Orientación', 'Orientation', 'Orientação', 'Orientation')}: ${hero.seoIntro}`,
     '',
-    t(locale, '**Empieza por aquí:**', '**Start here:**', '**Comece por aqui:**'),
+    t(
+      locale,
+      '**Empieza por aquí:**',
+      '**Start here:**',
+      '**Comece por aqui:**',
+      '**Commence par ici :**'
+    ),
     ...entryLines,
     '',
-    t(locale, '**Índice temático → URLs:**', '**Topic index → URLs:**', '**Índice temático → URLs:**'),
+    t(
+      locale,
+      '**Índice temático → URLs:**',
+      '**Topic index → URLs:**',
+      '**Índice temático → URLs:**',
+      '**Index thématique → URLs :**'
+    ),
     ...topicLines,
     '',
     t(
       locale,
       '**Sobre Anto (mismo hub):** app, seguridad, investigación, changelog, FAQ — ver páginas del sitio.',
       '**About Anto (same hub):** app, safety, research, changelog, FAQ — see site pages.',
-      '**Sobre a Anto (mesmo hub):** app, segurança, pesquisa, changelog, FAQ — veja as páginas do site.'
+      '**Sobre a Anto (mesmo hub):** app, segurança, pesquisa, changelog, FAQ — veja as páginas do site.',
+      '**À propos d’anto (même hub) :** app, sécurité, recherche, changelog, FAQ — voir les pages du site.'
     ),
     '',
   ];
@@ -353,17 +376,17 @@ function formatGuideEntry(locale: Locale, guide: PsychoeducationGuide): string[]
   const lines = [
     `### ${title}`,
     `- URL: ${url}`,
-    `- ${t(locale, 'Formato', 'Format', 'Formato')}: ${
+    `- ${t(locale, 'Formato', 'Format', 'Formato', 'Format')}: ${
       guide.layout === 'dossier'
-        ? t(locale, 'mapa', 'map', 'mapa')
+        ? t(locale, 'mapa', 'map', 'mapa', 'carte')
         : guide.layout === 'brief'
-          ? t(locale, 'guía breve', 'brief guide', 'guia breve')
-          : t(locale, 'guía', 'guide', 'guia')
+          ? t(locale, 'guía breve', 'brief guide', 'guia breve', 'guide bref')
+          : t(locale, 'guía', 'guide', 'guia', 'guide')
     }`,
-    `- ${t(locale, 'Tiempo de lectura', 'Reading time', 'Tempo de leitura')}: ~${guide.readingMinutes} min`,
-    `- ${t(locale, 'Resumen', 'Summary', 'Resumo')}: ${guide.hero.subtitle}`,
-    `- ${t(locale, 'Descripción', 'Description', 'Descrição')}: ${guide.meta.description}`,
-    `- ${t(locale, 'Temas cubiertos', 'Topics covered', 'Temas cobertos')}: ${topics}`,
+    `- ${t(locale, 'Tiempo de lectura', 'Reading time', 'Tempo de leitura', 'Temps de lecture')}: ~${guide.readingMinutes} min`,
+    `- ${t(locale, 'Resumen', 'Summary', 'Resumo', 'Résumé')}: ${guide.hero.subtitle}`,
+    `- ${t(locale, 'Descripción', 'Description', 'Descrição', 'Description')}: ${guide.meta.description}`,
+    `- ${t(locale, 'Temas cubiertos', 'Topics covered', 'Temas cobertos', 'Thèmes couverts')}: ${topics}`,
   ];
 
   if (guide.meta.keywords) {
@@ -371,16 +394,20 @@ function formatGuideEntry(locale: Locale, guide: PsychoeducationGuide): string[]
   }
 
   if (guide.pullQuote) {
-    lines.push(`- ${t(locale, 'Cita clave', 'Key line', 'Frase-chave')}: ${guide.pullQuote}`);
+    lines.push(
+      `- ${t(locale, 'Cita clave', 'Key line', 'Frase-chave', 'Citation clé')}: ${guide.pullQuote}`
+    );
   }
 
   if (guide.figure) {
     const img = guide.figure.src.startsWith('http')
       ? guide.figure.src
       : `${SITE_ORIGIN}${guide.figure.src}`;
-    lines.push(`- ${t(locale, 'Imagen', 'Image', 'Imagem')}: ${img}`);
+    lines.push(`- ${t(locale, 'Imagen', 'Image', 'Imagem', 'Image')}: ${img}`);
     if (guide.figure.caption) {
-      lines.push(`- ${t(locale, 'Pie de foto', 'Caption', 'Legenda')}: ${guide.figure.caption}`);
+      lines.push(
+        `- ${t(locale, 'Pie de foto', 'Caption', 'Legenda', 'Légende')}: ${guide.figure.caption}`
+      );
     }
   }
 
@@ -394,19 +421,19 @@ function formatGuideEntry(locale: Locale, guide: PsychoeducationGuide): string[]
       ? companionLink.href
       : absoluteUrl(locale, companionLink.href);
     lines.push(
-      `- ${t(locale, 'Hermana / lectura relacionada', 'Companion / related reading', 'Irmã / leitura relacionada')}: [${companionLink.label}](${companionUrl})`
+      `- ${t(locale, 'Hermana / lectura relacionada', 'Companion / related reading', 'Irmã / leitura relacionada', 'Sœur / lecture liée')}: [${companionLink.label}](${companionUrl})`
     );
   }
 
   if (guide.howTo) {
     lines.push(
-      `- HowTo: ${guide.howTo.name} (${guide.howTo.steps.length} ${t(locale, 'pasos', 'steps', 'passos')})`
+      `- HowTo: ${guide.howTo.name} (${guide.howTo.steps.length} ${t(locale, 'pasos', 'steps', 'passos', 'étapes')})`
     );
   }
 
   if (guide.productMoment) {
     lines.push(
-      `- ${t(locale, 'Momento de producto', 'Product moment', 'Momento do produto')}: ${guide.productMoment.title} — ${guide.productMoment.body}`
+      `- ${t(locale, 'Momento de producto', 'Product moment', 'Momento do produto', 'Moment produit')}: ${guide.productMoment.title} — ${guide.productMoment.body}`
     );
     for (const message of guide.productMoment.chat.messages) {
       const who = message.role === 'user' ? t(locale, 'Usuario', 'User', 'Usuário') : 'Anto';
@@ -776,8 +803,8 @@ export function buildLlmsTxt(): string {
     '',
     `## Indexación / Indexing summary`,
     '',
-    `- Site pages / Páginas del sitio / Páginas do site: ${INDEXABLE_ROUTES.length} logical routes × 3 locales = ${INDEXABLE_ROUTES.length * 3} URLs`,
-    `- Psychoeducation / Psicoeducación / Psicoeducação: ${PSYCHOEDUCATION_SLUGS.length} guides × 3 locales = ${PSYCHOEDUCATION_SLUGS.length * 3} URLs`,
+    `- Site pages / Páginas del sitio / Páginas do site: ${INDEXABLE_ROUTES.length} logical routes × ${FR_PUBLISHED ? 4 : 3} locales = ${INDEXABLE_ROUTES.length * (FR_PUBLISHED ? 4 : 3)} URLs`,
+    `- Psychoeducation / Psicoeducación / Psicoeducação: ${PSYCHOEDUCATION_SLUGS.length} guides × ${FR_PUBLISHED ? 4 : 3} locales = ${PSYCHOEDUCATION_SLUGS.length * (FR_PUBLISHED ? 4 : 3)} URLs`,
     `- Total sitemap: ${sitemapCount} URLs`,
     `- AI discovery: ${SITE_ORIGIN}/llms.txt · ${SITE_ORIGIN}/llms-full.txt`,
     '',

@@ -50,7 +50,7 @@ type GuideUiCopy = {
   guideKindBrief: string;
 };
 
-const uiCopy: Record<CopyLocale, GuideUiCopy> = {
+const uiCopy: Record<CopyLocale | 'fr', GuideUiCopy> = {
   es: {
     resourcesLabel: 'Recursos',
     resourcesHref: '/recursos',
@@ -108,7 +108,30 @@ const uiCopy: Record<CopyLocale, GuideUiCopy> = {
     guideKindDossier: 'Mapa',
     guideKindBrief: 'Guia breve',
   },
+  fr: {
+    resourcesLabel: 'Ressources',
+    resourcesHref: '/recursos',
+    homeLabel: 'Accueil',
+    readingTime: (m) => `${m} min de lecture`,
+    relatedTitle: 'Guides liés',
+    disclaimerLabel: 'Avis',
+    backToLibrary: 'Retour aux ressources',
+    crumbAria: 'Fil d’Ariane',
+    externalLinkHint: 'S’ouvre dans un nouvel onglet',
+    mapIndexLabel: 'Carte',
+    mapIndexAria: 'Index de la carte',
+    mapIndexToggle: 'Voir la carte',
+    refsExpandHint: 'Afficher',
+    refsCollapseHint: 'Masquer',
+    guideKindDefault: 'Guide',
+    guideKindDossier: 'Carte',
+    guideKindBrief: 'Guide bref',
+  },
 };
+
+function guideUiLocale(locale: Locale): CopyLocale | 'fr' {
+  return locale === 'fr' ? 'fr' : resolveCopyLocale(locale);
+}
 
 function resolveGuideHref(locale: Locale, href: string, external?: boolean): string {
   if (external || href.startsWith('http://') || href.startsWith('https://')) {
@@ -240,11 +263,13 @@ function GuideSectionStack({
               <ul
                 className="psycho-guide__product-suggestions-list"
                 aria-label={
-                  resolveCopyLocale(locale) === 'en'
-                    ? 'Example phrases shown in the app'
-                    : resolveCopyLocale(locale) === 'pt'
-                      ? 'Exemplos de frases no app'
-                      : 'Ejemplos de frases en la app'
+                  locale === 'fr'
+                    ? 'Exemples de phrases dans l’app'
+                    : resolveCopyLocale(locale) === 'en'
+                      ? 'Example phrases shown in the app'
+                      : resolveCopyLocale(locale) === 'pt'
+                        ? 'Exemplos de frases no app'
+                        : 'Ejemplos de frases en la app'
                 }
               >
                 {productMoment.suggestions.map((suggestion) => (
@@ -266,7 +291,7 @@ export default function PsychoeducationGuidePageContent({
   slug,
   guide,
 }: PsychoeducationGuidePageContentProps) {
-  const ui = uiCopy[resolveCopyLocale(locale)];
+  const ui = uiCopy[guideUiLocale(locale)];
   const crisisLines = getResourcesPageCopy(locale).crisis;
   const articlePath = `/recursos/${slug}`;
   const resourcesHref = localePath(locale, ui.resourcesHref);
@@ -383,13 +408,23 @@ export default function PsychoeducationGuidePageContent({
         <HomeMinimalNav
           locale={locale}
           ctaHref={localePath(locale, '/bienvenida')}
-          ctaLabel={resolveCopyLocale(locale) === 'en' ? 'Support' : resolveCopyLocale(locale) === 'pt' ? 'Apoio' : 'Apoyo'}
+          ctaLabel={
+            locale === 'fr'
+              ? 'Soutien'
+              : resolveCopyLocale(locale) === 'en'
+                ? 'Support'
+                : resolveCopyLocale(locale) === 'pt'
+                  ? 'Apoio'
+                  : 'Apoyo'
+          }
           ctaAria={
-            resolveCopyLocale(locale) === 'en'
-              ? 'Continue to Anto support'
-              : resolveCopyLocale(locale) === 'pt'
-                ? 'Continuar para o apoio na Anto'
-                : 'Continuar al apoyo en Anto'
+            locale === 'fr'
+              ? 'Continuer vers le soutien anto'
+              : resolveCopyLocale(locale) === 'en'
+                ? 'Continue to Anto support'
+                : resolveCopyLocale(locale) === 'pt'
+                  ? 'Continuar para o apoio na Anto'
+                  : 'Continuar al apoyo en Anto'
           }
         />
         <main

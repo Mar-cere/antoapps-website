@@ -11,4 +11,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`OK: invariantes de psicoeducación (es + en, ${PSYCHOEDUCATION_SLUGS.length} guías).`);
+console.log(
+  `OK: invariantes de psicoeducación (es + en + pt + fr, ${PSYCHOEDUCATION_SLUGS.length} guías).`
+);

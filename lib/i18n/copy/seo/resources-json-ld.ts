@@ -17,7 +17,8 @@ function schemaInLanguage(locale: Locale): 'en' | 'es' | 'pt-BR' | 'fr' {
   return 'es';
 }
 
-function locText(locale: Locale, en: string, pt: string, es: string): string {
+function locText(locale: Locale, en: string, pt: string, es: string, fr?: string): string {
+  if (locale === 'fr') return fr ?? en;
   const contentLocale = resolveCopyLocale(locale);
   if (contentLocale === 'en') return en;
   if (contentLocale === 'pt') return pt;
@@ -61,7 +62,8 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
             locale,
             'Morning light on an empty chair by the window',
             'Luz da manhã sobre uma cadeira vazia junto à janela',
-            'Luz de mañana sobre una silla vacía junto a la ventana'
+            'Luz de mañana sobre una silla vacía junto a la ventana',
+            'Lumière du matin sur une chaise vide près de la fenêtre'
           ),
         },
         datePublished: RESOURCES_COLLECTION_DATE_PUBLISHED,
@@ -74,7 +76,13 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
         about: [
           {
             '@type': 'Thing',
-            name: locText(locale, 'Anxiety psychoeducation', 'Psicoeducação sobre ansiedade', 'Psicoeducación sobre ansiedad'),
+            name: locText(
+              locale,
+              'Anxiety psychoeducation',
+              'Psicoeducação sobre ansiedade',
+              'Psicoeducación sobre ansiedad',
+              'Psychoéducation sur l’anxiété'
+            ),
           },
           {
             '@type': 'Thing',
@@ -82,7 +90,8 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
               locale,
               'Grounding and sensory regulation (5-4-3-2-1)',
               'Grounding e regulação sensorial (5-4-3-2-1)',
-              'Grounding y regulación sensorial (5-4-3-2-1)'
+              'Grounding y regulación sensorial (5-4-3-2-1)',
+              'Grounding et régulation sensorielle (5-4-3-2-1)'
             ),
           },
           {
@@ -91,20 +100,39 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
               locale,
               'Cognitive behavioural therapy (CBT)',
               'Terapia cognitivo-comportamental (TCC)',
-              'Terapia cognitivo-conductual (TCC)'
+              'Terapia cognitivo-conductual (TCC)',
+              'Thérapie cognitivo-comportementale (TCC)'
             ),
           },
           {
             '@type': 'Thing',
-            name: locText(locale, 'Cognitive distortions', 'Distorções cognitivas', 'Distorsiones cognitivas'),
+            name: locText(
+              locale,
+              'Cognitive distortions',
+              'Distorções cognitivas',
+              'Distorsiones cognitivas',
+              'Distortions cognitives'
+            ),
           },
           {
             '@type': 'Thing',
-            name: locText(locale, 'Cognitive restructuring', 'Reestruturação cognitiva', 'Reestructuración cognitiva'),
+            name: locText(
+              locale,
+              'Cognitive restructuring',
+              'Reestruturação cognitiva',
+              'Reestructuración cognitiva',
+              'Restructuration cognitive'
+            ),
           },
           {
             '@type': 'Thing',
-            name: locText(locale, 'Behavioural experiments', 'Experimentos comportamentais', 'Experimentos conductuales'),
+            name: locText(
+              locale,
+              'Behavioural experiments',
+              'Experimentos comportamentais',
+              'Experimentos conductuales',
+              'Expériences comportementales'
+            ),
           },
           {
             '@type': 'Thing',
@@ -112,7 +140,8 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
               locale,
               'Sleep and insomnia psychoeducation',
               'Psicoeducação sobre sono e insônia',
-              'Psicoeducación sobre sueño e insomnio'
+              'Psicoeducación sobre sueño e insomnio',
+              'Psychoéducation sur le sommeil et l’insomnie'
             ),
           },
           {
@@ -121,7 +150,8 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
               locale,
               'Emotional support education',
               'Educação em acompanhamento emocional',
-              'Educación en acompañamiento emocional'
+              'Educación en acompañamiento emocional',
+              'Éducation à l’accompagnement émotionnel'
             ),
           },
         ],
@@ -145,7 +175,8 @@ export function getResourcesCollectionJsonLd(locale: Locale) {
           locale,
           'Anto psychoeducation guides',
           'Guias de psicoeducação da Anto',
-          'Guías de psicoeducación de Anto'
+          'Guías de psicoeducación de Anto',
+          'Guides de psychoéducation d’anto'
         ),
         numberOfItems: guides.length,
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
@@ -181,8 +212,8 @@ export function getGuideBreadcrumbJsonLd(
   const articleUrl = siteUrl(locale, path);
   const hubUrl = siteUrl(locale, RESOURCES_PATH);
   const homeUrl = siteUrl(locale, '/');
-  const homeLabel = locText(locale, 'Home', 'Início', 'Inicio');
-  const hubLabel = locText(locale, 'Resources', 'Recursos', 'Recursos');
+  const homeLabel = locText(locale, 'Home', 'Início', 'Inicio', 'Accueil');
+  const hubLabel = locText(locale, 'Resources', 'Recursos', 'Recursos', 'Ressources');
 
   return {
     '@type': 'BreadcrumbList',

@@ -17,9 +17,10 @@ type ArticleJsonLdProps = {
 export function getArticleJsonLd(locale: Locale, path: string, guide: PsychoeducationGuide) {
   const url = siteUrl(locale, path);
   const hubUrl = siteUrl(locale, '/recursos');
-  const isEn = resolveCopyLocale(locale) === 'en';
-  const isPt = resolveCopyLocale(locale) === 'pt';
-  const inLanguage = isEn ? 'en' : isPt ? 'pt-BR' : 'es';
+  const isFr = locale === 'fr';
+  const isEn = !isFr && resolveCopyLocale(locale) === 'en';
+  const isPt = !isFr && resolveCopyLocale(locale) === 'pt';
+  const inLanguage = isFr ? 'fr' : isEn ? 'en' : isPt ? 'pt-BR' : 'es';
   const bodyText = guide.sections
     .flatMap((section) => [
       ...(section.paragraphs ?? []),
@@ -51,9 +52,11 @@ export function getArticleJsonLd(locale: Locale, path: string, guide: Psychoeduc
       '@type': 'Thing',
       name: isEn
         ? 'Mental health psychoeducation'
-        : isPt
-          ? 'Psicoeducação em saúde mental'
-          : 'Psicoeducación en salud mental',
+        : isFr
+          ? 'Psychoéducation en santé mentale'
+          : isPt
+            ? 'Psicoeducação em saúde mental'
+            : 'Psicoeducación en salud mental',
     },
     ...topicNames.slice(0, 6).map((name) => ({
       '@type': 'Thing',
@@ -79,18 +82,28 @@ export function getArticleJsonLd(locale: Locale, path: string, guide: Psychoeduc
     articleSection: guide.layout === 'dossier'
       ? isEn
         ? 'Clinical map'
-        : isPt
-          ? 'Mapa clínico'
-          : 'Mapa clínico'
+        : isFr
+          ? 'Carte clinique'
+          : isPt
+            ? 'Mapa clínico'
+            : 'Mapa clínico'
       : isEn
         ? 'Brief guide'
-        : isPt
-          ? 'Guia breve'
-          : 'Guía breve',
+        : isFr
+          ? 'Guide bref'
+          : isPt
+            ? 'Guia breve'
+            : 'Guía breve',
     isPartOf: {
       '@type': 'CollectionPage',
       '@id': `${hubUrl}#collection`,
-      name: isEn ? 'Anto resources' : isPt ? 'Recursos Anto' : 'Recursos Anto',
+      name: isEn
+        ? 'Anto resources'
+        : isFr
+          ? 'Ressources anto'
+          : isPt
+            ? 'Recursos Anto'
+            : 'Recursos Anto',
       url: hubUrl,
     },
     author: {
@@ -111,7 +124,13 @@ export function getArticleJsonLd(locale: Locale, path: string, guide: Psychoeduc
     about,
     keywords,
     isAccessibleForFree: true,
-    educationalUse: isEn ? 'Psychoeducation' : isPt ? 'Psicoeducação' : 'Psicoeducación',
+    educationalUse: isEn
+      ? 'Psychoeducation'
+      : isFr
+        ? 'Psychoéducation'
+        : isPt
+          ? 'Psicoeducação'
+          : 'Psicoeducación',
   };
 
   if (imageUrl && guide.figure) {
