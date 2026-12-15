@@ -1127,7 +1127,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Autocompassion : définition et exercices brefs | Anto',
       description:
-        'Autocompassion : ce que c’est, pourquoi ce n’est pas de l’indulgence, et un exercice bref pour les moments difficiles. Psychoéducation ; ne remplace pas un suivi professionnel.',
+        'Autocompassion : ce que c’est, pourquoi ce n’est pas de l’indulgence, et un exercice bref. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Guide d’autocompassion',
       openGraphDescription:
         'Apprends à te traiter avec le même soin que tu offrirais à quelqu’un que tu aimes.',
@@ -1177,7 +1177,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Hygiène du sommeil : si tu n’arrives pas à dormir | Anto',
       description:
-        'Quand tu n’arrives pas à dormir : pourquoi la nuit amplifie la rumination, habitudes de repos et un rituel si l’esprit ne lâche pas. Ne remplace pas un suivi professionnel.',
+        'Quand tu n’arrives pas à dormir : rumination nocturne, habitudes de repos et un rituel court. Ne remplace pas un suivi.',
       openGraphTitle: 'Quand tu n’arrives pas à dormir — guide bref',
       openGraphDescription:
         'Le lit allumé à 3 h : lien sommeil–humeur, habitudes utiles et un rituel court quand l’esprit ne lâche pas.',
@@ -1338,7 +1338,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Insomnie et sommeil : le cycle qui le maintient | Anto',
       description:
-        'Carte du sommeil et de l’insomnie : le cycle qui le maintient, limites de l’hygiène du sommeil, contrôle des stimuli et quand demander une évaluation. N’établit pas de diagnostic.',
+        'Carte sommeil et insomnie : cycle de maintien, limites de l’hygiène, contrôle des stimuli et quand évaluer. N’établit pas de diagnostic.',
       openGraphTitle: 'Sommeil et insomnie — carte complète',
       openGraphDescription:
         'Au-delà d’une mauvaise nuit : ce qui soutient l’insomnie, jusqu’où va l’hygiène et ce qu’inclut souvent la TCC-I.',
@@ -1569,7 +1569,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Mindfulness : guide bref pour commencer | Anto',
       description:
-        'Mindfulness pour commencer : ce que c’est, mythes fréquents et exercices de 3 à 5 minutes, sans vider l’esprit. Psychoéducation ; ne remplace pas un suivi professionnel.',
+        'Mindfulness pour commencer : ce que c’est et exercices de 3 à 5 minutes. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Mindfulness — guide pour commencer',
       openGraphDescription:
         'Attention pleine sans mysticisme : exercices courts pour calmer le système nerveux.',

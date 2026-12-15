@@ -1,17 +1,13 @@
 import type { PsychoeducationGuide, PsychoeducationSlug } from './types';
 import { guidesPartA } from './fr-part-a';
-import { guidesMidFr } from './fr-mid-guides';
-import { guidesSleepMapFr } from './fr-sleep-map';
 import { guidesPartB } from './fr-part-b';
 
 /**
  * Copy FR de las 20 guías `/recursos/[slug]`.
- * Fuentes parciales: fr-part-a, fr-mid-guides, fr-sleep-map, fr-part-b.
+ * Fuentes: fr-part-a (10) + fr-part-b (10).
  */
 const guides: Record<PsychoeducationSlug, PsychoeducationGuide> = {
   ...(guidesPartA as Record<string, PsychoeducationGuide>),
-  ...(guidesMidFr as Record<string, PsychoeducationGuide>),
-  ...(guidesSleepMapFr as Record<string, PsychoeducationGuide>),
   ...(guidesPartB as Record<string, PsychoeducationGuide>),
 } as Record<PsychoeducationSlug, PsychoeducationGuide>;
 
