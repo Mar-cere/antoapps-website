@@ -67,11 +67,13 @@ export default function ResourcesPageContent({ locale }: ResourcesPageContentPro
                     <Image
                       src={getEditorialImagePath('morningPause')}
                       alt={
-                        resolveCopyLocale(locale) === 'en'
-                          ? 'Morning light on an empty chair by the window'
-                          : resolveCopyLocale(locale) === 'pt'
-                            ? 'Luz da manhã sobre uma cadeira vazia junto à janela'
-                            : 'Luz de mañana sobre una silla vacía junto a la ventana'
+                        locale === 'fr'
+                          ? 'Lumière du matin sur une chaise vide près de la fenêtre'
+                          : resolveCopyLocale(locale) === 'en'
+                            ? 'Morning light on an empty chair by the window'
+                            : resolveCopyLocale(locale) === 'pt'
+                              ? 'Luz da manhã sobre uma cadeira vazia junto à janela'
+                              : 'Luz de mañana sobre una silla vacía junto a la ventana'
                       }
                       width={1536}
                       height={1024}

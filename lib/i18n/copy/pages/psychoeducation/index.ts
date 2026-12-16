@@ -2,6 +2,7 @@ import type { Locale } from '@/lib/i18n/config';
 import { resolveCopyLocale, localePath } from '@/lib/i18n/config';
 import { getPsychoeducationGuideEn } from './en';
 import { getPsychoeducationGuideEs } from './es';
+import { getPsychoeducationGuideFr } from './fr';
 import { getPsychoeducationGuidePt } from './pt';
 import {
   PSYCHOEDUCATION_SLUGS,
@@ -27,6 +28,7 @@ export function getPsychoeducationGuide(
   if (!isPsychoeducationSlug(slug)) {
     return undefined;
   }
+  if (locale === 'fr') return getPsychoeducationGuideFr(slug);
   const copyLocale = resolveCopyLocale(locale);
   if (copyLocale === 'en') return getPsychoeducationGuideEn(slug);
   if (copyLocale === 'pt') return getPsychoeducationGuidePt(slug);

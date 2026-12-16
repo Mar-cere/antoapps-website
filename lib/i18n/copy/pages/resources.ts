@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { APP_VERSION_LABEL } from '@/lib/app-version';
-import { resolveCopyLocale, withFrenchUrlFallback, localePath, type CopyLocale, type Locale } from '@/lib/i18n/config';
+import { resolveCopyLocale, localePath, type CopyLocale, type Locale } from '@/lib/i18n/config';
 import { buildLocalizedPageMetadata } from '@/lib/i18n/metadata';
 import {
   PSYCHOEDUCATION_SLUGS,
@@ -89,9 +89,11 @@ function hubBlurb(text: string): string {
     .replace(/\s*Psicoeducación[^.]*\.?/gi, '')
     .replace(/\s*Psychoeducation[^.]*\.?/gi, '')
     .replace(/\s*Psicoeducação[^.]*\.?/gi, '')
+    .replace(/\s*Psychoéducation[^.]*\.?/gi, '')
     .replace(/\s*no sustituye[^.]*\.?/gi, '')
     .replace(/\s*does not replace[^.]*\.?/gi, '')
     .replace(/\s*não substitui[^.]*\.?/gi, '')
+    .replace(/\s*ne remplace pas[^.]*\.?/gi, '')
     .trim();
 }
 
@@ -108,7 +110,7 @@ function psychoeducationResources(locale: Locale): ResourceItem[] {
 }
 
 export const FEATURED_HUMAN_LABELS: Record<
-  CopyLocale,
+  CopyLocale | 'fr',
   Record<(typeof FEATURED_GUIDE_SLUGS)[number], string>
 > = {
   es: {
@@ -132,16 +134,28 @@ export const FEATURED_HUMAN_LABELS: Record<
     'higiene-sueno-salud-mental': 'Quando você não consegue dormir (sono)',
     'que-es-tcc': 'Pensamentos e emoções (TCC)',
   },
+  fr: {
+    'grounding-ansiedad-crisis': 'Quand l’anxiété monte (grounding)',
+    'escalas-phq9-gad7': 'Comment lire un check-in d’humeur',
+    'distorsiones-cognitivas': 'Pensées en boucle',
+    'higiene-sueno-salud-mental': 'Quand tu n’arrives pas à dormir (sommeil)',
+    'que-es-tcc': 'Pensées et émotions (TCC)',
+  },
 };
 
 /** Puntos de entrada humanos → URL canónica (SEO + agentes IA). */
 export function getResourcesFeaturedEntryPoints(locale: Locale): ResourceFeaturedLink[] {
-  const requestedLocale = locale;
-  locale = resolveCopyLocale(locale);
-  return withFrenchUrlFallback(requestedLocale, FEATURED_GUIDE_SLUGS.map((slug) => ({
-    href: psychoeducationGuidePath(locale, slug),
-    label: FEATURED_HUMAN_LABELS[locale][slug],
-  })));
+  if (locale === 'fr') {
+    return FEATURED_GUIDE_SLUGS.map((slug) => ({
+      href: psychoeducationGuidePath('fr', slug),
+      label: FEATURED_HUMAN_LABELS.fr[slug],
+    }));
+  }
+  const copyLocale = resolveCopyLocale(locale);
+  return FEATURED_GUIDE_SLUGS.map((slug) => ({
+    href: psychoeducationGuidePath(copyLocale, slug),
+    label: FEATURED_HUMAN_LABELS[copyLocale][slug],
+  }));
 }
 
 function featuredLinksForLocale(locale: Locale): ResourceFeaturedLink[] {
@@ -221,6 +235,41 @@ function siteResources(locale: Locale): ResourceItem[] {
     ];
   }
 
+  if (locale === 'fr') {
+    return [
+      {
+        id: 'site-1',
+        title: 'Ce qu’anto est',
+        description: 'Un accompagnement pour quand tout coûte un peu plus.',
+        link: localePath(locale, '/sobre-nosotros'),
+      },
+      {
+        id: 'site-3',
+        title: 'Sécurité et confidentialité',
+        description: 'Pourquoi le fil est lu, comment il voyage, et comment demander l’effacement.',
+        link: localePath(locale, '/seguridad'),
+      },
+      {
+        id: 'site-4',
+        title: 'Preuves qui informent anto',
+        description: 'Littérature de catégorie, pont produit, limites honnêtes et citations APA.',
+        link: localePath(locale, '/investigacion'),
+      },
+      {
+        id: 'site-2',
+        title: 'Historique des versions',
+        description: 'Ce qui a changé dans les versions récentes.',
+        link: localePath(locale, '/changelog'),
+      },
+      {
+        id: 'site-5',
+        title: 'FAQ',
+        description: 'Accompagnement, confidentialité, tarifs et l’essai gratuit.',
+        link: homeFaq,
+      },
+    ];
+  }
+
   return [
     {
       id: 'site-1',
@@ -256,8 +305,16 @@ function siteResources(locale: Locale): ResourceItem[] {
 }
 
 function groupsForLocale(locale: Locale): ResourceGroup[] {
-  const guidesTitle = locale === 'en' ? 'Guides' : locale === 'pt' ? 'Guias' : 'Guías';
-  const antoTitle = locale === 'en' ? 'About Anto' : locale === 'pt' ? 'Sobre a Anto' : 'Sobre Anto';
+  const guidesTitle =
+    locale === 'en' ? 'Guides' : locale === 'pt' ? 'Guias' : locale === 'fr' ? 'Guides' : 'Guías';
+  const antoTitle =
+    locale === 'en'
+      ? 'About Anto'
+      : locale === 'pt'
+        ? 'Sobre a Anto'
+        : locale === 'fr'
+          ? 'À propos d’anto'
+          : 'Sobre Anto';
 
   return [
     {
@@ -362,6 +419,49 @@ function buildResourcesPageCopy(locale: Locale): ResourcesPageCopy {
     };
   }
 
+  if (locale === 'fr') {
+    return {
+      breadcrumbs: {
+        homeLabel: 'Accueil',
+        homeHref: localePath(locale, '/'),
+        currentLabel: 'Ressources',
+      },
+      meta: {
+        title: 'Ressources : guides anxiété, TCC, sommeil et plus | Anto',
+        description:
+          `${PSYCHOEDUCATION_SLUGS.length} guides gratuits : anxiété, TCC, pensées en boucle, sommeil, grounding, dépression et plus, et comment anto fonctionne. N’établit pas de diagnostic.`,
+        openGraphTitle: 'Ressources anto — guides pour l’anxiété et les heures calmes',
+        openGraphDescription:
+          'Commence par l’anxiété, les pensées en boucle, le sommeil ou la TCC. Guides éducatifs courts — pas un diagnostic.',
+        canonicalPath: CANONICAL_PATH,
+      },
+      hero: {
+        title: 'Des guides pour atterrir',
+        subtitle:
+          'Psychoéducation brève sur l’anxiété, les techniques et les patterns — et comment anto fonctionne. Ne remplace pas un suivi professionnel.',
+        seoIntro:
+          'Guides éducatifs sur l’anxiété, la thérapie cognitivo-comportementale (TCC), les pensées en boucle, une carte de comment les pensées s’emmêlent (niveaux, regroupements, petits tests), le grounding, le sommeil, la dépression, la régulation émotionnelle et le burnout. Lecture gratuite. Ils complètent — et n’établissent pas de diagnostic ni ne remplacent — un suivi humain.',
+      },
+      featured: {
+        ariaLabel: 'Commence par ici',
+        links: featuredLinksForLocale(locale),
+      },
+      library: {
+        searchPlaceholder: 'Rechercher…',
+        searchAriaLabel: 'Rechercher des ressources',
+        emptyMessage: 'Rien ne correspond à cette recherche.',
+        viewResourceLabel: 'Lire',
+        groups,
+      },
+      crisis: {
+        text: 'anto n’établit pas de diagnostic et ne remplace pas un suivi professionnel. Si tu es en crise, cherche de l’aide d’urgence dans ton pays.',
+        linkLabel: 'Lignes d’urgence par pays',
+        linkHref: CRISIS_LINES_HREF,
+        externalHint: 'S’ouvre dans un nouvel onglet',
+      },
+    };
+  }
+
   return {
     breadcrumbs: {
       homeLabel: 'Inicio',
@@ -405,14 +505,15 @@ function buildResourcesPageCopy(locale: Locale): ResourcesPageCopy {
 }
 
 export function getResourcesPageCopy(locale: Locale): ResourcesPageCopy {
-  const requestedLocale = locale;
-  locale = resolveCopyLocale(locale);
-  return withFrenchUrlFallback(requestedLocale, buildResourcesPageCopy(locale));
+  if (locale === 'fr') return buildResourcesPageCopy('fr');
+  return buildResourcesPageCopy(resolveCopyLocale(locale));
 }
 
 export function resourcesPageMetadata(locale: Locale): Metadata {
-  // Copy fr pendiente: metadatos en inglés; canonical/robots siguen en `locale`.
-  const { meta } = buildResourcesPageCopy(resolveCopyLocale(locale));
+  const { meta } =
+    locale === 'fr'
+      ? buildResourcesPageCopy('fr')
+      : buildResourcesPageCopy(resolveCopyLocale(locale));
   return buildLocalizedPageMetadata(locale, meta.canonicalPath, {
     title: meta.title,
     description: meta.description,
