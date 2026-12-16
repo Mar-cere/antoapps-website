@@ -31,7 +31,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'TCC : pensées, émotions et comportement | Anto',
       description:
-        'TCC : comment se lient pensée, émotion et comportement, avec un exemple du quotidien. Psychoéducation ; n’établit pas de diagnostic.',
+        'TCC : lien entre pensée, émotion et comportement, avec un exemple du quotidien. Psychoéducation ; n’établit pas de diagnostic. Ne remplace pas un suivi.',
       openGraphTitle: 'Pensées, émotions et ce que tu fais ensuite',
       openGraphDescription:
         'TCC en version brève : ce n’est pas penser positif — c’est regarder l’interprétation et tester un petit pas.',
@@ -195,7 +195,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Distorsions cognitives : exemples et comment les voir | Anto',
       description:
-        'Distorsions cognitives : exemples du quotidien et un exercice court. Ne remplace pas un suivi professionnel.',
+        'Distorsions cognitives : exemples du quotidien (catastrophisme, tout ou rien, lecture de pensées) et un exercice court. Ne remplace pas un suivi pro.',
       openGraphTitle: 'Distorsions cognitives — reconnaître et questionner',
       openGraphDescription:
         'Quand un silence devient un verdict : exemples du quotidien, fait vs histoire, et le chemin vers la carte.',
@@ -392,7 +392,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Carte des distorsions cognitives : niveaux et cycles | Anto',
       description:
-        'Carte des distorsions : niveaux, cycles, expériences comportementales et flèche descendante. N’établit pas de diagnostic.',
+        'Carte des distorsions : niveaux de la pensée, cycles qui les maintiennent, expériences comportementales et flèche descendante. N’établit pas de diagnostic.',
       openGraphTitle: 'Distorsions cognitives — carte complète',
       openGraphDescription:
         'Au-delà d’étiqueter le biais : niveaux cognitifs, maintien, expériences comportementales et profils cliniques.',
@@ -699,7 +699,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Anxiété et préoccupation : carte pour la lire | Anto',
       description:
-        'Anxiété et préoccupation : corps, sécurité, grounding, reporter l’inquiétude et quand demander de l’aide. N’établit pas de diagnostic.',
+        'Anxiété et préoccupation : corps, comportements de sécurité, grounding, reporter l’inquiétude et quand demander de l’aide. N’établit pas de diagnostic.',
       openGraphTitle: 'Anxiété et préoccupation — guide complet',
       openGraphDescription:
         'De l’activation anticipatoire à la carte : symptômes, évitement, interventions fondées sur la TCC et quand demander une évaluation.',
@@ -959,7 +959,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'PHQ-9 et GAD-7 : ce qu’ils mesurent (et pas) | Anto',
       description:
-        'PHQ-9 et GAD-7 : questionnaires brefs d’humeur et d’anxiété, et pourquoi un chiffre n’est qu’une tendance. N’établit pas de diagnostic.',
+        'PHQ-9 et GAD-7 : questionnaires brefs d’humeur et d’anxiété, ce qu’ils demandent et pourquoi un chiffre n’est qu’une tendance. N’établit pas de diagnostic.',
       openGraphTitle: 'Comment lire un check-in d’humeur et d’anxiété',
       openGraphDescription:
         'Dépistage d’humeur et d’anxiété : fourchettes, tendance et pourquoi un chiffre n’est pas un diagnostic.',
@@ -1127,7 +1127,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Autocompassion : définition et exercices brefs | Anto',
       description:
-        'Autocompassion : ce que c’est, pourquoi ce n’est pas de l’indulgence, et un exercice bref. Psychoéducation ; ne remplace pas un suivi.',
+        'Autocompassion : ce que c’est, pourquoi ce n’est pas de l’indulgence, et un exercice bref. Psychoéducation ; ne remplace pas un suivi professionnel.',
       openGraphTitle: 'Guide d’autocompassion',
       openGraphDescription:
         'Apprends à te traiter avec le même soin que tu offrirais à quelqu’un que tu aimes.',
@@ -1177,7 +1177,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Hygiène du sommeil : si tu n’arrives pas à dormir | Anto',
       description:
-        'Quand tu n’arrives pas à dormir : rumination nocturne, habitudes de repos et un rituel court. Ne remplace pas un suivi.',
+        'Quand tu n’arrives pas à dormir : pourquoi la nuit amplifie la rumination, habitudes de repos et un rituel court. Ne remplace pas un suivi professionnel.',
       openGraphTitle: 'Quand tu n’arrives pas à dormir — guide bref',
       openGraphDescription:
         'Le lit allumé à 3 h : lien sommeil–humeur, habitudes utiles et un rituel court quand l’esprit ne lâche pas.',
@@ -1569,7 +1569,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     meta: {
       title: 'Mindfulness : guide bref pour commencer | Anto',
       description:
-        'Mindfulness pour commencer : ce que c’est et exercices de 3 à 5 minutes. Psychoéducation ; ne remplace pas un suivi.',
+        'Mindfulness pour commencer : ce que c’est, mythes fréquents et exercices de 3 à 5 minutes, sans vider l’esprit. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Mindfulness — guide pour commencer',
       openGraphDescription:
         'Attention pleine sans mysticisme : exercices courts pour calmer le système nerveux.',
