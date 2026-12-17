@@ -29,14 +29,14 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     readingMinutes: 6,
     layout: 'brief',
     meta: {
-      title: 'TCC : pensées, émotions et comportement | Anto',
+      title: 'TCC : pensées, émotions et comportement | anto',
       description:
         'TCC : lien entre pensée, émotion et comportement, avec un exemple du quotidien. Psychoéducation ; n’établit pas de diagnostic. Ne remplace pas un suivi.',
       openGraphTitle: 'Pensées, émotions et ce que tu fais ensuite',
       openGraphDescription:
         'TCC en version brève : ce n’est pas penser positif — c’est regarder l’interprétation et tester un petit pas.',
       keywords:
-        'TCC, thérapie cognitivo-comportementale, pensées émotions comportement, pensées automatiques, interprétation, preuves pour et contre, technique ABC, distorsions cognitives, anxiété, dépression, guide bref, psychoéducation, Anto',
+        'TCC, thérapie cognitivo-comportementale, pensées émotions comportement, pensées automatiques, interprétation, preuves pour et contre, technique ABC, distorsions cognitives, anxiété, dépression, guide bref, psychoéducation, anto',
     },
     hero: {
       title: 'Pensées, émotions et ce que tu fais ensuite',
@@ -64,7 +64,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
         heading: 'L’idée centrale',
         paragraphs: [
           'On ne réagit pas toujours aux faits eux-mêmes, mais à la façon dont on les interprète. Un même message sans réponse peut être « il est occupé » ou « je ne compte plus » — et le corps répond à cette histoire.',
-          'La TCC travaille sur trois niveaux reliés : pensées, émotions et comportements. L’objectif n’est pas de « penser positif », mais de repérer des patterns peu utiles et de tester des alternatives plus réalistes et actionnables.',
+          'La TCC travaille sur trois niveaux reliés : pensées, émotions et comportements. L’objectif n’est pas de « penser positif », mais de repérer des schémas peu utiles et de tester des alternatives plus réalistes et actionnables.',
         ],
       },
       {
@@ -76,7 +76,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
           'Repérer les pensées automatiques face aux situations difficiles',
           'Questionner les interprétations extrêmes ou peu réalistes',
           'Tester de petits comportements qui cassent le cycle d’évitement',
-          'Noter émotions et patterns pour voir ce qui bouge',
+          'Noter émotions et schémas pour voir ce qui bouge',
         ],
       },
       {
@@ -132,7 +132,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     furtherReading: {
       title: 'Aller plus loin',
       support:
-        'Cette page est le cadre bref. Pour des patterns concrets ou un registre de situation :',
+        'Cette page est le cadre bref. Pour des schémas concrets ou un registre de situation :',
       links: [
         {
           label: 'Distorsions cognitives (guide bref)',
@@ -193,14 +193,14 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.distortions,
     readingMinutes: 8,
     meta: {
-      title: 'Distorsions cognitives : exemples et comment les voir | Anto',
+      title: 'Distorsions cognitives : exemples et comment les voir | anto',
       description:
         'Distorsions cognitives : exemples du quotidien (catastrophisme, tout ou rien, lecture de pensées) et un exercice court. Ne remplace pas un suivi pro.',
       openGraphTitle: 'Distorsions cognitives — reconnaître et questionner',
       openGraphDescription:
         'Quand un silence devient un verdict : exemples du quotidien, fait vs histoire, et le chemin vers la carte.',
       keywords:
-        'distorsions cognitives, pensées en boucle, message sans réponse, lecture de pensées, fait vs histoire, pensées automatiques, catastrophisme, tout ou rien, reformulation, guide bref, TCC, technique ABC, psychoéducation, Anto',
+        'distorsions cognitives, pensées en boucle, message sans réponse, lecture de pensées, fait vs histoire, pensées automatiques, catastrophisme, tout ou rien, reformulation, guide bref, TCC, technique ABC, psychoéducation, anto',
     },
     hero: {
       title: 'Distorsions cognitives',
@@ -272,7 +272,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
         heading: 'Ce que ce n’est pas',
         paragraphs: [
           'Regarder une distorsion, ce n’est pas « penser positif » ni minimiser ce que tu ressens. Parfois la pensée pointe vers quelque chose de réel ; ce qui tord, c’est l’absolu ou la certitude impossible.',
-          'Ce n’est pas non plus un diagnostic. Voir un pattern ne dit pas qui tu es : il dit quelle habitude s’est activée. Et les habitudes, on peut les entraîner — seul ou avec de l’aide.',
+          'Ce n’est pas non plus un diagnostic. Voir un schéma ne dit pas qui tu es : il dit quelle habitude s’est activée. Et les habitudes, on peut les entraîner — seul ou avec de l’aide.',
         ],
       },
       {
@@ -390,19 +390,19 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     readingMinutes: 12,
     layout: 'dossier',
     meta: {
-      title: 'Carte des distorsions cognitives : niveaux et cycles | Anto',
+      title: 'Carte des distorsions cognitives : niveaux et cycles | anto',
       description:
         'Carte des distorsions : niveaux de la pensée, cycles qui les maintiennent, expériences comportementales et flèche descendante. N’établit pas de diagnostic.',
       openGraphTitle: 'Distorsions cognitives — carte complète',
       openGraphDescription:
         'Au-delà d’étiqueter le biais : niveaux cognitifs, maintien, expériences comportementales et profils cliniques.',
       keywords:
-        'distorsions cognitives, carte, regroupements fonctionnels, croyances noyau, expérience comportementale, flèche descendante, comportements de sécurité, maintien cognitif, biais de menace, restructuration cognitive, TCC, Beck, psychoéducation clinique, Anto',
+        'distorsions cognitives, carte, regroupements fonctionnels, croyances noyau, expérience comportementale, flèche descendante, comportements de sécurité, maintien cognitif, biais de menace, restructuration cognitive, TCC, Beck, psychoéducation clinique, anto',
     },
     hero: {
       title: 'Distorsions cognitives : carte complète',
       subtitle:
-        'Ce que le guide bref ne couvre pas : niveaux du modèle cognitif, pourquoi le biais tient, techniques au-delà de l’étiquette, et comment le pattern se voit dans l’anxiété ou la dépression.',
+        'Ce que le guide bref ne couvre pas : niveaux du modèle cognitif, pourquoi le biais tient, techniques au-delà de l’étiquette, et comment le schéma se voit dans l’anxiété ou la dépression.',
       companionLink: {
         href: '/recursos/distorsiones-cognitivas',
         support: 'Tu n’as pas encore nommé une pensée ?',
@@ -427,7 +427,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
         paragraphs: [
           'Le guide pratique se centre sur la pensée situationnelle. Ici le focus est l’architecture : dans le modèle de Beck, le mal-être ne s’explique pas seulement par une pensée isolée, mais par des couches qui s’activent ensemble (Beck, 1976 ; Beck, 2020).',
           'En surface apparaissent les pensées automatiques. En dessous, règles et « je dois » (croyances intermédiaires). Plus bas, schémas sur soi, le monde ou l’avenir (croyances noyau). La distorsion décrit la forme de l’erreur en surface ; le schéma explique pourquoi cette erreur se répète dans beaucoup de situations.',
-          'Ce guide est de la psychoéducation. Il n’établit pas de diagnostic. Il sert à lire le pattern avec plus de profondeur quand tu sais déjà nommer une pensée — pas pour partir de zéro.',
+          'Ce guide est de la psychoéducation. Il n’établit pas de diagnostic. Il sert à lire le schéma avec plus de profondeur quand tu sais déjà nommer une pensée — pas pour partir de zéro.',
         ],
         bullets: [
           'Automatique : télégraphique, situationnel (« il ne va pas répondre »).',
@@ -507,13 +507,13 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
         paragraphs: [
           'Dans l’anxiété dominent souvent les regroupements de menace : anticipation, certitude impossible, lecture de pensées sociale, comportements de sécurité. Le maintien s’entrelace avec l’évitement.',
           'Dans la dépression dominent souvent une auto-évaluation négative stable : filtre, surgénéralisation, étiquetage, personnalisation interne (« c’est parce que je suis comme ça »). Sans activation comportementale, le matériel cognitif reste sans données nouvelles.',
-          'Ce sont des patterns descriptifs fréquents, pas une règle diagnostique. Le même épisode peut mélanger les deux. Si l’humeur est très basse, il vaut souvent activer le comportement avant d’intensifier le débat cognitif.',
+          'Ce sont des schémas descriptifs fréquents, pas une règle diagnostique. Le même épisode peut mélanger les deux. Si l’humeur est très basse, il vaut souvent activer le comportement avant d’intensifier le débat cognitif.',
         ],
       },
       {
         heading: 'Critères cliniques et limites d’usage',
         paragraphs: [
-          'Une évaluation professionnelle convient si le pattern est persistant, s’il y a une détérioration fonctionnelle, une anhédonie ou un désespoir intenses, des substances pour moduler le mal-être, ou si les expériences et la restructuration augmentent la rumination sans soulagement.',
+          'Une évaluation professionnelle convient si le schéma est persistant, s’il y a une détérioration fonctionnelle, une anhédonie ou un désespoir intenses, des substances pour moduler le mal-être, ou si les expériences et la restructuration augmentent la rumination sans soulagement.',
           'Face à une idéation suicidaire, un risque immédiat ou l’incapacité de prendre soin de toi : contacte les urgences ou une ligne de crise de ton pays (findahelpline.com). anto peut montrer des ressources d’aide ; il n’établit pas de diagnostic et ne remplace pas ces services ni le suivi professionnel.',
         ],
         bullets: [
@@ -647,7 +647,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.abc,
     readingMinutes: 6,
     meta: {
-      title: 'Technique ABC pas à pas, avec un exemple | Anto',
+      title: 'Technique ABC pas à pas, avec un exemple | anto',
       description:
         'Technique ABC pas à pas (Activateur, Croyance, Conséquence) pour regarder une situation difficile et ta réaction. Ne remplace pas un suivi professionnel.',
       openGraphTitle: 'Technique ABC — guide pas à pas',
@@ -697,14 +697,14 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.anxiety,
     readingMinutes: 12,
     meta: {
-      title: 'Anxiété et préoccupation : carte pour la lire | Anto',
+      title: 'Anxiété et préoccupation : carte pour la lire | anto',
       description:
         'Anxiété et préoccupation : corps, comportements de sécurité, grounding, reporter l’inquiétude et quand demander de l’aide. N’établit pas de diagnostic.',
       openGraphTitle: 'Anxiété et préoccupation — guide complet',
       openGraphDescription:
         'De l’activation anticipatoire à la carte : symptômes, évitement, interventions fondées sur la TCC et quand demander une évaluation.',
       keywords:
-        'anxiété, préoccupation, TAG, trouble d’anxiété généralisée, attaque de panique, comportements de sécurité, évitement, GAD-7, exposition graduée, grounding, psychoéducation, TCC, Anto',
+        'anxiété, préoccupation, TAG, trouble d’anxiété généralisée, attaque de panique, comportements de sécurité, évitement, GAD-7, exposition graduée, grounding, psychoéducation, TCC, anto',
     },
     hero: {
       title: 'Anxiété et préoccupation',
@@ -726,8 +726,8 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
         heading: 'Qu’est-ce que l’anxiété',
         paragraphs: [
           'L’anxiété est une réponse de menace du système nerveux autonome — surtout la branche sympathique — face à un danger réel, anticipé ou interprété. Elle élève l’arousal : tachycardie, tension musculaire, respiration plus superficielle, attention biaisée vers ce qui pourrait mal tourner. En dose adaptative, elle prépare l’action. Quand elle se chronifie, le futur occupe le présent.',
-          'Cliniquement, on la décrit comme un pattern à trois canaux : somatique (corps), cognitif (anticipation, catastrophisation) et comportemental (évitement et comportements de sécurité). Ce n’est pas la même chose qu’« être nerveux » : cela implique intensité, persistence ou détérioration fonctionnelle.',
-          'Ce guide est de la psychoéducation. Il n’établit pas de diagnostic de trouble. Il sert à reconnaître le pattern, essayer des interventions à bas risque et décider quand demander une évaluation professionnelle.',
+          'Cliniquement, on la décrit comme un schéma à trois canaux : somatique (corps), cognitif (anticipation, catastrophisation) et comportemental (évitement et comportements de sécurité). Ce n’est pas la même chose qu’« être nerveux » : cela implique intensité, persistence ou détérioration fonctionnelle.',
+          'Ce guide est de la psychoéducation. Il n’établit pas de diagnostic de trouble. Il sert à reconnaître le schéma, essayer des interventions à bas risque et décider quand demander une évaluation professionnelle.',
         ],
       },
       {
@@ -957,14 +957,14 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     readingMinutes: 6,
     layout: 'brief',
     meta: {
-      title: 'PHQ-9 et GAD-7 : ce qu’ils mesurent (et pas) | Anto',
+      title: 'PHQ-9 et GAD-7 : ce qu’ils mesurent (et pas) | anto',
       description:
         'PHQ-9 et GAD-7 : questionnaires brefs d’humeur et d’anxiété, ce qu’ils demandent et pourquoi un chiffre n’est qu’une tendance. N’établit pas de diagnostic.',
       openGraphTitle: 'Comment lire un check-in d’humeur et d’anxiété',
       openGraphDescription:
         'Dépistage d’humeur et d’anxiété : fourchettes, tendance et pourquoi un chiffre n’est pas un diagnostic.',
       keywords:
-        'PHQ-9, GAD-7, PHQ-9 GAD-7, fourchettes, dépistage dépression, dépistage anxiété, historique, psychoéducation, Anto',
+        'PHQ-9, GAD-7, PHQ-9 GAD-7, fourchettes, dépistage dépression, dépistage anxiété, historique, psychoéducation, anto',
     },
     hero: {
       title: 'Comment lire un check-in d’humeur et d’anxiété',
@@ -1125,7 +1125,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.selfCompassion,
     readingMinutes: 6,
     meta: {
-      title: 'Autocompassion : définition et exercices brefs | Anto',
+      title: 'Autocompassion : définition et exercices brefs | anto',
       description:
         'Autocompassion : ce que c’est, pourquoi ce n’est pas de l’indulgence, et un exercice bref. Psychoéducation ; ne remplace pas un suivi professionnel.',
       openGraphTitle: 'Guide d’autocompassion',
@@ -1175,14 +1175,14 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     readingMinutes: 6,
     layout: 'brief',
     meta: {
-      title: 'Hygiène du sommeil : si tu n’arrives pas à dormir | Anto',
+      title: 'Hygiène du sommeil : si tu n’arrives pas à dormir | anto',
       description:
         'Quand tu n’arrives pas à dormir : pourquoi la nuit amplifie la rumination, habitudes de repos et un rituel court. Ne remplace pas un suivi professionnel.',
       openGraphTitle: 'Quand tu n’arrives pas à dormir — guide bref',
       openGraphDescription:
         'Le lit allumé à 3 h : lien sommeil–humeur, habitudes utiles et un rituel court quand l’esprit ne lâche pas.',
       keywords:
-        'sommeil, je n’arrive pas à dormir, rumination nocturne, hygiène du sommeil, insomnie, anxiété nocturne, habitudes de repos, 3 h, TCC-I, carte sommeil, psychoéducation, Anto',
+        'sommeil, je n’arrive pas à dormir, rumination nocturne, hygiène du sommeil, insomnie, anxiété nocturne, habitudes de repos, 3 h, TCC-I, carte sommeil, psychoéducation, anto',
     },
     hero: {
       title: 'Quand tu n’arrives pas à dormir',
@@ -1336,14 +1336,14 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     readingMinutes: 12,
     layout: 'dossier',
     meta: {
-      title: 'Insomnie et sommeil : le cycle qui le maintient | Anto',
+      title: 'Insomnie et sommeil : le cycle qui le maintient | anto',
       description:
-        'Carte sommeil et insomnie : cycle de maintien, limites de l’hygiène, contrôle des stimuli et quand évaluer. N’établit pas de diagnostic.',
+        'Carte sommeil et insomnie : cycle de maintien, limites de l’hygiène, contrôle des stimuli et quand demander une évaluation. N’établit pas de diagnostic.',
       openGraphTitle: 'Sommeil et insomnie — carte complète',
       openGraphDescription:
         'Au-delà d’une mauvaise nuit : ce qui soutient l’insomnie, jusqu’où va l’hygiène et ce qu’inclut souvent la TCC-I.',
       keywords:
-        'insomnie, sommeil, carte, carte sommeil, TCC-I, thérapie cognitivo-comportementale pour l’insomnie, hygiène du sommeil, contrôle des stimuli, restriction de sommeil, fenêtre de sommeil, efficacité du sommeil, cycle de maintien, rumination nocturne, anxiété nocturne, insomnie chronique, psychoéducation, Anto',
+        'insomnie, sommeil, carte, carte sommeil, TCC-I, thérapie cognitivo-comportementale pour l’insomnie, hygiène du sommeil, contrôle des stimuli, restriction de sommeil, fenêtre de sommeil, efficacité du sommeil, cycle de maintien, rumination nocturne, anxiété nocturne, insomnie chronique, psychoéducation, anto',
     },
     hero: {
       title: 'Sommeil et insomnie : carte complète',
@@ -1373,19 +1373,19 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
         heading: 'Au-delà d’une mauvaise nuit',
         paragraphs: [
           'Tout le monde a de mauvaises nuits. L’insomnie, au sens clinique large, parle d’une difficulté récurrente à s’endormir, à maintenir le sommeil ou à se réveiller trop tôt — avec fatigue diurne, irritabilité ou détérioration fonctionnelle. Ce qui compte, c’est la fréquence, la durée et l’impact sur la journée, pas seulement « être fatigué ».',
-          'Cette page oriente quand tu reconnais déjà le pattern et que tu veux le lire avec plus de profondeur. Elle n’établit pas de diagnostic et n’est pas un protocole autodirigé complet.',
+          'Cette page oriente quand tu reconnais déjà le schéma et que tu veux le lire avec plus de profondeur. Elle n’établit pas de diagnostic et n’est pas un protocole autodirigé complet.',
         ],
       },
       {
         heading: 'Présentations fréquentes (pas un diagnostic)',
         paragraphs: [
-          'En pratique on décrit des patterns — pas des étiquettes à s’auto-attribuer. Elles peuvent coexister ou changer avec le temps :',
+          'En pratique on décrit des schémas — pas des étiquettes à s’auto-attribuer. Elles peuvent coexister ou changer avec le temps :',
         ],
         bullets: [
           'Début : tu mets longtemps à t’endormir ; le lit s’associe à « maintenant commence la bataille ».',
           'Maintien : tu te réveilles et il est dur de se rendormir ; regarder l’horloge monte souvent l’activation.',
           'Réveil précoce : la journée commence avant que le corps soit prêt ; parfois avec rumination ou humeur basse.',
-          'Aigu vs persistant : jours ou semaines après un stress face à un pattern d’un mois ou plus avec impact diurne.',
+          'Aigu vs persistant : jours ou semaines après un stress face à un schéma d’un mois ou plus avec impact diurne.',
           'Comorbide : le sommeil s’entrelace avec anxiété, dépression, douleur, horaires de nuit ou stimulants — pas « seulement de l’hygiène ».',
         ],
       },
@@ -1452,7 +1452,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
       {
         heading: 'Quand demander une évaluation',
         paragraphs: [
-          'Une évaluation professionnelle convient si le pattern dure des semaines, s’aggrave, s’il y a une détérioration au travail ou de sécurité (conduire, prendre soin), usage d’alcool ou de sédatifs pour « éteindre », ou des signes d’un autre trouble du sommeil (ronflements intenses, pauses respiratoires, jambes sans repos).',
+          'Une évaluation professionnelle convient si le schéma dure des semaines, s’aggrave, s’il y a une détérioration au travail ou de sécurité (conduire, prendre soin), usage d’alcool ou de sédatifs pour « éteindre », ou des signes d’un autre trouble du sommeil (ronflements intenses, pauses respiratoires, jambes sans repos).',
           'Face à une idéation suicidaire, un risque immédiat ou l’incapacité de prendre soin de toi : urgences ou une ligne de crise de ton pays (findahelpline.com). anto peut offrir des ressources ; il ne remplace pas ces services ni une TCC-I avec un clinicien du sommeil.',
         ],
         bullets: [
@@ -1463,7 +1463,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     ],
     productMoment: {
       title: 'Comme ça apparaît dans anto',
-      body: 'Tu peux décrire le pattern tel quel et recevoir un pas concret — sortir du lit, rituel sur papier ou baisser l’activation — sans prétendre résoudre tout le sommeil en une nuit.',
+      body: 'Tu peux décrire le schéma tel quel et recevoir un pas concret — sortir du lit, rituel sur papier ou baisser l’activation — sans prétendre résoudre tout le sommeil en une nuit.',
       afterHeading: 'Quand demander une évaluation',
       chat: {
         ariaLabel:
@@ -1567,7 +1567,7 @@ export const guidesPartA: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.mindfulness,
     readingMinutes: 6,
     meta: {
-      title: 'Mindfulness : guide bref pour commencer | Anto',
+      title: 'Mindfulness : guide bref pour commencer | anto',
       description:
         'Mindfulness pour commencer : ce que c’est, mythes fréquents et exercices de 3 à 5 minutes, sans vider l’esprit. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Mindfulness — guide pour commencer',
