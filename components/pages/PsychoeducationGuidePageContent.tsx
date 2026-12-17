@@ -461,7 +461,8 @@ export default function PsychoeducationGuidePageContent({
                 <div className="psycho-guide__masthead">
                   <header className="psycho-guide__header reveal-on-scroll">
                     <p className="psycho-guide__eyebrow">
-                      Anto · {guideKind} · {ui.readingTime(guide.readingMinutes)}
+                      {locale === 'fr' ? 'anto' : 'Anto'} · {guideKind} ·{' '}
+                      {ui.readingTime(guide.readingMinutes)}
                     </p>
                     <h1 className="psycho-guide__title">{guide.hero.title}</h1>
                     <p className="psycho-guide__subtitle">{guide.hero.subtitle}</p>

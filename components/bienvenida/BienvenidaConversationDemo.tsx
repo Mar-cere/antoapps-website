@@ -3,19 +3,25 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { prefersReducedMotion } from '@/lib/device/motion';
+import type { Locale } from '@/lib/i18n/config';
 import type { BienvenidaCopy } from '@/lib/i18n/copy/bienvenida';
 
 type BienvenidaConversationDemoProps = {
   copy: BienvenidaCopy['conversationDemo'];
+  locale?: Locale;
 };
 
 const STEP_MS = 1400;
 const PAUSE_MS = 2400;
 
-export default function BienvenidaConversationDemo({ copy }: BienvenidaConversationDemoProps) {
+export default function BienvenidaConversationDemo({
+  copy,
+  locale = 'es',
+}: BienvenidaConversationDemoProps) {
   const [visibleCount, setVisibleCount] = useState(1);
   const [reducedMotion, setReducedMotion] = useState(true);
   const total = copy.messages.length;
+  const brand = locale === 'fr' ? 'anto' : 'Anto';
 
   useEffect(() => {
     setReducedMotion(prefersReducedMotion());
@@ -72,7 +78,7 @@ export default function BienvenidaConversationDemo({ copy }: BienvenidaConversat
             height={24}
             className="lad-app-screen-logo"
           />
-          <span className="lad-app-screen-title">Anto</span>
+          <span className="lad-app-screen-title">{brand}</span>
         </header>
         <div className="lad-app-screen-body lad-convo-demo-body">
           {copy.messages.slice(0, visibleCount).map((message, index) => (

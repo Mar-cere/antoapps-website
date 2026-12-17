@@ -34,11 +34,14 @@ export const DEFAULT_GOOGLE_PLAY_URL = DEFAULT_GOOGLE_PLAY_URL_ES;
 export const APP_STORE_BADGE_ES_PATH = '/assets/badges/download-on-the-app-store-es.svg';
 /** Badge oficial Apple (EN, negro) — US-UK RGB. */
 export const APP_STORE_BADGE_EN_PATH = '/assets/badges/download-on-the-app-store-en.png';
+/** Badge oficial Apple (FR, negro) — Marketing Tools FR RGB. */
+export const APP_STORE_BADGE_FR_PATH = '/assets/badges/download-on-the-app-store-fr.svg';
 /** @deprecated Use appStoreBadgePath(locale) */
 export const APP_STORE_BADGE_SVG_PATH = APP_STORE_BADGE_ES_PATH;
 export const GOOGLE_PLAY_BADGE_ES_PATH = '/assets/badges/get-it-on-google-play-es.svg';
 export const GOOGLE_PLAY_BADGE_EN_PATH = '/assets/badges/get-it-on-google-play-en.svg';
 export const GOOGLE_PLAY_BADGE_PT_PATH = '/assets/badges/get-it-on-google-play-pt.svg';
+export const GOOGLE_PLAY_BADGE_FR_PATH = '/assets/badges/get-it-on-google-play-fr.svg';
 /** @deprecated Use googlePlayBadgePath(locale) */
 export const GOOGLE_PLAY_BADGE_SVG_PATH = GOOGLE_PLAY_BADGE_ES_PATH;
 
@@ -106,20 +109,20 @@ export function appStoreNativeHref(href: string): string {
 }
 
 /**
- * Badge App Store según idioma (ES: SVG, EN: PNG oficial Apple).
- * FR: sin badge oficial en public/assets/badges — usa EN (pendiente).
+ * Badge App Store según idioma (ES/FR: SVG oficial Apple; EN: PNG oficial Apple).
  */
 export function appStoreBadgePath(locale: Locale = 'es'): string {
-  if (locale === 'en' || locale === 'fr') return APP_STORE_BADGE_EN_PATH;
+  if (locale === 'en') return APP_STORE_BADGE_EN_PATH;
+  if (locale === 'fr') return APP_STORE_BADGE_FR_PATH;
   return APP_STORE_BADGE_ES_PATH;
 }
 
 /**
- * Badge Google Play según idioma.
- * FR: sin badge oficial en public/assets/badges — usa EN (pendiente).
+ * Badge Google Play según idioma (ES/EN/PT/FR).
  */
 export function googlePlayBadgePath(locale: Locale = 'es'): string {
-  if (locale === 'en' || locale === 'fr') return GOOGLE_PLAY_BADGE_EN_PATH;
+  if (locale === 'en') return GOOGLE_PLAY_BADGE_EN_PATH;
   if (locale === 'pt') return GOOGLE_PLAY_BADGE_PT_PATH;
+  if (locale === 'fr') return GOOGLE_PLAY_BADGE_FR_PATH;
   return GOOGLE_PLAY_BADGE_ES_PATH;
 }

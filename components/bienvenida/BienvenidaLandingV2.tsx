@@ -45,7 +45,7 @@ export default function BienvenidaLandingV2({
       <MetaPixelNoscript />
       <BienvenidaLandingTracker landingVariant={landingVariant} pagePath={pagePath} />
       <header className="lad-topbar lad-v2-topbar" role="banner">
-        <div className="lad-brand" aria-label="Anto">
+        <div className="lad-brand" aria-label={locale === 'fr' ? 'anto' : 'Anto'}>
           <Image
             src="/assets/images/antoIcon.png"
             alt=""
@@ -97,6 +97,7 @@ export default function BienvenidaLandingV2({
                 thread={v2.chat}
                 locale={locale}
                 size="ads"
+                brandCase={locale === 'fr' ? 'lower' : 'title'}
                 className="lad-v2-chat"
               />
             </div>
