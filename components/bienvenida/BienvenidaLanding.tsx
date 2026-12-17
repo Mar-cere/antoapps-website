@@ -103,7 +103,7 @@ export default function BienvenidaLanding({
       <MetaPixelNoscript />
       <BienvenidaLandingTracker landingVariant={landingVariant} pagePath={pagePath} />
       <header className="lad-topbar" role="banner">
-        <div className="lad-brand" aria-label="Anto">
+        <div className="lad-brand" aria-label={locale === 'fr' ? 'anto' : 'Anto'}>
           <Image
             src="/assets/images/antoIcon.png"
             alt=""
@@ -140,7 +140,7 @@ export default function BienvenidaLanding({
         </section>
 
         <div className="lad-hero-social">
-          <BienvenidaAppPreview copy={copy.appPreview} />
+          <BienvenidaAppPreview copy={copy.appPreview} locale={locale} />
         </div>
 
         <BienvenidaClinicalPillars copy={copy.clinicalPillars} />
@@ -154,7 +154,7 @@ export default function BienvenidaLanding({
             <h2 id="lad-how-section-title" className="lad-how-section-title">
               {copy.how.sectionTitle}
             </h2>
-            <BienvenidaConversationDemo copy={copy.conversationDemo} />
+            <BienvenidaConversationDemo copy={copy.conversationDemo} locale={locale} />
             <ol className="lad-how-steps">
               {copy.how.steps.map((step, index) => (
                 <li key={step}>
