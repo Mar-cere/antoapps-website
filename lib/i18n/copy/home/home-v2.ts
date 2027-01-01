@@ -918,7 +918,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
               insightLabel: 'Ce qui s’est remarqué',
               insight: 'Les soirs où tu as moins scrollé, le lendemain a semblé un peu plus calme',
               disclaimer:
-                'Juste un exemple. Ces check-ins aident à remarquer des patterns. Ils n’établissent pas de diagnostic et ne remplacent pas un suivi professionnel.',
+                'Juste un exemple. Ces check-ins aident à remarquer des schémas. Ils n’établissent pas de diagnostic et ne remplacent pas un suivi professionnel.',
             },
           },
         },
@@ -988,7 +988,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
         pillars: [
           {
             title: 'Une mémoire qui t’accompagne',
-            body: 'Des thèmes qui reviennent et des patterns que tu peux remarquer, pas une conversation vide à chaque fois.',
+            body: 'Des thèmes qui reviennent et des schémas que tu peux remarquer, pas une conversation vide à chaque fois.',
           },
           {
             title: 'Des techniques quand tu en as besoin',
@@ -1044,7 +1044,7 @@ function buildHomeV2Copy(locale: Locale): HomeV2Copy {
           {
             question: 'Qu’y a-t-il à part le chat ?',
             answer:
-              'Une mémoire des thèmes, un hub de techniques (avec un canevas ABC interactif), des check-ins pour remarquer des patterns, et un écran d’accueil pour la journée. La conversation est une partie, pas tout le produit.',
+              'Une mémoire des thèmes, un hub de techniques (avec un canevas ABC interactif), des check-ins pour remarquer des schémas, et un écran d’accueil pour la journée. La conversation est une partie, pas tout le produit.',
           },
           {
             question: 'Mes conversations sont-elles privées ?',

@@ -565,7 +565,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
           titlePrefix: 'Ce n’est pas un chatbot.',
           titleHighlight: 'C’est un système.',
           subtitle:
-            'Chat avec mémoire des thèmes, suggestions qui restent à la réouverture et un accueil renouvelé avec insight du jour. anto comprend le contexte, remarque des patterns et propose le prochain pas concret.',
+            'Chat avec mémoire des thèmes, suggestions qui restent à la réouverture et un accueil renouvelé avec insight du jour. anto comprend le contexte, remarque des schémas et propose le prochain pas concret.',
           tags: [
             'Répond en moins de 3 s',
             'Hub de techniques',
@@ -577,7 +577,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
         {
           id: 'analysis',
           eyebrow: 'Graphe et insights',
-          titlePrefix: 'Des patterns sur',
+          titlePrefix: 'Des schémas sur',
           titleHighlight: 'lesquels agir.',
           subtitle:
             'Visualise les liens entre conversations et techniques concrètes. « Ce qui t’aide » navigable, rapports actionnables et WAI post-session pour réfléchir à l’alliance.',
@@ -714,7 +714,7 @@ function buildLandingFinalCopy(locale: Locale): HomeLandingFinalCopy {
           {
             question: 'Que contient le hub de techniques ?',
             answer:
-              'Un catalogue complet dans la navigation, un canevas ABC interactif et un lien avec le graphe d’insights pour voir quelles techniques collent à tes patterns. Tu peux aussi lancer Pomodoro en ciblant une tâche.',
+              'Un catalogue complet dans la navigation, un canevas ABC interactif et un lien avec le graphe d’insights pour voir quelles techniques collent à tes schémas. Tu peux aussi lancer Pomodoro en ciblant une tâche.',
           },
         ],
         moreHref: localePath(locale, '/recursos'),

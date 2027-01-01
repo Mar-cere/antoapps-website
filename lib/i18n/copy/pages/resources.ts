@@ -427,7 +427,7 @@ function buildResourcesPageCopy(locale: Locale): ResourcesPageCopy {
         currentLabel: 'Ressources',
       },
       meta: {
-        title: 'Ressources : guides anxiété, TCC, sommeil et plus | Anto',
+        title: 'Ressources : guides anxiété, TCC, sommeil et plus | anto',
         description:
           `${PSYCHOEDUCATION_SLUGS.length} guides gratuits : anxiété, TCC, pensées en boucle, sommeil, grounding, dépression et plus, et comment anto fonctionne. N’établit pas de diagnostic.`,
         openGraphTitle: 'Ressources anto — guides pour l’anxiété et les heures calmes',
@@ -438,7 +438,7 @@ function buildResourcesPageCopy(locale: Locale): ResourcesPageCopy {
       hero: {
         title: 'Des guides pour atterrir',
         subtitle:
-          'Psychoéducation brève sur l’anxiété, les techniques et les patterns — et comment anto fonctionne. Ne remplace pas un suivi professionnel.',
+          'Psychoéducation brève sur l’anxiété, les techniques et les schémas — et comment anto fonctionne. Ne remplace pas un suivi professionnel.',
         seoIntro:
           'Guides éducatifs sur l’anxiété, la thérapie cognitivo-comportementale (TCC), les pensées en boucle, une carte de comment les pensées s’emmêlent (niveaux, regroupements, petits tests), le grounding, le sommeil, la dépression, la régulation émotionnelle et le burnout. Lecture gratuite. Ils complètent — et n’établissent pas de diagnostic ni ne remplacent — un suivi humain.',
       },

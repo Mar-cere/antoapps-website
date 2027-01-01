@@ -28,7 +28,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.depression,
     readingMinutes: 7,
     meta: {
-      title: 'Dépression : signes et premiers pas | Anto',
+      title: 'Dépression : signes et premiers pas | anto',
       description:
         'Dépression : signes fréquents, différence avec la tristesse, et pistes comme l’activation comportementale. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Dépression — guide de psychoéducation',
@@ -61,7 +61,6 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
       {
         heading: 'Ce qui aide souvent',
         paragraphs: [
-          // REVISAR FR: formulation sans « thérapie » / « traitement » affirmés
           'Les recherches portent souvent sur la TCC et l’activation comportementale, le soutien social, une activité physique modérée et, lorsqu’un professionnel l’indique, un accompagnement médicamenteux. Le premier pas pratique consiste souvent à reprendre de petites actions, même sans envie.',
         ],
       },
@@ -81,7 +80,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.behavioralActivation,
     readingMinutes: 6,
     meta: {
-      title: 'Activation comportementale : agir d’abord | Anto',
+      title: 'Activation comportementale : agir d’abord | anto',
       description:
         'Activation comportementale : planifier de petites activités quand le moral est bas, même sans motivation. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Activation comportementale — guide bref',
@@ -132,7 +131,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.ocdErp,
     readingMinutes: 8,
     meta: {
-      title: 'TOC et ERP : exposition avec prévention | Anto',
+      title: 'TOC et ERP : exposition avec prévention | anto',
       description:
         'TOC et ERP : obsessions, compulsions, exemples, et ce qu’est l’exposition avec prévention de la réponse. Ne remplace pas une aide professionnelle.',
       openGraphTitle: 'TOC et ERP — guide de psychoéducation',
@@ -170,7 +169,6 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
       {
         heading: 'Dans anto',
         paragraphs: [
-          // REVISAR FR: « traitement » évité à l’affirmative
           'Dans le hub, tu trouves des exercices (TCC, ABC, mindfulness) pour les moments où parler ne suffit pas. Ce n’est pas un traitement et ne remplace pas un professionnel. Un TOC modéré ou sévère demande un accompagnement clinique spécialisé.',
         ],
       },
@@ -184,7 +182,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.trauma,
     readingMinutes: 8,
     meta: {
-      title: 'Trauma et TSPT : réactions du corps | Anto',
+      title: 'Trauma et TSPT : réactions du corps | anto',
       description:
         'Trauma et TSPT : ce qu’est un trauma, réactions fréquentes comme les flashbacks, et quand chercher une aide spécialisée. Ne remplace pas un suivi pro.',
       openGraphTitle: 'Trauma et TSPT — guide bref',
@@ -215,7 +213,6 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
       {
         heading: 'Approches avec un appui empirique',
         paragraphs: [
-          // REVISAR FR: heading sans « traitements » ; approches nommées (TCC, EMDR)
           'Des approches comme la TCC centrée sur le trauma, l’EMDR et l’exposition prolongée ont un appui pour le TSPT. Un soutien social sûr et la stabilisation (sommeil, routine, régulation) comptent aussi. Le processus prend du temps et ne se force pas.',
         ],
       },
@@ -235,7 +232,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.anger,
     readingMinutes: 6,
     meta: {
-      title: 'Gérer la colère : comprendre et choisir | Anto',
+      title: 'Gérer la colère : comprendre et choisir | anto',
       description:
         'Gérer la colère : ce qui la déclenche, signaux corporels précoces et stratégies pour choisir comment répondre. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Gérer la colère — guide bref',
@@ -285,14 +282,14 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.grounding,
     readingMinutes: 7,
     meta: {
-      title: 'Technique 5-4-3-2-1 (grounding) | Anto',
+      title: 'Technique 5-4-3-2-1 (grounding) | anto',
       description:
         'Technique 5-4-3-2-1 de grounding pas à pas : ancre-toi au présent avec les cinq sens quand l’anxiété monte. Ne remplace pas une aide professionnelle.',
       openGraphTitle: 'Quand l’anxiété monte — grounding 5-4-3-2-1',
       openGraphDescription:
         'Exercice 5-4-3-2-1 et ancres sensorielles quand l’anxiété monte. Guide bref de grounding + chemin vers la carte de l’anxiété.',
       keywords:
-        'grounding, ancrage, exercice grounding, technique 5-4-3-2-1, cinq sens, anxiété, crise, attaque de panique, anxiété aiguë, ancres sensorielles, dissociation, psychoéducation, Anto',
+        'grounding, ancrage, exercice grounding, technique 5-4-3-2-1, cinq sens, anxiété, crise, attaque de panique, anxiété aiguë, ancres sensorielles, dissociation, psychoéducation, anto',
     },
     hero: {
       title: 'Quand l’anxiété monte',
@@ -452,7 +449,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.stress,
     readingMinutes: 6,
     meta: {
-      title: 'Stress : réponse du corps et que faire | Anto',
+      title: 'Stress : réponse du corps et que faire | anto',
       description:
         'Stress : signes physiques et émotionnels, stress aigu vs. chronique, et façons de te protéger avant le burnout. Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Stress — guide de psychoéducation',
@@ -502,7 +499,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.emotionRegulation,
     readingMinutes: 6,
     meta: {
-      title: 'Régulation émotionnelle : émotions intenses | Anto',
+      title: 'Régulation émotionnelle : émotions intenses | anto',
       description:
         'Régulation émotionnelle : reconnaître, nommer et moduler des émotions intenses sans les réprimer ni réagir en automatique. Ne remplace pas un suivi.',
       openGraphTitle: 'Régulation émotionnelle — guide bref',
@@ -552,7 +549,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.grief,
     readingMinutes: 7,
     meta: {
-      title: 'Deuil et perte : mythes et s’accompagner | Anto',
+      title: 'Deuil et perte : mythes et s’accompagner | anto',
       description:
         'Deuil et perte : comment ça se vit, mythes fréquents, et façons de t’accompagner sans forcer une « fermeture ». Psychoéducation ; ne remplace pas un suivi.',
       openGraphTitle: 'Deuil et perte — guide bref',
@@ -601,7 +598,7 @@ export const guidesPartB: Partial<Record<PsychoeducationSlug, PsychoeducationGui
     slug: SLUGS.burnout,
     readingMinutes: 7,
     meta: {
-      title: 'Épuisement et burnout : signes et premiers pas | Anto',
+      title: 'Épuisement et burnout : signes et premiers pas | anto',
       description:
         'Signes de surcharge durable, différence avec la fatigue normale, et premiers pas de récupération. Psychoéducation ; ne remplace pas un suivi professionnel.',
       openGraphTitle: 'Épuisement et burnout — guide bref',
